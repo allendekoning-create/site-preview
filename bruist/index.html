@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#b1b1a5">
+
+<!--
+  LANDINGSPAGINA VOOR OISTERWIJK BRUIST
+  =====================================
+  Bereikbaar op mhpcentrum.nl/bruist (deze map heet /bruist, het bestand
+  index.html). Dat is bewust: een URL zonder .html en zonder streepjes is in
+  een advertentie makkelijk te lezen en over te typen.
+
+  Alle paden naar afbeeldingen en scripts zijn ABSOLUUT (/images/..., /js/...).
+  Deze pagina staat een map dieper dan de rest van de site; met relatieve paden
+  zou de browser /bruist/images/... zoeken en niets vinden.
+
+  Meten: de QR-code in het blad wijst naar /bruist?b=<maand>, de getypte URL
+  komt binnen zonder parameter. Bezoek zonder ?b= telt dus als "overgetypt".
+
+  Doelgroep: lezers van een lokaal magazine, grofweg 45+. Daarom grotere letter
+  (19px), hoger contrast, en TELEFOON als eerste call-to-action in plaats van
+  WhatsApp. Zie het gesprek met Allen van 29 november 2026.
+
+  Deze pagina hoort niet in Google: het is een antwoordpagina op print en de
+  inhoud overlapt met de hoofdsite. Vandaar noindex.
+-->
+<meta name="robots" content="noindex, follow">
+
+<title>Welkom, lezer van Oisterwijk Bruist | MHP Centrum Nederland</title>
+<meta name="description" content="U las over MHP Centrum in Oisterwijk Bruist. Micropigmentatie, wenkbrauwen, littekencamouflage en laser tattoo-verwijdering in Medisch Centrum De Voorste Stroom in Oisterwijk. Het consult is gratis.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Oswald:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ground:#b1b1a5; --band:#a0a194; --surface:#f2f2ec;
+    --accent:#56400f; --accent-bright:#7a5c20;
+    --text:#1a1d18; --text-soft:#33372e;
+    --ink:var(--ground); --charcoal:var(--band); --panel:var(--surface);
+    --gold:var(--accent); --gold-bright:var(--accent-bright); --cream:var(--text);
+    --stone:var(--text-soft); --stone-dim:var(--text-soft); --line:rgba(26,29,24,0.26);
+    --serif:'Fraunces', serif; --label:'Oswald', sans-serif; --body:'Inter', sans-serif;
+    --wa:#1f8a4c; --star:#c98a14;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{background:#b1b1a5; scroll-behavior:smooth;}
+  /* 19px in plaats van de 17px van de hoofdsite. De lezer van dit blad is
+     gemiddeld ouder; kleine, lichte letters kosten hier bezoekers. */
+  body{background:var(--ink); color:var(--cream); font-family:var(--body); font-weight:300;
+       font-size:19px; line-height:1.7; color-scheme:light;}
+  a{color:var(--gold);}
+  img{max-width:100%; height:auto; display:block;}
+
+  .wrap{max-width:1020px; margin:0 auto; padding:0 6vw;}
+  .narrow{max-width:720px;}
+  section{padding:58px 0;}
+  section + section{border-top:1px solid var(--line);}
+
+  header{display:flex; align-items:center; gap:14px; padding:18px 6vw; border-bottom:1px solid var(--line);}
+  header .brand-text{font-family:var(--label); font-size:14px; letter-spacing:0.16em;
+                     color:var(--cream); text-decoration:none;}
+  header .plaats{margin-left:auto; font-family:var(--label); font-size:11px; letter-spacing:0.12em;
+                 text-transform:uppercase; color:var(--stone-dim);}
+
+  .eyebrow{font-family:var(--label); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+           color:var(--gold); margin-bottom:14px;}
+  h1{font-family:var(--serif); font-weight:500; font-size:clamp(30px,5.4vw,46px);
+     line-height:1.16; margin-bottom:18px;}
+  h2{font-family:var(--serif); font-weight:500; font-size:clamp(23px,3.4vw,30px);
+     line-height:1.25; margin-bottom:18px;}
+  h3{font-family:var(--serif); font-weight:500; font-size:21px; margin-bottom:6px;}
+  p{margin-bottom:16px;}
+  .lead{font-size:21px; line-height:1.65;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:44px;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:46px; align-items:center;}
+  .hero-foto img{border:1px solid var(--line); aspect-ratio:4/5; object-fit:cover;}
+  .hero-foto figcaption{margin-top:10px; font-family:var(--label); font-size:11px;
+                        letter-spacing:0.1em; text-transform:uppercase; color:var(--stone-dim);}
+  /* Op de telefoon staat de TEKST eerst en de foto eronder. Vrijwel iedereen
+     die via de QR-code binnenkomt is op een telefoon, en de belknop moet dan
+     zonder scrollen te zien zijn. Met de foto bovenaan begon die knop pas op
+     783px, oftewel onder de vouw op elk toestel met een adresbalk. */
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:30px;}
+    .hero-foto img{aspect-ratio:3/2;}
+  }
+
+  /* ---------- KNOPPEN ----------
+     Telefoon staat eerst en is de volle knop. Op de rest van de site is
+     WhatsApp de eerste keuze; voor deze doelgroep is bellen dat.           */
+  .btn-rij{display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 14px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+       padding:17px 26px; font-family:var(--label); font-size:15px; letter-spacing:0.07em;
+       text-transform:uppercase; text-decoration:none; border:1px solid transparent;}
+  .btn svg{width:20px; height:20px; flex:none;}
+  .btn-bel{background:var(--gold); color:var(--panel); font-size:17px;}
+  .btn-bel:hover{background:var(--gold-bright);}
+  .btn-wa{background:var(--wa); color:#fff;}
+  .btn-wa:hover{filter:brightness(1.07);}
+  .btn-line{background:transparent; color:var(--cream); border-color:var(--line);}
+  .btn-line:hover{border-color:var(--gold); color:var(--gold);}
+  .onder-knop{font-size:16px; color:var(--stone); margin-bottom:0;}
+
+  .vertrouwen{list-style:none; display:flex; flex-wrap:wrap; gap:9px 20px; margin-top:24px;
+              font-family:var(--label); font-size:11.5px; letter-spacing:0.1em;
+              text-transform:uppercase; color:var(--stone-dim);}
+  .vertrouwen li{position:relative; padding-left:15px;}
+  .vertrouwen li::before{content:''; position:absolute; left:0; top:0.62em;
+                         width:6px; height:6px; background:var(--gold);}
+
+  /* ---------- DEZE MAAND ----------
+     Dit blok wordt elke maand vervangen, passend bij de advertentie die dan
+     in Bruist staat. De URL blijft hetzelfde, zodat hij over de hele reeks
+     herkenbaar blijft.                                                     */
+  .deze-maand{background:rgba(242,242,236,0.55); border:1px solid var(--line);
+              border-left:3px solid var(--gold); padding:22px 24px;}
+  .deze-maand .kop{font-family:var(--label); font-size:11px; letter-spacing:0.14em;
+                   text-transform:uppercase; color:var(--gold); margin-bottom:8px;}
+  .deze-maand p:last-child{margin-bottom:0;}
+
+  /* ---------- TEKST MET FOTO ----------
+     Het gebouw is maar 525px breed. Daarom staat het in een kolom van
+     ongeveer 340px en niet over de volle breedte: opgerekt wordt het zacht,
+     en zachte beelden horen hier niet. */
+  .met-foto{display:grid; grid-template-columns:1fr 340px; gap:34px; align-items:start;}
+  .met-foto figure img{border:1px solid var(--line);}
+  .met-foto figcaption{margin-top:9px; font-family:var(--label); font-size:11px;
+                       letter-spacing:0.09em; text-transform:uppercase; color:var(--stone-dim);}
+  @media (max-width:820px){
+    .met-foto{grid-template-columns:1fr; gap:24px;}
+    .met-foto figure{order:-1;}
+  }
+
+  /* ---------- VOOR EN NA ---------- */
+  .voorna{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px;}
+  .voorna figure{margin:0;}
+  .voorna img{border:1px solid var(--line); aspect-ratio:1/1; object-fit:cover;}
+  .voorna .label{display:inline-block; margin-top:9px; font-family:var(--label);
+                 font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+                 color:var(--panel); background:var(--gold); padding:3px 11px;}
+  .voorna-bij{margin-top:14px; font-size:16.5px; color:var(--stone);}
+  .voorna-breed{grid-column:1 / -1;}
+  .voorna-breed img{aspect-ratio:16/9;}
+  /* Staand paar (de laserfoto's). De bronbeelden zijn 3:4; door die verhouding
+     hier over te nemen wordt er niets weggesneden en zie je de hele foto. */
+  .paar-staand img{aspect-ratio:3/4;}
+  @media (max-width:620px){ .voorna{gap:10px;} }
+
+  /* ---------- DIENSTEN ---------- */
+  .diensten{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
+            background:var(--line); border:1px solid var(--line); margin-top:30px;}
+  .dienst{background:var(--ink); padding:24px 24px 22px;}
+  .dienst h3{margin-bottom:8px;}
+  .dienst h3 a{color:var(--cream); text-decoration:none;}
+  .dienst h3 a:hover{color:var(--gold-bright);}
+  .dienst p{font-size:17px; color:var(--stone); margin-bottom:10px;}
+  .dienst .vanaf{font-family:var(--label); font-size:12px; letter-spacing:0.08em;
+                 text-transform:uppercase; color:var(--gold);}
+  @media (max-width:720px){ .diensten{grid-template-columns:1fr;} }
+
+  /* ---------- STAPPEN ---------- */
+  .stappen{counter-reset:stap; display:grid; gap:22px; margin-top:26px;}
+  .stap{display:grid; grid-template-columns:52px 1fr; gap:18px; align-items:start;}
+  .stap::before{counter-increment:stap; content:counter(stap);
+                font-family:var(--serif); font-size:30px; color:var(--gold); line-height:1;}
+  .stap h3{font-size:19px;}
+  .stap p{font-size:17px; color:var(--stone); margin-bottom:0;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:26px;}
+  .review{background:rgba(242,242,236,0.45); border:1px solid var(--line); padding:20px 20px 18px;}
+  .review .sterren{color:var(--star); letter-spacing:2px; font-size:14px; margin-bottom:9px;}
+  .review blockquote{font-size:16.5px; line-height:1.6; color:var(--cream); margin-bottom:11px;}
+  .review .door{font-family:var(--label); font-size:11px; letter-spacing:0.09em;
+                text-transform:uppercase; color:var(--stone-dim);}
+  .reviews-alle{display:inline-block; margin-top:18px; font-family:var(--label); font-size:12px;
+                letter-spacing:0.1em; text-transform:uppercase;}
+  @media (max-width:820px){ .reviews{grid-template-columns:1fr;} }
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:rgba(242,242,236,0.5); border:1px solid var(--line); padding:34px 30px;}
+  .bel-groot{display:inline-flex; align-items:center; gap:12px; font-family:var(--serif);
+             font-size:clamp(28px,5vw,38px); color:var(--gold); text-decoration:none;
+             line-height:1.1; margin:6px 0 4px;}
+  .bel-groot:hover{color:var(--gold-bright);}
+  .bel-onder{font-size:16px; color:var(--stone); margin-bottom:22px;}
+  .contact-alt{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px;}
+  .adres{border-top:1px solid var(--line); padding-top:20px; font-size:17px; color:var(--stone);}
+  .adres strong{color:var(--cream);}
+
+  footer{border-top:1px solid var(--line); padding:34px 6vw 46px; text-align:center;
+         color:var(--stone-dim); font-size:13px; font-family:var(--label); letter-spacing:0.06em;}
+  footer a{color:var(--stone-dim); margin:0 8px;}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header>
+  <a href="/" class="brand-text">MHP CENTRUM</a>
+  <span class="plaats">Oisterwijk &middot; Alleen op afspraak</span>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Gelezen in Oisterwijk Bruist</p>
+        <h1>Fijn dat u even de moeite neemt.</h1>
+        <p class="lead">U hebt onze advertentie gezien en bent hier terechtgekomen. Dan houden we het kort: hieronder staat wie wij zijn, wat wij doen en wat het u kost om er vrijblijvend over te praten. Dat laatste is namelijk niets.</p>
+
+        <div class="btn-rij">
+          <a class="btn btn-bel" href="tel:+31621541038">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg>
+            Bel 06 21 54 10 38
+          </a>
+          <a class="btn btn-line" href="#contact">Liever appen of mailen</a>
+        </div>
+        <p class="onder-knop">Belt u liever op een rustig moment? Dat mag ook buiten kantooruren &mdash; spreek gerust iets in, dan bellen we terug.</p>
+
+        <ul class="vertrouwen">
+          <li>Gratis consult</li>
+          <li>GGD-vergund</li>
+          <li>In Medisch Centrum De Voorste Stroom</li>
+          <li>Alleen op afspraak</li>
+        </ul>
+      </div>
+
+      <figure class="hero-foto">
+        <img src="/images/allen-portret.jpg" alt="Allen de Koning, behandelaar bij MHP Centrum Nederland in Oisterwijk" width="1000" height="1250" fetchpriority="high" decoding="async">
+        <figcaption>Allen de Koning &middot; MHP Centrum Nederland</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEZE MAAND =================
+     Vervang dit blok elke maand door de dienst die in die editie staat.
+     Januari = de kennismaking, dus hier nog geen losse dienst.             -->
+<section>
+  <div class="wrap narrow">
+    <div class="deze-maand">
+      <p class="kop">Deze maand in Bruist</p>
+      <p>In het januarinummer stellen wij ons voor. De komende maanden lichten we er telkens &eacute;&eacute;n behandeling uit, zodat u rustig kunt lezen wat die precies inhoudt. Heeft u nu al een vraag, dan hoeft u daar niet op te wachten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HET VERHAAL ================= -->
+<section>
+  <div class="wrap">
+    <div class="met-foto">
+      <div>
+        <h2>Wie wij zijn</h2>
+        <p>Het gebouw kent u waarschijnlijk: <strong>Medisch Centrum De Voorste Stroom</strong> aan de Moergestelseweg. Daar zit MHP Centrum Nederland, en daar staat <strong>Allen de Koning</strong> achter de stoel.</p>
+
+        <p>Hij komt uit de make-up en gezichtsesthetiek &mdash; jarenlang kijken naar vorm, verhouding en kleur. In gewone taal doet hij nu dit: <strong>met een fijne naald gaat pigment in de bovenste lagen van de huid</strong>. Geen tatoeage. Het zit ondieper en het vervaagt in de loop van jaren.</p>
+
+        <p>Wat mensen hier zoeken is zelden spectaculair. Het is meestal: <em>dat het niet meer opvalt</em>. Daar is dit vak goed in &mdash; en dat is precies waarom u het werk zelden ziet.</p>
+
+        <p>Rustig, en alleen op afspraak. U komt hier niemand tegen in een wachtkamer.</p>
+      </div>
+
+      <figure>
+        <img src="/images/medisch-centrum-voorste-stroom.jpg" alt="Medisch Centrum De Voorste Stroom aan de Moergestelseweg in Oisterwijk" width="525" height="356" loading="lazy" decoding="async">
+        <figcaption>Moergestelseweg 22&ndash;26 &middot; parkeren voor de deur</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOOR EN NA =================
+     Het laserbeeld is er inmiddels (29 november 2026): een staand beeld met
+     voor boven en na onder, na EEN behandeling. Dat laatste staat met opzet in
+     het bijschrift - het is geen eindresultaat, en die verwachting moeten we
+     niet wekken.                        -->
+<section>
+  <div class="wrap narrow">
+    <h2>Zo ziet dat eruit</h2>
+    <p>Kijk bij de eerste twee foto&rsquo;s niet naar het haar &mdash; daaraan is niets gedaan. Kijk naar de hoofdhuid die er doorheen oplichtte.</p>
+
+    <div class="voorna">
+      <figure>
+        <img src="/images/lp-shading-voor.jpg" alt="Kruin voor de behandeling: de lichte hoofdhuid schijnt door het haar heen" width="1000" height="1000" loading="lazy" decoding="async">
+        <span class="label">Voor</span>
+      </figure>
+      <figure>
+        <img src="/images/lp-shading-na.jpg" alt="Dezelfde kruin na de behandeling: de hoofdhuid licht niet meer op tussen het haar" width="1000" height="1000" loading="lazy" decoding="async">
+        <span class="label">Na</span>
+      </figure>
+      <p class="voorna-bij voorna-breed">Dezelfde cli&euml;nte, dezelfde kruin. Geen knipbeurt en geen kleuring &mdash; aan het haar is niets gedaan. Alleen de hoofdhuid licht niet meer op.</p>
+
+      <figure class="voorna-breed">
+        <img src="/images/resultaat-nanobrows.jpg" alt="Wenkbrauw opgebouwd met losse haartjes, in de richting van het eigen haar" width="700" height="1180" loading="lazy" decoding="async">
+        <span class="label">Wenkbrauwen</span>
+      </figure>
+      <p class="voorna-bij voorna-breed">Haartje voor haartje gezet, in de groeirichting van het eigen haar. Van dichtbij hoort u het verschil niet te zien &mdash; dat is het hele punt.</p>
+
+      <figure class="paar-staand">
+        <img src="/images/laser-infinity-voor.jpg" alt="Tatoeage op de schouder v&oacute;&oacute;r de laserbehandeling: een donker, aaneengesloten oneindigheidsteken" width="1000" height="1333" loading="lazy" decoding="async">
+        <span class="label">Voor</span>
+      </figure>
+      <figure class="paar-staand">
+        <img src="/images/laser-infinity-na.jpg" alt="Dezelfde tatoeage na &eacute;&eacute;n laserbehandeling: de lijnen zijn lichter en op plekken onderbroken" width="1000" height="1333" loading="lazy" decoding="async">
+        <span class="label">Na &eacute;&eacute;n sessie</span>
+      </figure>
+      <p class="voorna-bij voorna-breed">Dezelfde tatoeage, <strong>na &eacute;&eacute;n behandeling</strong>. Zo gaat het ook: het pigment wordt in stappen lichter, met weken ertussen waarin uw lichaam het opruimt. Hoeveel sessies u nodig heeft hangt af van de inkt, de kleur en hoe diep hij destijds is gezet &mdash; dat bespreken we vooraf, niet achteraf.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIENSTEN ================= -->
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Waarvoor mensen bij ons komen</h2>
+      <p>Zes dingen, in gewone woorden. Klik gerust door voor het hele verhaal, of bel &mdash; uitleggen gaat vaak sneller dan lezen.</p>
+    </div>
+
+    <div class="diensten">
+      <div class="dienst">
+        <h3><a href="/hairstroke-wenkbrauwen.html">Wenkbrauwen die dunner of vager werden</a></h3>
+        <p>Haartje voor haartje opnieuw opgebouwd, in de groeirichting van uw eigen haar. Geen streep, geen vlek.</p>
+        <p class="vanaf">Vanaf &euro;&nbsp;400</p>
+      </div>
+
+      <div class="dienst">
+        <h3><a href="/laser-tattoo-verwijdering.html">Een tattoo die niet meer bij u past</a></h3>
+        <p>Het pigment wordt in stapjes afgebroken. Wij koelen tijdens de hele sessie &mdash; dat scheelt aanzienlijk.</p>
+        <p class="vanaf">&euro;&nbsp;90 &ndash; 250 per sessie</p>
+      </div>
+
+      <div class="dienst">
+        <h3><a href="/hoofdhuidcamouflage.html">Haar dat dunner wordt</a></h3>
+        <p>Pigment neemt het contrast tussen huid en haar weg. Er wordt niets geschoren.</p>
+        <p class="vanaf">Vanaf &euro;&nbsp;150 per zone</p>
+      </div>
+
+      <div class="dienst">
+        <h3><a href="/littekencamouflage.html">Een litteken dat telkens opvalt</a></h3>
+        <p>Pigment in de kleur van de huid eromheen. Het litteken blijft, maar trekt de aandacht niet meer.</p>
+        <p class="vanaf">Vanaf &euro;&nbsp;450</p>
+      </div>
+
+      <div class="dienst">
+        <h3><a href="/scalp-micropigmentatie.html">Kale plekken of een wijkende haarlijn</a></h3>
+        <p>Punt voor punt de indruk van kortgeschoren haar. Van alleen de haarlijn tot een volledige hoofdhuid.</p>
+        <p class="vanaf">&euro;&nbsp;600 per zone</p>
+      </div>
+
+      <div class="dienst">
+        <h3><a href="/correctie-en-herstel.html">Werk dat niet goed uitpakte</a></h3>
+        <p>Blauw uitgeslagen pigment, een te rechte haarlijn, wenkbrauwen die niet kloppen. Er valt vaak meer aan te doen dan u denkt.</p>
+        <p class="vanaf">Per situatie</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOE HET GAAT ================= -->
+<section>
+  <div class="wrap narrow">
+    <h2>Hoe het gaat</h2>
+
+    <div class="stappen">
+      <div class="stap">
+        <div>
+          <h3>U belt of appt</h3>
+          <p>We maken een afspraak voor een consult. Dat kost niets en verplicht u tot niets.</p>
+        </div>
+      </div>
+      <div class="stap">
+        <div>
+          <h3>We kijken samen</h3>
+          <p>We bekijken de huid, bespreken wat haalbaar is en wat niet, en u hoort een vast bedrag. Als iets anders beter bij u past &mdash; of niets &mdash; dan zegt Allen dat gewoon.</p>
+        </div>
+      </div>
+      <div class="stap">
+        <div>
+          <h3>U denkt er rustig over na</h3>
+          <p>Er wordt niets ter plekke besloten en er belt niemand achteraf om u over te halen. Wilt u het doen, dan plannen we de eerste sessie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <h2>Wat cli&euml;nten zeggen</h2>
+    </div>
+
+    <div class="reviews">
+      <div class="review">
+        <p class="sterren" role="img" aria-label="5 van de 5 sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <blockquote>Bij binnenkomst denk je al: wat een fijne plek om te zijn. Daarnaast krijg je goede uitleg over de behandeling en word je echt even in de watten gelegd!</blockquote>
+        <p class="door">Kim van der H. &middot; oktober 2026</p>
+      </div>
+      <div class="review">
+        <p class="sterren" role="img" aria-label="5 van de 5 sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <blockquote>Vandaag mijn eerste sessie gehad voor het laseren van mijn tattoo. Ik werd vriendelijk ontvangen en kreeg een duidelijke en professionele uitleg over de behandeling.</blockquote>
+        <p class="door">Oumaima van den B. &middot; oktober 2026</p>
+      </div>
+      <div class="review">
+        <p class="sterren" role="img" aria-label="5 van de 5 sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <blockquote>Super blij met mijn mooie wenkbrauwen! Vriendelijk en deskundig!</blockquote>
+        <p class="door">Esmee S. &middot; oktober 2026</p>
+      </div>
+    </div>
+
+    <div class="narrow">
+      <a class="reviews-alle" href="https://maps.app.goo.gl/S1JwJFams4auNsGG7" target="_blank" rel="noopener noreferrer">Alle beoordelingen op Google &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap narrow">
+    <h2>Even bellen is het makkelijkst</h2>
+
+    <div class="contact">
+      <a class="bel-groot" href="tel:+31621541038">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30" aria-hidden="true" focusable="false" style="width:30px;height:30px;flex:none;"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg>
+        06 21 54 10 38
+      </a>
+      <p class="bel-onder">Krijgt u geen gehoor, dan staat Allen bij iemand in de stoel. Spreek gerust iets in &mdash; u wordt dezelfde dag teruggebeld.</p>
+
+      <div class="contact-alt">
+        <a class="btn btn-wa" href="https://wa.me/31621541038?text=Hallo%20Allen%2C%20ik%20kom%20via%20Oisterwijk%20Bruist%20en%20heb%20een%20vraag.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.05-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.24-8.23 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09s.9 2.43 1.02 2.59c.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.19.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn-line" href="mailto:info@mhpcentrum.nl?subject=Vraag%20via%20Oisterwijk%20Bruist">E-mail ons</a>
+      </div>
+
+      <div class="adres">
+        <p><strong>MHP Centrum Nederland</strong><br>
+           Medisch Centrum De Voorste Stroom<br>
+           Moergestelseweg 22&ndash;26<br>
+           5062 JW Oisterwijk</p>
+        <p style="margin-bottom:0;"><a href="https://maps.app.goo.gl/S1JwJFams4auNsGG7" target="_blank" rel="noopener noreferrer">Route in Google Maps &rarr;</a> &middot; gratis parkeren voor de deur</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 MHP Centrum Nederland &middot; Oisterwijk
+  <br>
+  <a href="/">Volledige website</a>
+  <a href="/tarieven.html">Tarieven</a>
+  <a href="/veelgestelde-vragen.html">Veelgestelde vragen</a>
+  <a href="/privacyverklaring.html">Privacyverklaring</a>
+  <a href="#" data-mhp-reopen>Cookievoorkeur</a>
+</footer>
+
+<script>
+/* Herkomst vastleggen.
+   De QR-code wijst naar /bruist?b=jan (of feb, mrt ...). Wie de URL overtypt
+   komt binnen zonder parameter. Zo is te zien welke helft van de advertentie
+   werkt: de code of de gedrukte link.
+
+   mhpTrack komt uit /js/mhp.js en bestaat pas na toestemming voor cookies;
+   vandaar de typeof-controle. Zonder toestemming gebeurt er niets, en dat is
+   de bedoeling. */
+(function(){
+  try{
+    var p = new URLSearchParams(location.search);
+    var b = p.get('b');
+    var bron = b ? 'qr-' + b.toLowerCase().replace(/[^a-z0-9]/g,'') : 'overgetypt';
+    function meld(){
+      if (typeof window.mhpTrack === 'function'){
+        window.mhpTrack('bruist_bezoek', { bron: bron });
+      }
+    }
+    if (document.readyState === 'complete') { meld(); }
+    else { window.addEventListener('load', meld); }
+  }catch(e){ /* meten mag nooit de pagina breken */ }
+})();
+</script>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+<script src="/js/mhp.js" defer></script>
+</body>
+</html>
