@@ -151,6 +151,10 @@
   /* Staand paar (de laserfoto's). De bronbeelden zijn 3:4; door die verhouding
      hier over te nemen wordt er niets weggesneden en zie je de hele foto. */
   .paar-staand img{aspect-ratio:3/4;}
+  /* Eén beeld waarin voor en na al boven elkaar staan. Vierkant zoals de bron,
+     en in breedte begrensd zodat het de andere foto's niet overstemt. */
+  .voorna-blok{grid-column:1 / -1; max-width:430px; margin:0 auto;}
+  .voorna-blok img{aspect-ratio:1/1;}
   @media (max-width:620px){ .voorna{gap:10px;} }
 
   /* ---------- DIENSTEN ---------- */
@@ -319,11 +323,11 @@
       </figure>
       <p class="voorna-bij voorna-breed">Dezelfde cli&euml;nte, dezelfde kruin. Geen knipbeurt en geen kleuring &mdash; aan het haar is niets gedaan. Alleen de hoofdhuid licht niet meer op.</p>
 
-      <figure class="voorna-breed">
-        <img src="/images/resultaat-nanobrows.jpg" alt="Wenkbrauw opgebouwd met losse haartjes, in de richting van het eigen haar" width="700" height="1180" loading="lazy" decoding="async">
-        <span class="label">Wenkbrauwen</span>
+      <figure class="voorna-blok">
+        <img src="/images/resultaat-powderbrows-tab.jpg" alt="Wenkbrauwen voor en na: boven de eigen, naar de buitenkant toe dunner wordende wenkbrauw, onder dezelfde wenkbrauwen met een zachte, gevulde vorm" width="900" height="900" loading="lazy" decoding="async">
+        <span class="label">Wenkbrauwen &middot; voor en na</span>
       </figure>
-      <p class="voorna-bij voorna-breed">Haartje voor haartje gezet, in de groeirichting van het eigen haar. Van dichtbij hoort u het verschil niet te zien &mdash; dat is het hele punt.</p>
+      <p class="voorna-bij voorna-breed">Boven de eigen wenkbrauw, onder het resultaat. Dit is <strong>powder brows</strong>: een zachte vulling die de vorm terugbrengt. Ziet u liever losse haartjes dan een vulling, dan is er de <a href="/hairstroke-wenkbrauwen.html">hairstroke-techniek</a>. Welke van de twee bij u past, hangt af van uw huid en van wat er nog staat.</p>
 
       <figure class="paar-staand">
         <img src="/images/laser-infinity-voor.jpg" alt="Tatoeage op de schouder v&oacute;&oacute;r de laserbehandeling: een donker, aaneengesloten oneindigheidsteken" width="1000" height="1333" loading="lazy" decoding="async">
@@ -349,7 +353,7 @@
     <div class="diensten">
       <div class="dienst">
         <h3><a href="/hairstroke-wenkbrauwen.html">Wenkbrauwen die dunner of vager werden</a></h3>
-        <p>Haartje voor haartje opnieuw opgebouwd, in de groeirichting van uw eigen haar. Geen streep, geen vlek.</p>
+        <p>Opnieuw opgebouwd met losse haartjes of met een zachte vulling, net wat bij u past. Geen streep, geen vlek.</p>
         <p class="vanaf">Vanaf &euro;&nbsp;400</p>
       </div>
 
