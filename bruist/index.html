@@ -165,6 +165,20 @@
                  text-transform:uppercase; color:var(--gold);}
   @media (max-width:720px){ .diensten{grid-template-columns:1fr;} }
 
+  /* ---------- VERDER LEZEN ----------
+     Allen wil dat de pagina uitnodigt om meer te weten te komen, niet dat
+     hij duwt. Dit blok geeft die uitweg: wie nog niet wil bellen, kan eerst
+     rustig lezen.                                                          */
+  .lees{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
+        background:var(--line); border:1px solid var(--line); margin-top:24px;}
+  .lees a{background:var(--ink); padding:19px 21px; text-decoration:none; display:block;}
+  .lees a:hover{background:rgba(242,242,236,0.42);}
+  .lees strong{display:block; font-family:var(--serif); font-weight:500; font-size:18px;
+               color:var(--cream); margin-bottom:4px;}
+  .lees a:hover strong{color:var(--gold-bright);}
+  .lees span{display:block; font-size:15.5px; line-height:1.5; color:var(--stone);}
+  @media (max-width:620px){ .lees{grid-template-columns:1fr;} }
+
   /* ---------- STAPPEN ---------- */
   .stappen{counter-reset:stap; display:grid; gap:22px; margin-top:26px;}
   .stap{display:grid; grid-template-columns:52px 1fr; gap:18px; align-items:start;}
@@ -222,7 +236,7 @@
       <div>
         <p class="eyebrow">Gelezen in Oisterwijk Bruist</p>
         <h1>Fijn dat u even de moeite neemt.</h1>
-        <p class="lead">U hebt onze advertentie gezien en bent hier terechtgekomen. Dan houden we het kort: hieronder staat wie wij zijn, wat wij doen en wat het u kost om er vrijblijvend over te praten. Dat laatste is namelijk niets.</p>
+        <p class="lead">U hebt onze advertentie gezien en bent hier gaan kijken. Mooi. Hieronder staat wie wij zijn, wat wij doen en wat er mogelijk is &mdash; neem er rustig de tijd voor. En wilt u daarna iets weten: vragen kost niets.</p>
 
         <div class="btn-rij">
           <a class="btn btn-bel" href="tel:+31621541038">
@@ -400,6 +414,33 @@
   </div>
 </section>
 
+<!-- ================= VERDER LEZEN ================= -->
+<section>
+  <div class="wrap narrow">
+    <h2>Liever eerst rustig rondlezen?</h2>
+    <p>Heel verstandig. Dit is niets waar u haast mee hoeft te hebben, en over elk onderwerp staat er meer op onze site dan op deze pagina past. Leest u gerust eerst.</p>
+
+    <div class="lees">
+      <a href="/kennisbank.html">
+        <strong>Kennisbank</strong>
+        <span>Elke behandeling uitgelegd in gewone taal, zonder vakjargon.</span>
+      </a>
+      <a href="/veelgestelde-vragen.html">
+        <strong>Veelgestelde vragen</strong>
+        <span>Doet het pijn? Hoe lang blijft het zitten? En kan het later weer weg?</span>
+      </a>
+      <a href="/blog-wat-kost-een-haar-tattoo.html">
+        <strong>Wat kost het?</strong>
+        <span>De bedragen op een rij, en waarom er per zone gerekend wordt.</span>
+      </a>
+      <a href="/blog.html">
+        <strong>Artikelen</strong>
+        <span>Achtergrondverhalen uit de praktijk, geschreven door Allen zelf.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= REVIEWS ================= -->
 <section>
   <div class="wrap">
@@ -434,7 +475,7 @@
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap narrow">
-    <h2>Even bellen is het makkelijkst</h2>
+    <h2>Of vraag het gewoon even</h2>
 
     <div class="contact">
       <a class="bel-groot" href="tel:+31621541038">
