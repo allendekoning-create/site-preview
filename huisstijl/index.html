@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#b1b1a5">
+
+<!--
+  HUISSTIJLBRIEF VOOR HET ADVERTENTIEBUREAU
+  =========================================
+  Bereikbaar op mhpcentrum.nl/huisstijl. Bewust een gewone pagina en geen
+  gedeelde link achter een inlog: het bureau moet hem zonder account kunnen
+  openen.
+
+  noindex, want dit is interne documentatie en hoort niet in Google. Hij staat
+  ook niet in de navigatie en niet in de sitemap - de link wordt rechtstreeks
+  doorgestuurd.
+
+  Deze pagina staat met opzet los van de rest van de site: hij heeft zijn eigen
+  stijl zodat hij de huisstijl laat zien in plaats van hem te beschrijven.
+-->
+<meta name="robots" content="noindex, nofollow">
+
+<title>Huisstijl | MHP Centrum Nederland</title>
+<meta name="description" content="Huisstijlbrief voor vormgeving en kopij: kleur, letter, toon, claims en het afdrukformaat van de QR-code.">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Oswald:wght@400;500&family=Inter:wght@300;400;500&display=swap">
+<style>
+  /* Opzet: één doorlopende kolom op de huisstijlgrond, met crème panelen voor
+     alles wat overgenomen moet worden. Bewust één vaste verschijning - dit is
+     de huisstijl zelf, die hoort er in een donker thema niet anders uit te zien. */
+  :root{
+    --ground:#b1b1a5;
+    --band:#a0a194;
+    --panel:#f2f2ec;
+    --accent:#56400f;
+    --accent-bright:#7a5c20;
+    --text:#1a1d18;
+    --text-soft:#3a3e35;
+    --line:rgba(26,29,24,0.26);
+    --star:#c98a14;
+    --rood:#8a2f14;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --label:'Oswald','Arial Narrow',Arial,sans-serif;
+    --body:'Inter',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--ground); color:var(--text);
+    font-family:var(--body); font-weight:300; font-size:17px; line-height:1.7;
+  }
+  .wrap{
+    max-width:760px; margin:0 auto;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:56px 80px;
+  }
+  h1{font-family:var(--serif); font-weight:500; font-size:clamp(30px,6vw,44px);
+     line-height:1.14; margin:0 0 14px; text-wrap:balance;}
+  h2{font-family:var(--serif); font-weight:500; font-size:clamp(21px,3.6vw,27px);
+     line-height:1.25; margin:52px 0 14px; text-wrap:balance;}
+  h3{font-family:var(--label); font-weight:500; font-size:12px; letter-spacing:0.14em;
+     text-transform:uppercase; color:var(--accent); margin:0 0 10px;}
+  p{margin:0 0 14px;}
+  .eyebrow{font-family:var(--label); font-size:12px; letter-spacing:0.16em;
+           text-transform:uppercase; color:var(--accent); margin:0 0 16px;}
+  .lead{font-size:19px; color:var(--text-soft);}
+  a{color:var(--accent);}
+  code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:0.9em;
+       background:rgba(242,242,236,0.6); padding:1px 6px; border:1px solid var(--line);}
+
+  .paneel{background:var(--panel); border:1px solid var(--line); padding:22px 24px;
+          margin:18px 0 24px;}
+  .paneel p:last-child{margin-bottom:0;}
+  .let-op{border-left:3px solid var(--rood);}
+  .let-op h3{color:var(--rood);}
+
+  /* kleuren */
+  .kleuren{display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+           gap:2px; background:var(--line); border:1px solid var(--line); margin:18px 0 10px;}
+  .kleur{background:var(--panel); padding:0;}
+  .kleur .vlak{height:72px; display:block;}
+  .kleur .tekst{padding:10px 12px 12px;}
+  .kleur b{display:block; font-family:var(--label); font-size:11px; letter-spacing:0.1em;
+           text-transform:uppercase; font-weight:500;}
+  .kleur span{display:block; font-family:ui-monospace,Menlo,Consolas,monospace;
+              font-size:13px; color:var(--text-soft); margin-top:3px;}
+  .kleur small{display:block; font-size:13px; color:var(--text-soft); margin-top:5px; line-height:1.45;}
+
+  /* typografie */
+  .type{display:grid; gap:2px; background:var(--line); border:1px solid var(--line); margin:18px 0;}
+  .type > div{background:var(--panel); padding:20px 22px;}
+  .proef-serif{font-family:var(--serif); font-weight:500; font-size:30px; line-height:1.15;}
+  .proef-label{font-family:var(--label); font-weight:500; font-size:15px;
+               letter-spacing:0.16em; text-transform:uppercase;}
+  .proef-body{font-family:var(--body); font-weight:300; font-size:17px;}
+  .rol{font-family:var(--label); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+       color:var(--accent); margin-top:12px;}
+  .rol + .rol{margin-top:4px;}
+
+  ul{margin:0 0 14px; padding-left:22px;}
+  li{margin-bottom:7px;}
+  .kaal{list-style:none; padding-left:0;}
+  .kaal li{position:relative; padding-left:19px;}
+  .kaal li::before{content:''; position:absolute; left:0; top:0.62em;
+                   width:7px; height:7px; background:var(--accent);}
+  .nee li::before{background:var(--rood);}
+
+  /* Het afdrukformaat van de QR krijgt een eigen blok: het is de fout die een
+     hele editie stilletjes kan kosten. */
+  .maat{display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center;
+        background:var(--accent); color:var(--panel); padding:22px 24px; margin:18px 0 10px;}
+  .maat-cijfer{font-family:var(--serif); line-height:0.9; text-align:center; min-width:0;}
+  .maat-cijfer strong{display:block; font-size:54px; font-weight:500;}
+  .maat-cijfer span{display:block; font-family:var(--label); font-size:12px;
+                    letter-spacing:0.16em; text-transform:uppercase; margin-top:6px;}
+  .maat-uitleg{min-width:0;}
+  .maat-uitleg h3{color:#e2d3ab; margin-bottom:8px;}
+  .maat-uitleg p{margin-bottom:10px; font-size:16px;}
+  .maat-uitleg p:last-child{margin-bottom:0; color:#e6e4d8;}
+  @media (max-width:430px){
+    .maat{grid-template-columns:1fr; gap:14px;}
+    .maat-cijfer{text-align:left;}
+  }
+
+  dl{margin:0;}
+  dt{font-family:var(--label); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+     color:var(--accent); margin-top:14px;}
+  dt:first-child{margin-top:0;}
+  dd{margin:3px 0 0;}
+
+  hr{border:0; border-top:1px solid var(--line); margin:46px 0 0;}
+  footer{margin-top:40px; font-family:var(--label); font-size:12px; letter-spacing:0.06em;
+         color:var(--text-soft);}
+</style>
+
+</head>
+<body>
+
+<div class="wrap">
+
+  <p class="eyebrow">Huisstijl &middot; voor vormgeving en kopij</p>
+  <h1>MHP Centrum Nederland</h1>
+  <p class="lead">Alles wat nodig is om een advertentie te maken die naast de website en de andere uitingen kan staan. Kort gehouden: kleur, letter, toon, en de paar dingen die echt niet mogen.</p>
+
+  <h2>Kleur</h2>
+  <p>De grond van deze pagina is de huisstijlkleur. Crème is voor vlakken die opvallen moeten, bruin voor alles wat aandacht vraagt.</p>
+
+  <div class="kleuren">
+    <div class="kleur">
+      <span class="vlak" style="background:#b1b1a5"></span>
+      <span class="tekst"><b>Grond</b><span>#b1b1a5</span><small>De achtergrond. Vrijwel alles staat hierop.</small></span>
+    </div>
+    <div class="kleur">
+      <span class="vlak" style="background:#f2f2ec"></span>
+      <span class="tekst"><b>Cr&egrave;me</b><span>#f2f2ec</span><small>Panelen, kaders, tekst op bruin.</small></span>
+    </div>
+    <div class="kleur">
+      <span class="vlak" style="background:#56400f"></span>
+      <span class="tekst"><b>Bruin</b><span>#56400f</span><small>Accent, knoppen, kopjes, de QR-code.</small></span>
+    </div>
+    <div class="kleur">
+      <span class="vlak" style="background:#7a5c20"></span>
+      <span class="tekst"><b>Bruin licht</b><span>#7a5c20</span><small>Alleen voor hover en nuance.</small></span>
+    </div>
+    <div class="kleur">
+      <span class="vlak" style="background:#1a1d18"></span>
+      <span class="tekst"><b>Tekst</b><span>#1a1d18</span><small>Broodtekst en koppen.</small></span>
+    </div>
+    <div class="kleur">
+      <span class="vlak" style="background:#3a3e35"></span>
+      <span class="tekst"><b>Tekst zacht</b><span>#3a3e35</span><small>Bijschriften, secundaire regels.</small></span>
+    </div>
+    <div class="kleur">
+      <span class="vlak" style="background:#a0a194"></span>
+      <span class="tekst"><b>Band</b><span>#a0a194</span><small>Subtiele scheiding op de grond.</small></span>
+    </div>
+    <div class="kleur">
+      <span class="vlak" style="background:#c98a14"></span>
+      <span class="tekst"><b>Ster</b><span>#c98a14</span><small>Uitsluitend voor reviewsterren.</small></span>
+    </div>
+  </div>
+
+  <h2>Letter</h2>
+  <p>Drie families, elk met een eigen taak. Alle drie gratis via Google Fonts.</p>
+
+  <div class="type">
+    <div>
+      <p class="proef-serif" style="margin:0">Uw haar blijft.<br>De lichte plek niet.</p>
+      <p class="rol">Fraunces &middot; koppen en citaten &middot; gewicht 500</p>
+      <p class="rol">Nooit in hoofdletters, nooit onder 18&nbsp;pt</p>
+    </div>
+    <div>
+      <p class="proef-label" style="margin:0">Hoofdhuidcamouflage &middot; Oisterwijk</p>
+      <p class="rol">Oswald &middot; labels, eyebrows, knoppen &middot; gewicht 400&ndash;500</p>
+      <p class="rol">Altijd hoofdletters, letterspati&euml;ring 0,12&ndash;0,16&nbsp;em</p>
+    </div>
+    <div>
+      <p class="proef-body" style="margin:0">Met een fijne naald gaat pigment in de bovenste lagen van de huid. Geen tatoeage: het zit ondieper en vervaagt in de loop van jaren.</p>
+      <p class="rol">Inter &middot; broodtekst &middot; gewicht 300, regelafstand 1,7</p>
+    </div>
+  </div>
+
+  <h2>Logo</h2>
+  <div class="paneel">
+    <p>Het merk bestaat uit het paardenbloem-merkteken en de woordmerkregel <strong>MHP CENTRUM</strong> met daaronder <strong>MICRO HUIDPIGMENTATIE</strong>, beide in Oswald met letterspati&euml;ring.</p>
+    <p>Niet uitrekken, niet verkleuren, niet op een drukke foto plaatsen. Op een lichte ondergrond in bruin of bijna-zwart; op bruin in cr&egrave;me.</p>
+  </div>
+
+  <h2>Toon</h2>
+  <p>De lezer is grofweg 45-plus, leest thuis, en zoekt iets op waar ze zich ongemakkelijk over voelen. Drie regels die altijd gelden:</p>
+  <ul class="kaal">
+    <li><strong>Aanspreekvorm is &ldquo;u&rdquo;.</strong> Consequent, de hele advertentie door.</li>
+    <li><strong>Schrijf over wat de cli&euml;nt eraan heeft, niet over ons.</strong> Keurmerken, apparatuur en diploma&rsquo;s zeggen een lezer niets. &ldquo;Van dichtbij niet te zien&rdquo; wel.</li>
+    <li><strong>Eerst de herkenning, dan de oplossing.</strong> Benoem wat iemand dagelijks doet om het te verbergen; pas daarna wat eraan te doen is.</li>
+  </ul>
+  <p>Vermijd vakjargon. &ldquo;Micropigmentatie&rdquo; zegt de meeste mensen niets en moet altijd in gewone taal worden uitgelegd. Veel lezers zoeken op <em>haar tattoo</em> &mdash; dat woord mag gewoon gebruikt worden.</p>
+
+  <h2>Claims</h2>
+  <div class="paneel let-op">
+    <h3>Dit is het enige onderdeel waar fouten echt schade doen</h3>
+    <p>De advertentie verschijnt onder de naam van de praktijk. Voor cosmetische behandelingen gelden regels over wat je mag beweren, en die liggen bij ons, niet bij het blad.</p>
+    <p><strong>Nooit gebruiken:</strong></p>
+    <ul class="kaal nee">
+      <li>&ldquo;stopt haaruitval&rdquo; of iets wat op het tegengaan van haarverlies lijkt</li>
+      <li>&ldquo;permanent&rdquo;, &ldquo;blijvend&rdquo; of &ldquo;voor altijd&rdquo; &mdash; pigment vervaagt juist</li>
+      <li>&ldquo;geneest&rdquo;, &ldquo;herstelt&rdquo; of &ldquo;behandelt&rdquo; in medische zin</li>
+      <li>&ldquo;pijnloos&rdquo; &mdash; wel &ldquo;goed te verdragen&rdquo;</li>
+      <li>garanties over het aantal sessies of het eindresultaat</li>
+    </ul>
+    <p><strong>Wel goed:</strong> camoufleren, verzachten, het contrast wegnemen, optisch voller, minder opvallend. En bij voor-en-na altijd vermelden na hoeveel behandelingen.</p>
+  </div>
+
+  <h2>Vaste gegevens</h2>
+  <div class="paneel">
+    <dl>
+      <dt>Naam</dt>
+      <dd>MHP Centrum Nederland</dd>
+      <dt>Adres</dt>
+      <dd>Medisch Centrum De Voorste Stroom<br>Moergestelseweg 22&ndash;26, 5062 JW Oisterwijk</dd>
+      <dt>Telefoon</dt>
+      <dd>06 21 54 10 38 &mdash; zo geschreven, met spaties, niet als +31</dd>
+      <dt>Website in de advertentie</dt>
+      <dd><code>mhpcentrum.nl/bruist</code><br>Zonder <code>www.</code>, zonder schuine streep erachter, zonder <code>https://</code>. Niet &ldquo;corrigeren&rdquo;: de URL wordt zo gemeten.</dd>
+    </dl>
+  </div>
+
+  <h2>QR-code</h2>
+
+  <div class="maat">
+    <div class="maat-cijfer">
+      <strong>25</strong><span>mm</span>
+    </div>
+    <div class="maat-uitleg">
+      <h3>Afdrukformaat</h3>
+      <p><strong>25&nbsp;mm bij voorkeur. Minimaal 20&nbsp;mm. Nooit onder 15&nbsp;mm.</strong></p>
+      <p>Gemeten op 300&nbsp;dpi met inktspreiding: onder de 15&nbsp;mm wordt de code onbetrouwbaar. Het gaat om de code z&eacute;lf plus de lichte rand, niet om het kader waarin hij staat.</p>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <p>De code wordt per editie aangeleverd en verwijst naar een ander adres dan de gedrukte URL. Dat is opzet: zo is te zien wie scant en wie overtypt. <strong>Nooit zelf een QR-code genereren.</strong></p>
+    <ul class="kaal">
+      <li>De lichte rand eromheen hoort erbij &mdash; niet wegsnijden, niets eroverheen</li>
+      <li>Niet strak tegen de snijrand plaatsen</li>
+      <li>Geef een reden om te scannen: &ldquo;Bekijk de voor-en-na foto&rsquo;s&rdquo; werkt beter dan &ldquo;Scan voor meer informatie&rdquo;</li>
+      <li>Scan de code van de <strong>gedrukte proef</strong>, niet van het scherm</li>
+    </ul>
+    <p>Lever bij voorkeur de SVG aan; de PNG is 2460&nbsp;px en mag ook.</p>
+  </div>
+
+  <h2>Beeld</h2>
+  <div class="paneel">
+    <p>Voor-en-na foto&rsquo;s zijn het sterkste dat we hebben, maar alleen als het paar klopt: <strong>dezelfde uitsnede, dezelfde hoek en hetzelfde licht</strong>. Verschilt het licht tussen de twee, dan leest het verschil als geverfd haar in plaats van als resultaat.</p>
+    <p>Beelden niet bijsnijden zonder overleg, en niet nabewerken. Kleurcorrectie is al gedaan waar dat nodig was.</p>
+  </div>
+
+  <hr>
+  <footer>MHP Centrum Nederland &middot; Oisterwijk &middot; bijgewerkt december 2026</footer>
+
+</div>
+
+</body>
+</html>
