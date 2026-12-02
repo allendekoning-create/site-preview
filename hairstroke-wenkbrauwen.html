@@ -77,6 +77,14 @@
   .related-grid a:hover{border-color:var(--gold);}
   .hero-media{border:1px solid var(--line); overflow:hidden; margin-bottom:44px;}
   .hero-media img, .hero-media video{width:100%; display:block; aspect-ratio:4/3; object-fit:cover;}
+  /* Review van de cliënte op de voor-en-na hierboven. Staat er bewust direct
+     onder: de foto laat het resultaat zien, de review zegt hoe het voelde. */
+  .review-blok{margin:-20px 0 44px; padding:26px 28px; background:var(--panel);
+               border:1px solid var(--line); border-left:3px solid var(--gold);}
+  .review-blok .sterren{color:#c98a14; letter-spacing:3px; font-size:15px; margin-bottom:12px;}
+  .review-blok blockquote{margin:0 0 14px; font-size:16.5px; line-height:1.7; color:var(--cream);}
+  .review-blok .door{margin:0; font-family:var(--label); font-size:11px; letter-spacing:0.1em;
+                     text-transform:uppercase; color:var(--stone-dim);}
   .result-fig{margin:34px 0 44px; display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center;}
   .result-fig img{width:300px; height:auto; display:block; border:1px solid var(--line);}
   .result-fig figcaption{font-size:15px; color:var(--stone); line-height:1.65;}
@@ -202,6 +210,12 @@
       Boven de eigen wenkbrauwen, onder het resultaat. De vorm is eerst voorgetekend en pas daarna haartje voor haartje opgebouwd, in de groeirichting van het eigen haar. Let vooral op de buitenkant: daar was het het dunst, en juist daar is de vorm weer doorgetrokken.
     </figcaption>
   </figure>
+
+  <aside class="review-blok">
+    <p class="sterren" role="img" aria-label="5 van de 5 sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+    <blockquote>Wat een fijne ervaring! Een prachtige salon met een professionele, vriendelijke en persoonlijke benadering. Er wordt goed naar je wensen geluisterd, er wordt met je meegedacht en je krijgt eerlijk en deskundig advies. De behandeling was ontzettend prettig en het resultaat is werkelijk fantastisch: mooie, volle en toch heel natuurlijke wenkbrauwen! Precies zoals ik het graag wilde. Ik ben ontzettend blij met het resultaat.</blockquote>
+    <p class="door">Familie Van O. &middot; december 2026 &middot; de cli&euml;nte van de foto hierboven</p>
+  </aside>
 
   <figure class="result-fig">
     <img src="images/resultaat-nanobrows.jpg" alt="Nano-hairstroke wenkbrauw bij een cli&euml;nt van MHP Centrum" loading="lazy" width="700" height="1180">
