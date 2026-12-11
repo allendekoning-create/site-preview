@@ -154,7 +154,13 @@
   header.scrolled .brand .nav-mark{height:48px;}
   @media (max-width:600px){ .brand .nav-mark{height:46px;} header.scrolled .brand .nav-mark{height:40px;} }
   .brand-text{font-family:var(--label); font-size:15px; letter-spacing:0.18em; color:var(--cream);}
-  .brand-text span{color:var(--gold); display:block; font-size:9px; letter-spacing:0.3em; margin-top:2px;}
+  /* Op het zand haalde dit goud (#56400f) op 9px maar 4,54:1 - formeel
+     AA voor gewone tekst, maar dit is 9px met 0.3em spatiering, en daar
+     zegt die drempel niets meer. Op deze maat kan goud op zand niet
+     leesbaar zijn: je zou tot ongeveer #2e2206 moeten zakken, en dat is
+     geen goud meer. Daarom volgt de onderregel nu de merknaam erboven en
+     komt het goud terug waar de achtergrond donker is (zie verderop). */
+  .brand-text span{color:var(--text); display:block; font-size:10px; font-weight:600; letter-spacing:0.3em; margin-top:3px;}
 
   nav.desktop-nav{display:flex; align-items:center; gap:34px;}
   nav.desktop-nav a{
@@ -795,6 +801,7 @@
     background:linear-gradient(to bottom, rgba(51,58,49,0.92), rgba(51,58,49,0));
   }
   header:not(.scrolled) .brand-text{color:#f4f2ea;}
+  header:not(.scrolled) .brand-text span{color:#c9a04a;}
   header:not(.scrolled) nav.desktop-nav a,
   header:not(.scrolled) .nav-drop-btn{color:rgba(244,242,234,0.74);}
   header:not(.scrolled) nav.desktop-nav a:hover,
