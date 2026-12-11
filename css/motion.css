@@ -1,0 +1,44 @@
+/* ---------------------------------------------------------------
+   MHP Centrum - bewegingslaag
+
+   De site had vijf bewegende elementen in totaal, allemaal op de
+   homepage, en nergens een @keyframes. Dit bestand geeft de rest van
+   de site hetzelfde rustige gedrag.
+
+   Twee uitgangspunten:
+
+   1. De verborgen begintoestand wordt door motion.js gezet, niet hier.
+      Zonder JavaScript krijgt .mhp-reveal dus nooit een element te
+      pakken en blijft alles gewoon zichtbaar. Andersom - CSS verbergt,
+      JS onthult - is hoe pagina's leeg blijven als er iets misgaat.
+
+   2. Wie minder beweging vraagt, krijgt niets. motion.js stopt dan al
+      voordat er een klasse wordt uitgedeeld; de regel onderaan is de
+      tweede zekering voor het geval de voorkeur midden in een sessie
+      verandert.
+   --------------------------------------------------------------- */
+
+.mhp-reveal{
+  opacity:0;
+  transform:translateY(18px);
+  will-change:opacity, transform;
+}
+.mhp-reveal.in{
+  opacity:1;
+  transform:none;
+  transition:opacity .75s cubic-bezier(.22,.61,.36,1),
+             transform .75s cubic-bezier(.22,.61,.36,1);
+  will-change:auto;
+}
+
+/* Kaarten die je kunt aanklikken komen iets omhoog. Alleen waar een
+   muis is: op een telefoon blijft :hover anders plakken na een tik. */
+@media (hover:hover){
+  .related-grid a{transition:border-color .3s ease, transform .35s cubic-bezier(.22,.61,.36,1);}
+  .related-grid a:hover{transform:translateY(-3px);}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mhp-reveal, .mhp-reveal.in{opacity:1; transform:none; transition:none;}
+  .related-grid a:hover{transform:none;}
+}

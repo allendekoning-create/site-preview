@@ -736,10 +736,95 @@
     .mobile-nav .mnav-sub{gap:8px; margin-top:-10px;}
     .mobile-nav .mnav-sub a{font-size:11px;}
   }
+
+  /* ================= DONKERE KOP =================
+     De rest van de site staat volledig op midtonen: alles weegt daardoor
+     even zwaar en niets springt eruit. Een donkere kop geeft het contrast
+     dat als "premium" leest, en laat de fotografie het werk doen.
+     Bijvangst: het merkteken is #f4f1eb en stond tot nu toe bijna
+     onzichtbaar op de zandkleurige balk. Op donker komt het eindelijk uit.
+
+     De trage zoom duurt 30 s, gaat heen en weer en staat uit zodra iemand
+     minder beweging vraagt. */
+
+  /* #333a31 is het zand van de site (#b1b1a5) flink teruggedraaid, niet
+     een neutrale zwarttint. Bijna-zwart gaf wel het meeste contrast,
+     maar botste als een andere kleurfamilie tegen de band eronder: je
+     zag een zwart blok op de site geplakt in plaats van dezelfde site
+     met het licht uit. Dit houdt het contrast en haalt de naad weg. */
+  .hero{ background:#333a31; padding:150px 6vw 96px; }
+  /* Het beeld krijgt evenveel ruimte als de tekst; in de oude verhouding
+     (1.1fr / 0.9fr) zweefde het als een postzegel naast een muur tekst.
+     Alleen boven 900px: daaronder geldt de eenkolomsregel verderop, en
+     die wint het niet van een selector met twee klassen. */
+  @media (min-width:901px){
+    .hero .hero-grid{grid-template-columns:1fr 1fr; gap:52px;}
+  }
+  .hero .eyebrow{color:#c9a04a;}
+  .hero h1{color:#f4f2ea;}
+  .hero h1 em{color:#c9a04a;}
+  .hero p.lede{color:rgba(244,242,234,0.74);}
+  .hero-rating{
+    background:rgba(244,242,234,0.06);
+    border-color:rgba(244,242,234,0.16);
+    color:rgba(244,242,234,0.80);
+  }
+  .hero-rating:hover{color:#f4f2ea; border-color:rgba(244,242,234,0.42);}
+  .hero .btn-primary{background:#c9a04a; color:#20241d;}
+  .hero .btn-primary:hover{background:#dcb264;}
+  .hero .btn-ghost{border-color:rgba(244,242,234,0.32); color:#f4f2ea;}
+  .hero .btn-ghost:hover{border-color:#c9a04a; color:#c9a04a;}
+
+  /* 3:2, gelijk aan de bron, zodat er niets wordt bijgesneden. */
+  .hero-beeld{
+    position:relative; margin:0; overflow:hidden;
+    aspect-ratio:3/2; background:#0d0f0a;
+    border:1px solid rgba(244,242,234,0.14);
+  }
+  .hero-beeld img{
+    width:100%; height:100%; display:block; object-fit:cover;
+    transform-origin:56% 54%;
+    animation:heroZoom 30s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom{ from{transform:scale(1);} to{transform:scale(1.08);} }
+
+  /* De balk is tot de eerste scroll doorzichtig. Op een donkere kop moet
+     de tekst daar licht zijn; zodra .scrolled erbij komt staat de balk
+     weer op het zand en geldt de oorspronkelijke styling gewoon. */
+  header:not(.scrolled){
+    background:linear-gradient(to bottom, rgba(51,58,49,0.92), rgba(51,58,49,0));
+  }
+  header:not(.scrolled) .brand-text{color:#f4f2ea;}
+  header:not(.scrolled) nav.desktop-nav a,
+  header:not(.scrolled) .nav-drop-btn{color:rgba(244,242,234,0.74);}
+  header:not(.scrolled) nav.desktop-nav a:hover,
+  header:not(.scrolled) nav.desktop-nav a.active,
+  header:not(.scrolled) .nav-drop-btn:hover{color:#f4f2ea;}
+  header:not(.scrolled) .nav-cta{border-color:#c9a04a; color:#c9a04a;}
+  header:not(.scrolled) .nav-cta:hover{background:#c9a04a; color:#20241d;}
+  header:not(.scrolled) .menu-toggle span{background:#f4f2ea;}
+
+  /* Op een telefoon stond het beeld 1,17 scherm naar beneden: je kwam
+     binnen op een muur tekst en zag de foto nooit. Visueel gaat het beeld
+     daar nu voorop (alleen in volgorde - in de DOM blijft de h1 eerst,
+     dus voor een schermlezer en voor Google verandert er niets), en het
+     staat staand zodat het ook echt iets voorstelt op dat formaat. */
+  @media (max-width:900px){
+    .hero{padding:118px 6vw 72px;}
+    .hero-grid > div:last-child{order:-1; margin-bottom:6px;}
+    .hero-beeld{aspect-ratio:4/5;}
+    .hero-beeld img{object-position:52% 45%;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .hero-beeld img{animation:none;}
+  }
+
 </style>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/motion.css">
 </head>
 <body>
 
@@ -800,21 +885,23 @@
 <section class="hero" id="home">
   <div class="hero-grid">
     <div>
-      <p class="eyebrow">Welkom &middot; Oisterwijk</p>
+      <p class="eyebrow">Micropigmentatie &middot; Oisterwijk</p>
       <h1>Minder haar dan u wilt.<br>Of pigment waar u <em>spijt</em> van heeft.</h1>
-      <p class="lede">Dunner wordend haar, een litteken dat opvalt, wenkbrauwen die niet meer kloppen, of pigment dat weg moet. Dat is wat hier gebeurt &mdash; in Medisch Centrum De Voorste Stroom in Oisterwijk, altijd op afspraak en altijd met een gratis, vrijblijvend consult vooraf.</p>
+      <p class="lede">Dunner wordend haar, een litteken dat opvalt, wenkbrauwen die niet meer kloppen, of pigment dat weg moet. Met pigment en laser brengen we het terug in balans &mdash; zo precies dat het niet opvalt, terwijl u het zelf wel merkt. In Medisch Centrum De Voorste Stroom in Oisterwijk, altijd op afspraak en altijd met een gratis, vrijblijvend consult vooraf.</p>
 
       <a class="hero-rating" href="#reviews">
         <span class="stars" role="img" aria-label="Vijf sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
         <span>Beoordeeld op Google</span>
       </a>
       <div class="hero-ctas">
-        <a href="#contact" class="btn-primary">Plan een persoonlijk consult</a>
-        <a href="#behandelingen" class="btn-ghost">Bekijk de behandelingen</a>
+        <a href="#contact" class="btn-primary">Plan een gratis consult</a>
+        <a href="#wegwijzer" class="btn-ghost">Welke behandeling past bij mij?</a>
       </div>
     </div>
     <div>
-      <figure class="shot shot-hero"><img src="images/medisch-centrum-voorste-stroom.jpg" alt="Medisch Centrum De Voorste Stroom in Oisterwijk, waar MHP Centrum gevestigd is" loading="eager" width="525" height="356"></figure>
+      <figure class="hero-beeld">
+        <img src="images/hero-behandeling.jpg" srcset="images/hero-behandeling-klein.jpg 900w, images/hero-behandeling.jpg 1800w" sizes="(max-width:900px) 92vw, 46vw" alt="Allen de Koning brengt pigment aan bij de wenkbrauwen van een cliënt in de behandelkamer" loading="eager" fetchpriority="high" width="1800" height="1202">
+      </figure>
     </div>
   </div>
 </section>
@@ -1671,5 +1758,6 @@ sections.forEach(s=>{ if(s) navIO.observe(s); });
 </script>
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 <script src="/js/mhp.js" defer></script>
+<script src="/js/motion.js" defer></script>
 </body>
 </html>
