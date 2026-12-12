@@ -318,38 +318,47 @@
 
   /* ---------- TREATMENTS ---------- */
   .treat-head{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;}
-  /* Segmented control: every unselected tab sits on the darker sage so the
-     group reads as one object, and the selected one lifts to the light
-     surface with a gold marker. */
-  .tabs{display:flex; flex-wrap:wrap; gap:6px; margin:44px 0 0;}
-  .tab-btn{
-    font-family:var(--label); font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
-    padding:13px 20px;
-    border:1px solid rgba(26,29,24,0.12);
-    color:var(--text); background:var(--band);
-    cursor:pointer;
-    box-shadow:inset 0 2px 0 transparent;
-    transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  /* Drie categorieen in plaats van vijf losse tabs. Naar het voorbeeld van
+     The OWO: een paneel is een foto met een staand label eronder, en de
+     behandelingen staan er als lijst in. Zo valt meteen te zien dat wij
+     pigment aanbrengen, weghalen en de huid zelf behandelen - en passen
+     carbon facial en volumebehandeling er ook in, die in de tabs ontbraken. */
+  .cats{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:44px;}
+  @media (max-width:860px){ .cats{grid-template-columns:1fr; gap:26px; margin-top:34px;} }
+  .cat{background:var(--panel); border:1px solid var(--line); display:flex; flex-direction:column;}
+  .cat-beeld{position:relative; aspect-ratio:3/4; overflow:hidden;}
+  /* Op een telefoon moet het paneel niet een heel scherm vullen, maar een
+     liggende uitsnede sneed bij paneel 1 juist de hoofdhuid eraf - precies
+     waar het om gaat. Vierkant toont driekwart van een staand portret,
+     en het beeld is naar boven verankerd zodat de kruin in beeld blijft. */
+  @media (max-width:860px){
+    .cat-beeld{aspect-ratio:1/1;}
+    .cat-beeld img{object-position:50% 10%;}
   }
-  .tab-btn:hover{background:#a9aa9d; border-color:rgba(26,29,24,0.24);}
-  .tab-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-  .tab-btn.active{
-    background:var(--surface);
-    border-color:rgba(26,29,24,0.14);
-    box-shadow:inset 0 2px 0 var(--accent);
-  }
+  .cat-beeld img{width:100%; height:100%; object-fit:cover; display:block;
+                 transition:transform 1.3s cubic-bezier(.2,.7,.2,1);}
+  .cat:hover .cat-beeld img{transform:scale(1.045);}
+  /* Verloop zodat het label leesbaar blijft, waar de foto ook licht is. */
+  .cat-beeld::after{content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(to top, rgba(26,29,24,0.84) 0%, rgba(26,29,24,0.30) 40%, rgba(26,29,24,0) 70%);}
+  .cat-label{position:absolute; left:22px; right:22px; bottom:20px; z-index:1;}
+  .cat-num{display:block; font-family:var(--serif); font-size:13px; color:#c9a04a;
+           letter-spacing:0.06em; margin-bottom:7px;}
+  .cat-titel{display:block; font-family:var(--label); text-transform:uppercase;
+             letter-spacing:0.13em; font-size:13px; line-height:1.5; color:#f4f2ea;}
+  .cat-body{padding:21px 23px 23px;}
+  .cat-tekst{color:var(--stone); font-size:14px; margin-bottom:17px;}
+  .cat-lijst{list-style:none; margin:0; padding:0; border-top:1px solid var(--line);}
+  .cat-lijst li{border-bottom:1px solid var(--line);}
+  .cat-lijst a{display:flex; justify-content:space-between; align-items:center; gap:12px;
+               padding:11px 0; font-family:var(--label); font-size:11px;
+               letter-spacing:0.09em; text-transform:uppercase; color:var(--text);
+               transition:color .25s ease;}
+  .cat-lijst a:hover{color:var(--gold);}
+  .cat-lijst a:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .cat-pijl{color:var(--gold); transition:transform .3s ease;}
+  .cat-lijst a:hover .cat-pijl{transform:translateX(3px);}
 
-  .tab-panels{margin-top:40px; position:relative; min-height:280px;}
-  .tab-panel{
-    display:none; grid-template-columns:0.9fr 1.1fr; gap:50px; align-items:center;
-  }
-  .tab-panel.active{display:grid;}
-  .tab-visual{aspect-ratio:1/1; border:1px solid var(--line); background:var(--panel); position:relative; overflow:hidden;}
-  .tab-visual svg{width:100%; height:100%;}
-  .tab-num{font-family:var(--serif); font-size:14px; color:var(--gold-bright); margin-bottom:10px; letter-spacing:0.05em;}
-  .tab-panel h3{font-size:clamp(22px,3vw,30px); margin-bottom:16px;}
-  .tab-panel p{color:var(--stone); font-size:15px; max-width:480px;}
-  @media (max-width:760px){ .tab-panel.active{grid-template-columns:1fr;} }
 
   /* ---------- PROCESS ---------- */
   .proces-cta{margin-top:40px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
@@ -1007,58 +1016,55 @@
       <p class="lede">Van een haarlijn die terug moet komen tot pigment dat er juist niet meer hoort te zitten. Wat in uw geval past, bepalen we samen &mdash; iedere behandeling begint met een gratis, persoonlijk consult.</p>
     </div>
 
-    <div class="tabs" id="tabButtons">
-      <button class="tab-btn active" data-tab="0">Hoofdhuidcamouflage</button>
-      <button class="tab-btn" data-tab="1">Scalp Micropigmentatie</button>
-      <button class="tab-btn" data-tab="2">Littekencamouflage</button>
-      <button class="tab-btn" data-tab="3">Wenkbrauwen</button>
-      <button class="tab-btn" data-tab="4">Laser Tattoo Verwijdering</button>
-    </div>
-
-    <div class="tab-panels" id="tabPanels">
-      <div class="tab-panel active" data-panel="0">
-        <div class="tab-visual"><img src="images/resultaat-shading-tab.jpg" loading="lazy" decoding="async" alt="Voor en na: de hoofdhuid schijnt niet meer door na hoofdhuidcamouflage" style="width:100%;height:100%;object-fit:cover;"></div>
-        <div>
-          <p class="tab-num">01 — Voor dunner wordend haar</p>
-          <h3>Hoofdhuidcamouflage</h3>
-          <p>Ook wel scalp shading. Een zacht veld pigment legt de schaduw terug die vol haar op de hoofdhuid werpt, zodat het doorschijnen verdwijnt. Niets geschoren, uw eigen kapsel blijft.</p>
-          <a href="hoofdhuidcamouflage.html" style="font-family:var(--label); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);">Lees de volledige gids →</a>
+    <div class="cats">
+      <div class="cat">
+        <div class="cat-beeld">
+          <img src="images/cat-aanbrengen.jpg" width="720" height="960" loading="lazy" decoding="async" alt="Resultaat van scalp micropigmentatie: een strak afgetekende haarlijn op een geschoren hoofd">
+          <span class="cat-label">
+            <span class="cat-num">01</span>
+            <span class="cat-titel">Pigment<br>aanbrengen</span>
+          </span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-tekst">Haar dat dunner wordt, een litteken dat oplicht, wenkbrauwen die er niet meer zijn. Pigment brengt terug wat er hoorde te zitten.</p>
+          <ul class="cat-lijst">
+            <li><a href="scalp-micropigmentatie.html">Scalp micropigmentatie<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="hoofdhuidcamouflage.html">Hoofdhuidcamouflage<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="volumebehandeling.html">Volumebehandeling<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="hairstroke-wenkbrauwen.html">Wenkbrauwen<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="littekencamouflage.html">Littekencamouflage<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
         </div>
       </div>
-      <div class="tab-panel" data-panel="1">
-        <div class="tab-visual"><img src="images/resultaat-smp-tab.jpg" loading="lazy" decoding="async" alt="Voor en na resultaat Scalp Micropigmentatie" style="width:100%;height:100%;object-fit:cover;"></div>
-        <div>
-          <p class="tab-num">02 — Voor de kalende man</p>
-          <h3>Scalp Micropigmentatie (SMP)</h3>
-          <p>Een geschoren, strak gedefinieerde haarlijn die volume en jeugdigheid teruggeeft. Duizenden micro-pigmentpuntjes bootsen de illusie van echte haarfollikels na — ook effectief bij alopecia van de hoofdhuid.</p>
-          <a href="scalp-micropigmentatie.html" style="font-family:var(--label); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);">Lees de volledige gids →</a>
+      <div class="cat">
+        <div class="cat-beeld">
+          <img src="images/behandeling-laser-tab.jpg" loading="lazy" decoding="async" alt="Allen de Koning verwijdert met de picosecondelaser pigment van een onderarm">
+          <span class="cat-label">
+            <span class="cat-num">02</span>
+            <span class="cat-titel">Pigment weghalen<br>of herstellen</span>
+          </span>
+        </div>
+        <div class="cat-body">
+          <p class="cat-tekst">Een tatoeage die weg moet, of pigmentatie van eerder die niet goed uitpakte. Vaak de eerste stap naar een nieuw resultaat.</p>
+          <ul class="cat-lijst">
+            <li><a href="laser-tattoo-verwijdering.html">Laser tattoo verwijdering<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="correctie-en-herstel.html">Correctie en herstel<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
         </div>
       </div>
-      <div class="tab-panel" data-panel="2">
-        <div class="tab-visual"><img src="images/precisiewerk-behandeling.jpg" loading="lazy" decoding="async" alt="Precisiewerk tijdens een MHP behandeling" style="width:100%;height:100%;object-fit:cover;"></div>
-        <div>
-          <p class="tab-num">03 — Na een haartransplantatie</p>
-          <h3>Littekencamouflage</h3>
-          <p>Gespecialiseerd in het camoufleren van FUE- en strip-littekens na haartransplantatie. Pigment wordt zorgvuldig afgestemd op huidtint en omliggende haardichtheid voor een naadloos resultaat.</p>
-          <a href="littekencamouflage.html" style="font-family:var(--label); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);">Lees de volledige gids →</a>
+      <div class="cat">
+        <div class="cat-beeld">
+          <img src="images/carbon-facial-behandeling.jpg" loading="lazy" decoding="async" alt="Een carbon facial in behandeling: het koolstofmasker op de huid onder de laser">
+          <span class="cat-label">
+            <span class="cat-num">03</span>
+            <span class="cat-titel">Huid&shy;behandeling</span>
+          </span>
         </div>
-      </div>
-      <div class="tab-panel" data-panel="3">
-        <div class="tab-visual"><img src="images/resultaat-powderbrows-tab.jpg" loading="lazy" decoding="async" alt="Voor en na resultaat Powder Brows" style="width:100%;height:100%;object-fit:cover;"></div>
-        <div>
-          <p class="tab-num">04 — Voor volle, natuurlijke wenkbrauwen</p>
-          <h3>Wenkbrauwen</h3>
-          <p>Van subtiel tot vol gedefinieerd: nano-hairstroke voor een haarstrengetjes-effect, powder brows voor een zachte, ingekleurde look, een combinatie van beide (combi brows), of shaded hairstroke brows voor extra diepte. Welke techniek het beste bij uw wenkbrauwvorm en huidtype past, bepalen we samen tijdens het consult.</p>
-          <a href="hairstroke-wenkbrauwen.html" style="font-family:var(--label); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);">Lees de volledige gids →</a>
-        </div>
-      </div>
-      <div class="tab-panel" data-panel="4">
-        <div class="tab-visual"><img src="images/behandeling-laser-tab.jpg" loading="lazy" decoding="async" alt="Allen de Koning verwijdert met de picosecondlaser een tattoe op de onderarm van een cli&euml;nt" style="width:100%;height:100%;object-fit:cover;"></div>
-        <div>
-          <p class="tab-num">05 — Correctie & verwijdering</p>
-          <h3>Laser Tattoo Verwijdering</h3>
-          <p>Met Picosecond-laserapparatuur verwijderen we ongewenst pigment veilig en gecontroleerd — vaak een voorbereidende stap voor een nieuwe, verfijnde behandeling. Tijdens de hele sessie koelt een cryo-koeler de huid met lucht van zo'n −40 °C, zodat de pulsen een stuk draaglijker zijn.</p>
-          <a href="laser-tattoo-verwijdering.html" style="font-family:var(--label); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);">Lees de volledige gids →</a>
+        <div class="cat-body">
+          <p class="cat-tekst">Geen pigment, maar de huid zelf: verstopte poriën, grove structuur en een ongelijke teint.</p>
+          <ul class="cat-lijst">
+            <li><a href="carbon-facial.html">Carbon facial<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1584,18 +1590,6 @@ function wireForm(formId, statusId){
 }
 wireForm('modelForm', 'formStatus');
 wireForm('contactForm', 'contactFormStatus');
-
-// ---- tabs ----
-const tabBtns = document.querySelectorAll('.tab-btn');
-const tabPanels = document.querySelectorAll('.tab-panel');
-tabBtns.forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    tabBtns.forEach(b=>b.classList.remove('active'));
-    tabPanels.forEach(p=>p.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector(`.tab-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
-  });
-});
 
 // ---- faq accordion ----
 document.querySelectorAll('.faq-item').forEach(item=>{

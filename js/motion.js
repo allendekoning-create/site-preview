@@ -24,7 +24,7 @@
 
   var SELECTORS = [
     'h2', 'figure', '.spec-box', '.cta-box', '.let-op',
-    '.related', '.card', '.tarief', '.review', '.hero-beeld'
+    '.related', '.card', '.tarief', '.review', '.hero-beeld', '.cat'
   ].join(', ');
 
   var STAP = 60;      // ms tussen buren
