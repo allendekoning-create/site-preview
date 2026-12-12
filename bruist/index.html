@@ -147,6 +147,12 @@
   /* De QR-code in de advertentie zegt "scan voor de voor- en nafoto's",
      maar die staan pas 3,7 schermen naar beneden. Wie daarvoor scande
      krijgt hier dus een directe route, zonder de rest weg te duwen. */
+  /* Bovenaan staat dezelfde opname als in de advertentie, want daar gaat het
+     om herkennen. Hier onderaan mag het juist warm zijn: de lezer heeft de
+     pagina gelezen en staat op het punt te bellen. Vandaar een andere opname
+     uit dezelfde shoot, dichterbij en open. */
+  .slot-portret{margin:0 auto 26px; max-width:430px;}
+  .slot-portret img{width:100%; height:auto; display:block; border:1px solid var(--line);}
   .naar-voor-na{margin:14px 0 0;}
   .naar-voor-na a{font-family:var(--label); font-size:13px; letter-spacing:0.09em;
                   text-transform:uppercase; color:var(--text); text-decoration:none;
@@ -527,6 +533,9 @@
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="wrap narrow">
+    <figure class="slot-portret">
+      <img src="/images/allen-portret-warm.jpg" alt="Allen de Koning in zijn praktijk in Oisterwijk" width="1000" height="750" loading="lazy" decoding="async">
+    </figure>
     <h2>Of vraag het gewoon even</h2>
 
     <div class="contact">
