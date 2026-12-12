@@ -152,8 +152,15 @@
   /* figure-stijlen ontbraken op deze pagina: een beeld met width="1000"
      liep daardoor buiten het scherm op mobiel. */
   figure{margin:34px 0 44px;}
-  /* staande voor-en-nafoto: anders beslaat hij op desktop het halve scherm */
-  figure.voor-na{max-width:430px; margin-left:auto; margin-right:auto;}
+  /* voor-en-na: twee losse beelden, zodat elk zijn eigen label en alt krijgt */
+  figure.voor-na{max-width:560px; margin-left:auto; margin-right:auto;}
+  .paar{display:grid; gap:10px;}
+  .paar > div{position:relative;}
+  .paar img{width:100%; height:auto; display:block; border:1px solid var(--line);}
+  .paar-label{position:absolute; top:10px; left:10px; z-index:1;
+              font-family:var(--label); font-size:10px; letter-spacing:0.14em;
+              text-transform:uppercase; color:var(--panel);
+              background:rgba(26,29,24,0.62); padding:4px 9px;}
   figure img{width:100%; height:auto; display:block; border:1px solid var(--line);}
 
   /* spec-box, spec-list en let-op overgenomen uit carbon-facial; deze
@@ -271,7 +278,7 @@
   <h1>Hairstroke wenkbrauwen: permanente make-up uitgelegd</h1>
   <p class="meta">Laatst bijgewerkt: 12 december 2026 · Door Allen de Koning, Hair Stroke Eyebrow Artiest</p>
 
-  <div class="hero-media"><img src="images/hero-wenkbrauwen.jpg" alt="Allen de Koning brengt pigment aan bij de wenkbrauwen van een cli&euml;nt in de behandelkamer" width="1400" height="1050" loading="eager" fetchpriority="high"></div>
+  <div class="hero-media"><img src="images/hero-wenkbrauwen.jpg" alt="Geheelde wenkbrauw van dichtbij: vorm, boog en staart opgebouwd met pigment" width="640" height="480" loading="eager" fetchpriority="high"></div>
 
   <p>Volle, gedefinieerde wenkbrauwen zonder dagelijks potlood of gel. Met een fijne naald gaat pigment in de bovenste huidlagen &mdash; in de vorm van losse haartjes, als een zachte vulling, of een combinatie. Welke techniek bij u past hangt af van uw huid, uw gezicht en wat er nog staat.</p>
 
@@ -335,9 +342,17 @@
     <li><b>Nakijken en nazorg.</b> U krijgt een nazorgkaartje mee en we plannen de nabehandeling.</li>
   </ol>
 
+  <figure>
+    <img src="images/wenkbrauwen-behandeling.jpg" alt="Allen de Koning brengt pigment aan bij de wenkbrauwen van een cli&euml;nt in de behandelkamer" width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>De vorm is dan al voorgetekend en goedgekeurd</figcaption>
+  </figure>
+
   <figure class="voor-na">
-    <img src="images/wenkbrauwen-voor-na-2.webp" alt="Wenkbrauwen voor en na: boven de eigen, naar de buitenkant toe dunner wordende wenkbrauwen, onder dezelfde wenkbrauwen opgebouwd met pigment" width="1200" height="1600" loading="lazy" decoding="async">
-    <figcaption>Boven de eigen wenkbrauwen, onder het resultaat</figcaption>
+    <div class="paar">
+      <div><span class="paar-label">Voor</span><img src="images/wenkbrauwen-voor.webp" alt="Wenkbrauwen voor de behandeling: dun, bleek en zonder uitgesproken vorm" width="1000" height="500" loading="lazy" decoding="async"></div>
+      <div><span class="paar-label">Na</span><img src="images/wenkbrauwen-na.webp" alt="Dezelfde wenkbrauwen na de behandeling: opgebouwde vorm met zichtbare haartjes" width="1000" height="500" loading="lazy" decoding="async"></div>
+    </div>
+    <figcaption>Dezelfde cli&euml;nt, hetzelfde licht &mdash; geheeld resultaat</figcaption>
   </figure>
 
   <aside class="review-blok">
