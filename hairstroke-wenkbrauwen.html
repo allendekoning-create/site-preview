@@ -147,6 +147,87 @@
     .header-links a{font-size:10px; letter-spacing:0.08em;}
     .wrap{padding-top:116px;}
   }
+  /* figure-stijlen ontbraken op deze pagina: een beeld met width="1000"
+     liep daardoor buiten het scherm op mobiel. */
+  figure{margin:34px 0 44px;}
+  figure img{width:100%; height:auto; display:block; border:1px solid var(--line);}
+
+  /* spec-box, spec-list en let-op overgenomen uit carbon-facial; deze
+     pagina gebruikte ze wel maar had de stijlen niet. */
+  .spec-box{margin:44px 0; border:1px solid var(--line); background:rgba(86,64,15,0.05);}
+  .spec-box h3{font-family:var(--label); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin:0; padding:20px 24px; border-bottom:1px solid var(--line);}
+  .spec-list{display:grid; grid-template-columns:1fr 1fr;}
+  .spec-list > div{padding:16px 24px; border-bottom:1px solid rgba(86,64,15,0.12);}
+  .spec-list > div:nth-child(odd){border-right:1px solid rgba(86,64,15,0.12);}
+  .spec-list dt{font-family:var(--label); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone-dim); margin-bottom:4px;}
+  .spec-list dd{color:var(--cream); font-size:15px; margin:0;}
+  @media (max-width:600px){ .spec-list{grid-template-columns:1fr;} .spec-list > div:nth-child(odd){border-right:none;} }
+  .let-op{margin:40px 0; padding:26px 28px; border:1px solid var(--line); border-left:3px solid var(--gold); background:var(--panel);}
+  .let-op h3{margin:0 0 10px; font-size:17px;}
+  .let-op p:last-child, .let-op ul:last-child{margin-bottom:0;}
+
+  /* ---------- SCANBARE OPMAAK ----------
+     Allen en zijn partner vonden deze pagina te veel tekst, en dat klopte:
+     1379 woorden, 24 alinea's en maar 3 beelden - de slechtste verhouding
+     van de site. De inhoud is niet geschrapt maar verplaatst: wat iemand
+     nodig heeft om te kiezen staat hier in korte blokken, de verdieping
+     staat in het blogartikel waar onderaan elk blok naar verwezen wordt.
+     Zo verdwijnt er geen enkel woord uit de index. */
+
+  .kernpunten{display:grid; grid-template-columns:1fr;
+              gap:1px; background:var(--line); border:1px solid var(--line); margin:34px 0 44px;}
+  @media (min-width:560px){ .kernpunten{grid-template-columns:1fr 1fr;} }
+  /* Stond eerst op var(--bg); dat token bestaat op deze pagina niet, dus de
+     tegels waren doorzichtig en je keek tegen de rasterkleur aan. */
+  .kernpunt{background:var(--panel); padding:22px 22px 20px;}
+  .kernpunt .ikoon{display:block; width:26px; height:26px; color:var(--gold-bright); margin-bottom:12px;}
+  .kernpunt .ikoon svg{width:100%; height:100%; display:block; overflow:visible;}
+  .kernpunt b{display:block; font-family:var(--serif); font-size:17px; font-weight:500; margin-bottom:5px;}
+  .kernpunt span{font-size:15.5px; color:var(--stone); line-height:1.5;}
+
+  .wel-niet{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:34px 0 44px;}
+  @media (max-width:620px){ .wel-niet{grid-template-columns:1fr; gap:16px;} }
+  /* Als kale omlijnde vakken op het zand oogde dit vlak. Nu crèmekleurige
+     kaarten met een zachte schaduw, zodat ze van de achtergrond loskomen -
+     dezelfde schaduwtaal als het uitklapmenu in de kop. De gekleurde
+     bovenrand scheidt bovendien meteen "wel" van "niet". */
+  .wel-niet > div{background:var(--panel); border:1px solid var(--line);
+                  border-top:3px solid var(--gold); padding:22px 24px 20px;
+                  box-shadow:0 10px 26px rgba(26,29,24,0.11);}
+  .wel-niet > div.niet{border-top-color:rgba(26,29,24,0.34);
+                       box-shadow:0 6px 18px rgba(26,29,24,0.07);}
+  .wel-niet h3{font-family:var(--label); font-size:12px; letter-spacing:0.14em;
+               text-transform:uppercase; margin:0 0 14px;}
+  .wel h3{color:var(--gold);}
+  .niet h3{color:var(--stone-dim);}
+  .wel-niet ul{list-style:none; margin:0; padding:0;}
+  .wel-niet li{position:relative; padding-left:26px; margin-bottom:11px; font-size:16.5px; line-height:1.5;}
+  .wel-niet li:last-child{margin-bottom:0;}
+  .wel li::before{content:""; position:absolute; left:0; top:7px; width:13px; height:7px;
+                  border-left:2px solid var(--gold-bright); border-bottom:2px solid var(--gold-bright);
+                  transform:rotate(-45deg);}
+  .niet li::before{content:""; position:absolute; left:2px; top:8px; width:12px; height:2px;
+                   background:var(--stone-dim);}
+
+  .stappen{list-style:none; margin:30px 0 44px; padding:0; counter-reset:stap;}
+  .stappen li{counter-increment:stap; position:relative; padding-left:52px; margin-bottom:20px;}
+  .stappen li:last-child{margin-bottom:0;}
+  .stappen li::before{content:counter(stap,decimal-leading-zero); position:absolute; left:0; top:-2px;
+                      font-family:var(--label); font-size:15px; letter-spacing:0.06em;
+                      color:var(--gold-bright);}
+  .stappen li::after{content:""; position:absolute; left:11px; top:20px; bottom:-20px; width:1px;
+                     background:var(--line);}
+  .stappen li:last-child::after{display:none;}
+  .stappen b{font-family:var(--serif); font-weight:500;}
+
+  .meer-lezen{display:block; margin:34px 0 48px; padding:20px 24px;
+              border:1px solid var(--line); border-left:3px solid var(--gold);
+              text-decoration:none; color:inherit;}
+  .meer-lezen:hover{border-left-color:var(--gold-bright); background:rgba(86,64,15,0.04);}
+  .meer-lezen em{display:block; font-family:var(--label); font-style:normal; font-size:11px;
+                 letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;}
+  .meer-lezen b{display:block; font-family:var(--serif); font-size:18px; font-weight:500; margin-bottom:4px;}
+  .meer-lezen span{font-size:15.5px; color:var(--stone);}
 </style>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -184,43 +265,106 @@
   <nav class="breadcrumb"><a href="index.html">Home</a> / <a href="kennisbank.html">Kennisbank</a> / Hairstroke Wenkbrauwen</nav>
   <p class="eyebrow">Behandelgids</p>
   <h1>Hairstroke wenkbrauwen: permanente make-up uitgelegd</h1>
-  <p class="meta">Laatst bijgewerkt: 29 augustus 2026 · Door Allen de Koning, Hair Stroke Eyebrow Artiest</p>
+  <p class="meta">Laatst bijgewerkt: 12 december 2026 · Door Allen de Koning, Hair Stroke Eyebrow Artiest</p>
 
-  <div class="hero-media"><img src="images/behandeling-wenkbrauwen.jpg" alt="Wireless PMU-machine voor hairstroke wenkbrauwen" loading="lazy"></div>
+  <div class="hero-media"><img src="images/hero-wenkbrauwen.jpg" alt="Wenkbrauw met nano-hairstroke van dichtbij: losse haartjes in de groeirichting van het eigen haar" width="700" height="525" loading="eager" fetchpriority="high"></div>
 
-  <p>Volle, gedefinieerde wenkbrauwen zonder dagelijks potlood of gel: dat is het doel van hairstroke wenkbrauwen. Met verschillende technieken wordt pigment aangebracht dat de vorm van echte wenkbrauwharen nabootst of een zachte, ingekleurde look creëert — afgestemd op gezicht, huidtype en persoonlijke voorkeur.</p>
+  <p>Volle, gedefinieerde wenkbrauwen zonder dagelijks potlood of gel. Met een fijne naald gaat pigment in de bovenste huidlagen &mdash; in de vorm van losse haartjes, als een zachte vulling, of een combinatie. Welke techniek bij u past hangt af van uw huid, uw gezicht en wat er nog staat.</p>
 
-  <h2>Welke technieken zijn er?</h2>
-  <h3>Nano-hairstroke</h3>
-  <p>Met een ultrafijne naald worden individuele, haardunne lijntjes gezet die de richting en structuur van echte wenkbrauwharen volgen. Dit geeft het meest natuurlijke, "haartje-voor-haartje"-effect en is met name geliefd bij cliënten die een subtiel, ongeverfd resultaat willen.</p>
-  <h3>Powder brows</h3>
-  <p>In plaats van losse haarlijntjes wordt hier een zachte, egale kleurschaduw aangebracht — vergelijkbaar met het effect van wenkbrauwpoeder. Dit geeft een net iets voller, meer ingekleurd resultaat en is een populaire keuze voor een gedefinieerde daglook.</p>
-  <h3>Combi brows</h3>
-  <p>Een combinatie van beide technieken: hairstrokes aan de randen voor natuurlijke overgangen, met een zachte poeder-vulling in het midden voor extra volume en definitie.</p>
+  <div class="kernpunten">
+    <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 27l1.2-5.1L20.4 7.7a2.6 2.6 0 0 1 3.7 0l.2.2a2.6 2.6 0 0 1 0 3.7L10.1 25.8z"/><path d="M18.6 9.5l3.9 3.9"/></svg></span><b>De vorm eerst</b><span>Alles wordt voorgetekend met potlood. Pas als u akkoord bent, gaat de naald erin.</span></div>
+    <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21c3.4-4.2 7.3-6.6 11.6-7.2"/><path d="M8 24c3.6-4.6 7.9-7.2 12.8-7.8"/><path d="M12 26.5c3.4-4.2 7.1-6.6 11.2-7.2"/></svg></span><b>Vier technieken</b><span>Van haartje voor haartje tot een zachte poedervulling &mdash; of beide.</span></div>
+    <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="16" cy="16" r="11"/><path d="M20.4 11.6a5.6 5.6 0 0 0-8 1.9 7.3 7.3 0 0 0 0 5 5.6 5.6 0 0 0 8 1.9"/><path d="M9.6 14.7h7.1M9.6 17.6h7.1"/></svg></span><b>&euro;&nbsp;400</b><span>Inclusief het voortekenen en het consult. Nabehandeling na zes tot acht weken: &euro;&nbsp;75.</span></div>
+    <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="7.5" width="22" height="19" rx="1.6"/><path d="M5 13h22M11 4.5v5M21 4.5v5"/></svg></span><b>Het vervaagt</b><span>Het zit ondieper dan een tatoeage en zakt over de jaren weg. Geen onuitwisbare keuze.</span></div>
+  </div>
 
-  <h2>Welke techniek past bij mij?</h2>
-  <p>Dit hangt af van onder meer huidtype (bij een vette huid houden fijne hairstrokes minder scherp lang stand dan powder brows), de gewenste intensiteit en persoonlijke stijl. Dit wordt tijdens het consult samen bepaald.</p>
+  <h2>Welke techniek past bij u?</h2>
+  <p>Wij werken met vier technieken. Tijdens het consult kijken we naar uw huidtype, uw wenkbrauwvorm en hoeveel eigen haar er nog staat &mdash; en zeggen we eerlijk welke het beste uitpakt.</p>
 
-  <h2>Hoe verloopt de behandeling?</h2>
-  <p>Voorafgaand aan de pigmentatie wordt de wenkbrauwvorm zorgvuldig voorgetekend en samen met u afgestemd — pas als de vorm klopt, wordt er gestart met pigmenteren. De meeste cliënten ervaren een milde, doffe sensatie; verdoving is meestal niet nodig. Wij mogen die zelf niet voorschrijven of verstrekken; wilt u het toch, dan kunt u het via uw huisarts verkrijgen en meebrengen.</p>
+  <ol class="stappen">
+    <li><b>Nano-hairstroke.</b> Haardunne lijntjes in de groeirichting van uw eigen haar. Het meest natuurlijke resultaat, en de keuze voor wie niet wil dat het opvalt.</li>
+    <li><b>Powder brows.</b> Een zachte, egale schaduw, zoals wenkbrauwpoeder. Voller en meer ingekleurd &mdash; een gedefinieerde daglook.</li>
+    <li><b>Combi brows.</b> Hairstrokes aan de randen voor een natuurlijke overgang, met een poedervulling in het midden voor volume.</li>
+    <li><b>Shaded hairstroke brows.</b> Losse haartjes met een lichte schaduw eronder, voor extra diepte zonder dat het ingekleurd oogt.</li>
+  </ol>
 
+  <div class="wel-niet">
+    <div class="wel">
+      <h3>Hier werkt het goed voor</h3>
+      <ul>
+        <li>Wenkbrauwen die naar de buitenkant dunner worden</li>
+        <li>Een vorm die niet meer klopt</li>
+        <li>Elke ochtend potlood of gel</li>
+        <li>Haar dat door leeftijd of hormonen terugloopt</li>
+        <li>Een litteken of kale plek in de wenkbrauw</li>
+      </ul>
+    </div>
+    <div class="niet">
+      <h3>Goed om te weten</h3>
+      <ul>
+        <li>Het is geen tatoeage en blijft niet eeuwig zitten</li>
+        <li>Bij een vette huid houden fijne lijntjes minder scherp stand</li>
+        <li>De eerste dagen oogt het donkerder dan het wordt</li>
+        <li>Een nabehandeling hoort erbij, geen bijbetaling achteraf</li>
+      </ul>
+    </div>
+  </div>
 
-  <figure class="result-fig">
-    <img src="images/wenkbrauwen-voor-na.webp" alt="Wenkbrauwen voor en na: boven de eigen, naar de buitenkant toe dunner wordende wenkbrauwen, onder dezelfde wenkbrauwen haartje voor haartje opgebouwd" loading="lazy" width="1000" height="1000">
-    <figcaption>
-      <span class="rf-label">Voor en na</span>
-      Boven de eigen wenkbrauwen, onder het resultaat. De vorm is eerst voorgetekend en pas daarna haartje voor haartje opgebouwd, in de groeirichting van het eigen haar. Let vooral op de buitenkant: daar was het het dunst, en juist daar is de vorm weer doorgetrokken.
-    </figcaption>
+  <div class="spec-box">
+    <h3>Behandeling in het kort</h3>
+    <div class="spec-list">
+      <div><dt>Wat het doet</dt><dd>Vorm en volume in de wenkbrauw</dd></div>
+      <div><dt>Duur</dt><dd>Ongeveer twee tot tweeënhalf uur</dd></div>
+      <div><dt>Gevoel tijdens</dt><dd>Mild en dof; verdoving meestal niet nodig</dd></div>
+      <div><dt>Nabehandeling</dt><dd>Na zes tot acht weken, &euro;&nbsp;75</dd></div>
+      <div><dt>Hoelang het blijft</dt><dd>Het vervaagt geleidelijk; een opfrisbeurt houdt het fris</dd></div>
+      <div><dt>Prijs</dt><dd>&euro;&nbsp;400</dd></div>
+      <div><dt>Afspraak</dt><dd>Uitsluitend op afspraak, na consult</dd></div>
+    </div>
+  </div>
+
+  <h2>Hoe de afspraak verloopt</h2>
+  <ol class="stappen">
+    <li><b>Voortekenen.</b> De vorm wordt met potlood opgebouwd en samen met u bekeken. Dit is het moment om iets te zeggen &mdash; pas als u akkoord bent gaan we verder.</li>
+    <li><b>Kleur kiezen.</b> Afgestemd op uw haarkleur en huidtint, bewust een tint waar u over een jaar nog blij mee bent.</li>
+    <li><b>Pigmenteren.</b> De meeste mensen ervaren een milde, doffe sensatie. Verdoving is meestal niet nodig; wij mogen die zelf niet voorschrijven of verstrekken, maar u mag het via uw huisarts meebrengen.</li>
+    <li><b>Nakijken en nazorg.</b> U krijgt een nazorgkaartje mee en we plannen de nabehandeling.</li>
+  </ol>
+
+  <figure>
+    <img src="images/wenkbrauwen-voor-na.webp" alt="Wenkbrauwen voor en na: boven de eigen, naar de buitenkant toe dunner wordende wenkbrauwen, onder dezelfde wenkbrauwen opgebouwd met pigment" width="1000" height="1000" loading="lazy" decoding="async">
+    <figcaption>Boven de eigen wenkbrauwen, onder het resultaat</figcaption>
   </figure>
 
   <aside class="review-blok">
     <p class="sterren" role="img" aria-label="5 van de 5 sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
     <blockquote>Wat een fijne ervaring! Een prachtige salon met een professionele, vriendelijke en persoonlijke benadering. Er wordt goed naar je wensen geluisterd, er wordt met je meegedacht en je krijgt eerlijk en deskundig advies. De behandeling was ontzettend prettig en het resultaat is werkelijk fantastisch: mooie, volle en toch heel natuurlijke wenkbrauwen! Precies zoals ik het graag wilde. Ik ben ontzettend blij met het resultaat.</blockquote>
-    <p class="door">Familie Van O. &middot; december 2026 &middot; de cli&euml;nte van de foto hierboven</p>
+    <p class="door">Familie Van O. &middot; december 2026</p>
   </aside>
 
-  <h2>Nazorg en resultaat</h2>
-  <p>Direct na de behandeling oogt de kleur intenser dan het uiteindelijke resultaat — dit vervaagt tijdens het helingsproces naar een zachtere, natuurlijke tint. Een vervolgsessie na enkele weken is gebruikelijk om eventuele lichte onvolkomenheden bij te werken. Met de juiste nazorg blijft het resultaat geruime tijd mooi; een touch-up na verloop van tijd houdt vorm en kleur fris.</p>
+  <h2>De eerste weken</h2>
+  <p>Vlak na de behandeling oogt de kleur een stuk donkerder en scherper dan het eindresultaat. Dat schrikt veel mensen even, en het hoort erbij: tijdens de heling zakt de kleur terug naar een zachtere tint.</p>
+
+  <div class="let-op">
+    <h3>Wat de eerste tien dagen uitmaakt</h3>
+    <ul>
+      <li>Houd de wenkbrauwen droog: geen sauna, stoombad, zwembad of intensief sporten.</li>
+      <li>Niet krabben of pulken aan de korstjes, ook niet als het kriebelt. Daar verdwijnt pigment mee.</li>
+      <li>Geen make-up, scrubs of zuren op het gebied.</li>
+      <li>Uit de zon, en daarna SPF &mdash; zonlicht laat pigment sneller vervagen.</li>
+    </ul>
+  </div>
+
+  <p>Na zes tot acht weken is de huid volledig hersteld en ziet u het echte resultaat. Dan volgt de nabehandeling: kleine oneffenheden bijwerken en de kleur waar nodig verdiepen. <strong>Die hoort bij het traject</strong> &mdash; één sessie is zelden genoeg, en dat is geen tegenvaller maar hoe de techniek werkt.</p>
+
+  <a class="meer-lezen" href="blog-wenkbrauwen-techniek-kiezen.html">
+    <em>Verder lezen</em>
+    <b>Hairstroke, powder of combi &mdash; welke past bij uw huid?</b>
+    <span>Waarom een vette huid andere keuzes vraagt, hoe de heling dag voor dag verloopt, en wat een opfrisbeurt kost.</span>
+  </a>
+
+  <h2>Wat het kost</h2>
+  <p>Een wenkbrauwbehandeling kost <strong>&euro;&nbsp;400</strong>. Daarin zit het consult, het voortekenen en de behandeling zelf. De <strong>nabehandeling na zes tot acht weken kost &euro;&nbsp;75</strong>. Onze overige tarieven staan op de <a href="tarieven.html">tarievenpagina</a>.</p>
 
   <div class="cta-box">
     <h3>Benieuwd welke techniek bij u past?</h3>
