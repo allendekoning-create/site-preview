@@ -110,6 +110,14 @@
   .btn-wa:hover{filter:brightness(1.07);}
   .btn-line{background:transparent; color:var(--cream); border-color:var(--line);}
   .btn-line:hover{border-color:var(--gold); color:var(--gold);}
+  /* De QR-code in de advertentie zegt "scan voor de voor- en nafoto's",
+     maar die staan pas 3,7 schermen naar beneden. Wie daarvoor scande
+     krijgt hier dus een directe route, zonder de rest weg te duwen. */
+  .naar-voor-na{margin:0 0 14px;}
+  .naar-voor-na a{font-family:var(--label); font-size:13px; letter-spacing:0.09em;
+                  text-transform:uppercase; color:var(--text); text-decoration:none;
+                  border-bottom:1px solid currentColor; padding-bottom:2px;}
+  .naar-voor-na a:hover{color:var(--gold);}
   .onder-knop{font-size:16px; color:var(--stone); margin-bottom:0;}
 
   .vertrouwen{list-style:none; display:flex; flex-wrap:wrap; gap:9px 20px; margin-top:24px;
@@ -254,6 +262,7 @@
           </a>
           <a class="btn btn-line" href="#contact">Liever appen of mailen</a>
         </div>
+        <p class="naar-voor-na"><a href="#voor-na">Meteen naar de voor- en nafoto&rsquo;s</a></p>
         <p class="onder-knop">Belt u liever op een rustig moment? Dat mag ook buiten kantooruren &mdash; spreek gerust iets in, dan bellen we terug.</p>
 
         <ul class="vertrouwen">
@@ -312,7 +321,7 @@
      voor boven en na onder, na EEN behandeling. Dat laatste staat met opzet in
      het bijschrift - het is geen eindresultaat, en die verwachting moeten we
      niet wekken.                        -->
-<section>
+<section id="voor-na">
   <div class="wrap narrow">
     <h2>Zo ziet dat eruit</h2>
     <p>Kijk bij de eerste twee foto&rsquo;s niet naar het haar &mdash; daaraan is niets gedaan. Kijk naar de hoofdhuid die er doorheen oplichtte.</p>

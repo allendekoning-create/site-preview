@@ -802,10 +802,14 @@
   }
   header:not(.scrolled) .brand-text{color:#f4f2ea;}
   header:not(.scrolled) .brand-text span{color:#c9a04a;}
-  header:not(.scrolled) nav.desktop-nav a,
+  /* Let op de > : alleen de links die direct in de nav staan worden licht.
+     Zonder die combinator raakt dit ook de acht links in .nav-drop-menu,
+     en dat paneel heeft zijn eigen cremekleurige achtergrond - die links
+     werden dan vrijwel wit op creme en waren onleesbaar. */
+  header:not(.scrolled) nav.desktop-nav > a,
   header:not(.scrolled) .nav-drop-btn{color:rgba(244,242,234,0.74);}
-  header:not(.scrolled) nav.desktop-nav a:hover,
-  header:not(.scrolled) nav.desktop-nav a.active,
+  header:not(.scrolled) nav.desktop-nav > a:hover,
+  header:not(.scrolled) nav.desktop-nav > a.active,
   header:not(.scrolled) .nav-drop-btn:hover{color:#f4f2ea;}
   header:not(.scrolled) .nav-cta{border-color:#c9a04a; color:#c9a04a;}
   header:not(.scrolled) .nav-cta:hover{background:#c9a04a; color:#20241d;}
