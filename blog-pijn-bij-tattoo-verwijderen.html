@@ -50,13 +50,16 @@ strong{color:var(--cream); font-weight:500;}
 /* ---------- BEHANDELINGEN DROPDOWN ----------
      Opens on hover where hover exists, and on click everywhere, so it
      works the same on a phone. Escape and an outside click close it. */
-  .nav-drop{position:relative; display:flex; align-items:center;}
+  .nav-drop{position:relative; display:flex; align-items:center; gap:6px;}
 
 @media (hover:hover){
     .nav-drop:hover .nav-drop-menu{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
   }
   @media (max-width:760px){
-    .nav-drop-menu{left:auto; right:0; transform:translateY(-6px); min-width:210px;}
+    /* Hing aan .nav-drop; die is te smal, dus liep het menu links het
+       scherm uit. Nu hangt het aan de kopregel, van rand tot rand. */
+    .nav-drop{position:static;}
+    .nav-drop-menu{left:6vw; right:6vw; transform:translateY(-6px); min-width:0;}
     .nav-drop[data-open="true"] .nav-drop-menu{transform:translateY(0);}
     @media (hover:hover){ .nav-drop:hover .nav-drop-menu{transform:translateY(0);} }
   }
@@ -82,7 +85,7 @@ strong{color:var(--cream); font-weight:500;}
   <a href="index.html" class="brand-text">MHP CENTRUM</a>
   <div class="header-links">
     <div class="nav-drop">
-      <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Behandelingen<span class="nav-caret" aria-hidden="true"></span></button>
+      <a class="nav-drop-link" href="index.html#behandelingen">Behandelingen</a><button type="button" class="nav-drop-btn nav-drop-caret" aria-expanded="false" aria-haspopup="true" aria-label="Alle behandelingen tonen"><span class="nav-caret" aria-hidden="true"></span></button>
       <div class="nav-drop-menu">
         <a href="scalp-micropigmentatie.html">Scalp micropigmentatie</a>
         <a href="hoofdhuidcamouflage.html">Hoofdhuidcamouflage</a>

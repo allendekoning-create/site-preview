@@ -703,7 +703,12 @@
   /* ---------- BEHANDELINGEN DROPDOWN ----------
      Opens on hover where hover exists, and on click everywhere, so it
      works the same on a phone. Escape and an outside click close it. */
-  .nav-drop{position:relative; display:flex; align-items:center;}
+  .nav-drop{position:relative; display:flex; align-items:center; gap:6px;}
+  .nav-drop-caret{padding:4px 2px;}
+  .nav-drop-link{text-decoration:none;}
+  /* De kop staat vast bovenin, dus een sprong naar #behandelingen
+     zou de sectietitel eronder laten verdwijnen. */
+  #behandelingen{scroll-margin-top:118px;}
   .nav-drop-btn{
     font-family:var(--label); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
     color:var(--stone); background:none; border:none; padding:0; cursor:pointer;
@@ -738,7 +743,10 @@
     .nav-drop:hover .nav-drop-menu{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
   }
   @media (max-width:760px){
-    .nav-drop-menu{left:auto; right:0; transform:translateY(-6px); min-width:210px;}
+    /* Hing aan .nav-drop; die is te smal, dus liep het menu links het
+       scherm uit. Nu hangt het aan de kopregel, van rand tot rand. */
+    .nav-drop{position:static;}
+    .nav-drop-menu{left:6vw; right:6vw; transform:translateY(-6px); min-width:0;}
     .nav-drop[data-open="true"] .nav-drop-menu{transform:translateY(0);}
     @media (hover:hover){ .nav-drop:hover .nav-drop-menu{transform:translateY(0);} }
   }
@@ -817,9 +825,12 @@
      en dat paneel heeft zijn eigen cremekleurige achtergrond - die links
      werden dan vrijwel wit op creme en waren onleesbaar. */
   header:not(.scrolled) nav.desktop-nav > a,
+  header:not(.scrolled) .nav-drop-link,
   header:not(.scrolled) .nav-drop-btn{color:rgba(244,242,234,0.74);}
   header:not(.scrolled) nav.desktop-nav > a:hover,
   header:not(.scrolled) nav.desktop-nav > a.active,
+  header:not(.scrolled) .nav-drop-link:hover,
+  header:not(.scrolled) .nav-drop:hover .nav-drop-link,
   header:not(.scrolled) .nav-drop-btn:hover{color:#f4f2ea;}
   header:not(.scrolled) .nav-cta{border-color:#c9a04a; color:#c9a04a;}
   header:not(.scrolled) .nav-cta:hover{background:#c9a04a; color:#20241d;}
@@ -868,7 +879,7 @@
   </a>
   <nav class="desktop-nav">
     <div class="nav-drop">
-      <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Behandelingen<span class="nav-caret" aria-hidden="true"></span></button>
+      <a class="nav-drop-link" href="#behandelingen">Behandelingen</a><button type="button" class="nav-drop-btn nav-drop-caret" aria-expanded="false" aria-haspopup="true" aria-label="Alle behandelingen tonen"><span class="nav-caret" aria-hidden="true"></span></button>
       <div class="nav-drop-menu">
         <a href="scalp-micropigmentatie.html">Scalp micropigmentatie</a>
         <a href="hoofdhuidcamouflage.html">Hoofdhuidcamouflage</a>
