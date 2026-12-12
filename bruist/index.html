@@ -198,6 +198,13 @@
                  font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
                  color:var(--panel); background:var(--gold); padding:3px 11px;}
   .voorna-bij{margin-top:14px; font-size:16.5px; color:var(--stone);}
+  /* Zonder deze koppen las de sectie als zes losse foto's: de lezer moest uit
+     het bijschrift afleiden welke behandeling hij zag. De kop staat over de
+     volle breedte, zodat elk paar zichtbaar bij elkaar hoort. */
+  .voorna-kop{grid-column:1 / -1; margin:26px 0 2px;
+              font-family:var(--label); font-size:12.5px; letter-spacing:0.14em;
+              text-transform:uppercase; color:var(--text); font-weight:600;}
+  .voorna-kop:first-child{margin-top:0;}
   .voorna-breed{grid-column:1 / -1;}
   .voorna-breed img{aspect-ratio:16/9;}
   /* Staand paar (de laserfoto's). De bronbeelden zijn 3:4; door die verhouding
@@ -367,6 +374,7 @@
     <p>Kijk bij de eerste twee foto&rsquo;s niet naar het haar &mdash; daaraan is niets gedaan. Kijk naar de hoofdhuid die er doorheen oplichtte.</p>
 
     <div class="voorna">
+      <h3 class="voorna-kop">Hoofdhuidcamouflage</h3>
       <figure>
         <img src="/images/camouflage-kruin-voor.webp" alt="Kruin voor de behandeling: de lichte hoofdhuid schijnt door het haar heen" width="900" height="900" loading="lazy" decoding="async">
         <span class="label">Voor</span>
@@ -377,12 +385,14 @@
       </figure>
       <p class="voorna-bij voorna-breed">Dezelfde cli&euml;nte, dezelfde kruin. Geen knipbeurt en geen kleuring &mdash; aan het haar is niets gedaan. Alleen de hoofdhuid licht niet meer op.</p>
 
+      <h3 class="voorna-kop">Wenkbrauwen</h3>
       <figure class="voorna-blok">
         <img src="/images/wenkbrauwen-voor-na.webp" alt="Wenkbrauwen voor en na: boven de eigen, naar de buitenkant toe dunner wordende wenkbrauwen, onder dezelfde wenkbrauwen haartje voor haartje opgebouwd" width="1000" height="1000" loading="lazy" decoding="async">
-        <span class="label">Wenkbrauwen &middot; voor en na</span>
+        <span class="label">Voor en na</span>
       </figure>
       <p class="voorna-bij voorna-breed">Boven de eigen wenkbrauwen, onder het resultaat. <strong>Haartje voor haartje opgebouwd</strong>, in de groeirichting van het eigen haar. Er bestaat ook een variant met een zachte vulling in plaats van losse haartjes; welke bij u past hangt af van uw huid en van wat er nog staat. <a href="/hairstroke-wenkbrauwen.html">Daarover leest u meer op de wenkbrauwpagina</a>.</p>
 
+      <h3 class="voorna-kop">Tattoo-verwijdering</h3>
       <figure class="paar-staand">
         <img src="/images/laser-infinity-voor.jpg" alt="Tatoeage op de schouder v&oacute;&oacute;r de laserbehandeling: een donker, aaneengesloten oneindigheidsteken" width="1000" height="1333" loading="lazy" decoding="async">
         <span class="label">Voor</span>
