@@ -88,12 +88,46 @@
      zonder scrollen te zien zijn. Met de foto bovenaan begon die knop pas op
      783px, oftewel onder de vouw op elk toestel met een adresbalk. */
   @media (max-width:860px){
-    .hero-grid{grid-template-columns:1fr; gap:30px;}
-    /* G&eacute;&eacute;n afwijkende verhouding hier. Eerder stond er 3/2 om de hero kort te
-       houden, maar dat sneed een middenstrook uit een 4:5-portret en haalde de
-       bovenkant van Allens hoofd eraf. Sinds de foto op de telefoon onder de
-       tekst staat is dat inkorten ook niet meer nodig: 4:5 is exact de
-       verhouding van het bronbestand, dus er gaat niets af. */
+    .hero-grid{grid-template-columns:1fr; gap:22px;}
+
+    /* De foto gaat op de telefoon visueel voorop. Deze pagina wordt bereikt
+       door een QR-code in Oisterwijk Bruist te scannen, en daar staat dezelfde
+       opname van Allen op. Wie scant moet binnen een seconde zien dat hij goed
+       zit; dat herkennen is het hele doel van de pagina.
+
+       In de DOM blijft de h1 eerst staan, dus voor een schermlezer verandert
+       er niets. Alleen de volgorde in beeld draait om.
+
+       Waarom niet gewoon 4:5, de verhouding van het bronbestand: op 390px
+       breed is dat 487px hoog, en dan begint de belknop pas rond 780px - net
+       onder de vouw. Precies daarom stond de foto hier eerder onder de tekst.
+       3:2 was ook al geprobeerd en sneed de bovenkant van Allens hoofd eraf,
+       maar dat kwam door de standaard object-position (midden), niet door de
+       verhouding zelf. Met 4:3 en het zwaartepunt naar boven blijft het hoofd
+       heel en blijft de belknop boven de vouw. */
+    .hero-grid > figure.hero-foto{order:-1;}
+    .hero-foto img{aspect-ratio:4/3; object-position:50% 16%;}
+    .hero-foto figcaption{display:none;}
+    .hero .eyebrow{margin-top:4px;}
+
+    /* Met de foto bovenaan begint de belknop rond 770px, en op een scherm van
+       667px (iPhone SE, of een grotere telefoon met de adresbalk uitgeklapt)
+       valt hij dan onder de vouw. Dat was precies de reden dat de foto hier
+       eerder onderaan stond.
+
+       In plaats van de foto terug te zetten schuift de belknop op de telefoon
+       naar boven, direct onder de begroeting. De uitleg komt eronder. Voor wie
+       hier binnenkomt na het scannen van een QR-code leest dat ook beter:
+       gezicht herkennen, begroeting lezen, bellen - en pas daarna het verhaal
+       voor wie het wil. De volgorde in de DOM blijft ongemoeid. */
+    .hero-grid > div:not(.hero-foto){display:flex; flex-direction:column;}
+    .hero .eyebrow{order:1;}
+    .hero h1{order:2;}
+    .hero .btn-rij{order:3; margin-top:18px;}
+    .hero .onder-knop{order:4; margin-bottom:18px;}
+    .hero .lead{order:5;}
+    .hero .naar-voor-na{order:6;}
+    .hero .vertrouwen{order:7;}
   }
 
   /* ---------- KNOPPEN ----------
@@ -113,7 +147,7 @@
   /* De QR-code in de advertentie zegt "scan voor de voor- en nafoto's",
      maar die staan pas 3,7 schermen naar beneden. Wie daarvoor scande
      krijgt hier dus een directe route, zonder de rest weg te duwen. */
-  .naar-voor-na{margin:0 0 14px;}
+  .naar-voor-na{margin:14px 0 0;}
   .naar-voor-na a{font-family:var(--label); font-size:13px; letter-spacing:0.09em;
                   text-transform:uppercase; color:var(--text); text-decoration:none;
                   border-bottom:1px solid currentColor; padding-bottom:2px;}
@@ -262,8 +296,8 @@
           </a>
           <a class="btn btn-line" href="#contact">Liever appen of mailen</a>
         </div>
-        <p class="naar-voor-na"><a href="#voor-na">Meteen naar de voor- en nafoto&rsquo;s</a></p>
         <p class="onder-knop">Belt u liever op een rustig moment? Dat mag ook buiten kantooruren &mdash; spreek gerust iets in, dan bellen we terug.</p>
+        <p class="naar-voor-na"><a href="#voor-na">Meteen naar de voor- en nafoto&rsquo;s</a></p>
 
         <ul class="vertrouwen">
           <li>Gratis consult</li>
