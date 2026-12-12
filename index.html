@@ -684,14 +684,16 @@
 
   /* ---------- WHATSAPP FLOAT ---------- */
   .whatsapp-float{
-    position:fixed; bottom:26px; right:26px; z-index:90;
+    position:fixed; right:26px; z-index:90;
+    /* Boven de cookiebalk, zolang die er staat - zie js/mhp.js. */
+    bottom:calc(26px + var(--mhp-cc-h, 0px));
     width:58px; height:58px; border-radius:50%; background:#25D366;
     display:flex; align-items:center; justify-content:center;
-    box-shadow:0 6px 20px rgba(0,0,0,0.4); transition:transform .25s ease;
+    box-shadow:0 6px 20px rgba(0,0,0,0.4); transition:transform .25s ease, bottom .25s ease;
   }
   .whatsapp-float:hover{transform:scale(1.08);}
   .whatsapp-float svg{width:30px; height:30px;}
-  @media (max-width:600px){ .whatsapp-float{width:52px; height:52px; bottom:18px; right:18px;} }
+  @media (max-width:600px){ .whatsapp-float{width:52px; height:52px; bottom:calc(18px + var(--mhp-cc-h, 0px)); right:18px;} }
 
   @media (max-width:900px){
     nav.desktop-nav, .nav-cta{display:none;}

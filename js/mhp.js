@@ -183,9 +183,42 @@
     document.head.appendChild(css);
   }
 
+  // De balk staat onderaan vast en dekte daarmee de vaste CTA van een
+  // pagina af - juist op de advertentiepagina, waar dat het eerste is wat
+  // betaald verkeer zou moeten zien. In plaats van de banner te verplaatsen
+  // of uit te stellen meldt hij nu zijn eigen hoogte in --mhp-cc-h. Een
+  // pagina zet zijn sticky element daarboven. Zo blijft de keuze eerst
+  // zonder dat het aanbod verdwijnt, en verandert er niets aan wat er wel
+  // en niet geplaatst wordt.
+  var hoogteMeter = null;
+
+  function meldHoogte(el) {
+    var h = el ? Math.ceil(el.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--mhp-cc-h', h + 'px');
+  }
+
+  function opHerschaling() {
+    meldHoogte(document.querySelector('.mhp-cc'));
+  }
+
+  function volgHoogte(bar) {
+    meldHoogte(bar);
+    // De tekst breekt anders af bij een andere breedte, dus de hoogte
+    // verandert mee bij draaien of bij een toetsenbord dat opkomt.
+    if (window.ResizeObserver) {
+      hoogteMeter = new ResizeObserver(function () { meldHoogte(bar); });
+      hoogteMeter.observe(bar);
+    } else {
+      window.addEventListener('resize', opHerschaling);
+    }
+  }
+
   function hide() {
     var el = document.querySelector('.mhp-cc');
     if (el) el.remove();
+    if (hoogteMeter) { hoogteMeter.disconnect(); hoogteMeter = null; }
+    window.removeEventListener('resize', opHerschaling);
+    meldHoogte(null);
   }
 
   function show() {
@@ -218,6 +251,7 @@
     });
 
     document.body.appendChild(bar);
+    volgHoogte(bar);
   }
 
   // Lets the footer offer "cookievoorkeur wijzigen".

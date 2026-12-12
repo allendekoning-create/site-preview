@@ -274,13 +274,16 @@
   footer a:hover{color:var(--gold);}
 
   /* ---------- VASTE CTA-BALK (mobiel) ---------- */
-  .balk{position:fixed; left:0; right:0; bottom:0; z-index:90; display:none;
+  .balk{position:fixed; left:0; right:0; z-index:90; display:none;
+        /* Boven de cookiebalk, zolang die er staat - zie js/mhp.js. */
+        bottom:var(--mhp-cc-h, 0px); transition:bottom .25s ease;
         padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));
         background:rgba(177,177,165,0.97); backdrop-filter:blur(10px); border-top:1px solid var(--line);}
   .balk .btn{width:100%; padding:15px 20px;}
 
   /* ---------- ZWEVENDE WHATSAPP (desktop) ---------- */
-  .whatsapp-float{position:fixed; bottom:26px; right:26px; z-index:90; width:58px; height:58px;
+  .whatsapp-float{position:fixed; right:26px; z-index:90;
+                  bottom:calc(26px + var(--mhp-cc-h, 0px)); transition:bottom .25s ease,transform .25s ease; width:58px; height:58px;
                   border-radius:50%; background:#25D366; display:flex; align-items:center;
                   justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,0.3);
                   transition:transform .25s ease;}
