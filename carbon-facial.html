@@ -152,6 +152,59 @@
     .header-links a{font-size:10px; letter-spacing:0.08em;}
     .wrap{padding-top:116px;}
   }
+
+  /* ---------- SCANBARE OPMAAK ----------
+     Allen en zijn partner vonden deze pagina te veel tekst, en dat klopte:
+     1379 woorden, 24 alinea's en maar 3 beelden - de slechtste verhouding
+     van de site. De inhoud is niet geschrapt maar verplaatst: wat iemand
+     nodig heeft om te kiezen staat hier in korte blokken, de verdieping
+     staat in het blogartikel waar onderaan elk blok naar verwezen wordt.
+     Zo verdwijnt er geen enkel woord uit de index. */
+
+  .kernpunten{display:grid; grid-template-columns:1fr;
+              gap:1px; background:var(--line); border:1px solid var(--line); margin:34px 0 44px;}
+  @media (min-width:560px){ .kernpunten{grid-template-columns:1fr 1fr;} }
+  .kernpunt{background:var(--bg); padding:22px 22px 20px;}
+  .kernpunt .ikoon{display:block; width:26px; height:26px; color:var(--gold-bright); margin-bottom:12px;}
+  .kernpunt .ikoon svg{width:100%; height:100%; display:block; overflow:visible;}
+  .kernpunt b{display:block; font-family:var(--serif); font-size:17px; font-weight:500; margin-bottom:5px;}
+  .kernpunt span{font-size:15.5px; color:var(--stone); line-height:1.5;}
+
+  .wel-niet{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:34px 0 44px;}
+  @media (max-width:620px){ .wel-niet{grid-template-columns:1fr; gap:16px;} }
+  .wel-niet > div{border:1px solid var(--line); padding:22px 24px 20px;}
+  .wel-niet h3{font-family:var(--label); font-size:12px; letter-spacing:0.14em;
+               text-transform:uppercase; margin:0 0 14px;}
+  .wel h3{color:var(--gold);}
+  .niet h3{color:var(--stone-dim);}
+  .wel-niet ul{list-style:none; margin:0; padding:0;}
+  .wel-niet li{position:relative; padding-left:26px; margin-bottom:11px; font-size:16.5px; line-height:1.5;}
+  .wel-niet li:last-child{margin-bottom:0;}
+  .wel li::before{content:""; position:absolute; left:0; top:7px; width:13px; height:7px;
+                  border-left:2px solid var(--gold-bright); border-bottom:2px solid var(--gold-bright);
+                  transform:rotate(-45deg);}
+  .niet li::before{content:""; position:absolute; left:2px; top:8px; width:12px; height:2px;
+                   background:var(--stone-dim);}
+
+  .stappen{list-style:none; margin:30px 0 44px; padding:0; counter-reset:stap;}
+  .stappen li{counter-increment:stap; position:relative; padding-left:52px; margin-bottom:20px;}
+  .stappen li:last-child{margin-bottom:0;}
+  .stappen li::before{content:counter(stap,decimal-leading-zero); position:absolute; left:0; top:-2px;
+                      font-family:var(--label); font-size:15px; letter-spacing:0.06em;
+                      color:var(--gold-bright);}
+  .stappen li::after{content:""; position:absolute; left:11px; top:20px; bottom:-20px; width:1px;
+                     background:var(--line);}
+  .stappen li:last-child::after{display:none;}
+  .stappen b{font-family:var(--serif); font-weight:500;}
+
+  .meer-lezen{display:block; margin:34px 0 48px; padding:20px 24px;
+              border:1px solid var(--line); border-left:3px solid var(--gold);
+              text-decoration:none; color:inherit;}
+  .meer-lezen:hover{border-left-color:var(--gold-bright); background:rgba(86,64,15,0.04);}
+  .meer-lezen em{display:block; font-family:var(--label); font-style:normal; font-size:11px;
+                 letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;}
+  .meer-lezen b{display:block; font-family:var(--serif); font-size:18px; font-weight:500; margin-bottom:4px;}
+  .meer-lezen span{font-size:15.5px; color:var(--stone);}
 </style>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -193,12 +246,39 @@
 
   <div class="hero-media"><img src="images/carbon-facial-laser.jpg" alt="De picosecondelaser gaat over een gezicht met een koolstoflaag tijdens een carbon facial" width="1400" height="935" loading="eager"></div>
 
-  <p>Een dun laagje koolstof op de huid, en daaroverheen de picosecondelaser. De koolstof zakt in de poriën, bindt daar vuil en overtollig talg, en wordt er door de laserpuls weer uit gehaald. Wat achterblijft is een huid die gladder aanvoelt, schoner oogt en wat meer licht teruggeeft. Er komt geen zuur aan te pas, er ontstaat geen wondje, en u kunt er meteen weer mee voor de dag.</p>
-  <p>Vandaar de bijnaam: <strong>Hollywood Peel</strong>, de behandeling die je doet op de dag dat er foto's gemaakt worden.</p>
+  <p>Een dun laagje koolstof op de huid, en daaroverheen de picosecondelaser. De koolstof zakt in de poriën, bindt daar vuil en overtollig talg, en wordt er door de laserpuls weer uit gehaald. Geen zuur, geen wondje, en u kunt er meteen weer mee voor de dag &mdash; vandaar de bijnaam <strong>Hollywood Peel</strong>.</p>
 
-  <h2>Wat een carbon facial is &mdash; en vooral: wat het niet is</h2>
-  <p>De naam zet veel mensen op het verkeerde been. Ondanks het woord <em>peel</em> is dit <strong>geen chemische peeling</strong>. Er wordt geen zuur gebruikt, er wordt niets weggebrand en de huid raakt niet beschadigd. Er is dan ook geen hersteltijd waarin u zich liever niet laat zien.</p>
-  <p>Wat het wél is: een grondige reiniging die dieper komt dan wat u thuis of met een gewone gezichtsbehandeling bereikt. De koolstof doet het eigenlijke werk; de laser is het middel om de koolstof &mdash; met alles wat eraan vastzit &mdash; weer van de huid af te halen.</p>
+  <div class="kernpunten">
+    <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 4.5s7 8.2 7 12.6a7 7 0 1 1-14 0C9 12.7 16 4.5 16 4.5Z"/><path d="M12.6 17.8a3.4 3.4 0 0 0 3.4 3.4"/></svg></span><b>Geen peeling</b><span>Ondanks de naam komt er geen zuur aan te pas en raakt de huid niet beschadigd.</span></div>
+    <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="16" cy="16" r="11"/><path d="M16 9.5V16l4.2 2.8"/></svg></span><b>Geen hersteltijd</b><span>U kunt direct verder. Make-up laat u de eerste twaalf uur achterwege.</span></div>
+    <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M17.4 4 8.6 17.2h6l-1.4 10.3 9.2-13.6h-6.2z"/></svg></span><b>Direct zichtbaar</b><span>Gladder en egaler meteen na afloop &mdash; dat deel is tijdelijk.</span></div>
+    <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="7" cy="16" r="2.4"/><circle cx="16" cy="16" r="3.2"/><circle cx="25" cy="16" r="4"/></svg></span><b>Vier tot zes sessies</b><span>Voor een verschil dat aanhoudt, met één tot twee weken ertussen.</span></div>
+  </div>
+
+  <h2>Wat het wel en niet doet</h2>
+
+  <div class="wel-niet">
+    <div class="wel">
+      <h3>Hier werkt het voor</h3>
+      <ul>
+        <li>Een huid die snel vet wordt</li>
+        <li>Zichtbare poriën</li>
+        <li>Een doffe of ongelijkmatige teint</li>
+        <li>Er op korte termijn verzorgd uitzien</li>
+      </ul>
+    </div>
+    <div class="niet">
+      <h3>Hier niet voor</h3>
+      <ul>
+        <li>Diepe pigmentvlekken</li>
+        <li>Littekens</li>
+        <li>Rimpels</li>
+        <li>Een blijvend resultaat zonder onderhoud</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Gaat het om ongewenst pigment, dan is <a href="laser-tattoo-verwijdering.html">laserverwijdering</a> de aangewezen route; bij littekens kijkt u bij <a href="littekencamouflage.html">littekencamouflage</a>. Tijdens het consult zeggen we eerlijk welke kant op het beste werkt &mdash; ook als dat betekent dat een carbon facial niet het antwoord is.</p>
 
   <div class="spec-box">
     <h3>Behandeling in het kort</h3>
@@ -214,18 +294,13 @@
     </div>
   </div>
 
-  <h2>Hoe het werkt: de koolstof vangt de puls op</h2>
-  <p>Koolstof is zwart, en zwart neemt licht op. Precies dat maakt de behandeling mogelijk. De laserpuls wordt vrijwel volledig opgenomen door de koolstofdeeltjes in uw poriën, en niet door de huid eromheen.</p>
-  <p>Het bijzondere zit in de lengte van die puls. Een picoseconde is een biljoenste van een seconde &mdash; zó kort dat de energie geen tijd heeft om als warmte naar de omliggende huid weg te vloeien. In plaats daarvan valt de koolstof <strong>mechanisch</strong> uiteen: een minieme schokgolf die het deeltje uit elkaar laat springen en meeneemt wat eraan kleeft. Dat is het wezenlijke verschil met oudere lasertechniek, waar het effect juist wél op opgebouwde warmte berust.</p>
-  <p>Voor u betekent dat vooral: minder belasting van de huid eromheen, en geen hersteltijd.</p>
-
   <h2>De behandeling stap voor stap</h2>
-  <ol>
-    <li><strong>Reinigen.</strong> De huid wordt ontdaan van make-up, crèmes en vet, zodat de koolstof overal even goed kan hechten.</li>
-    <li><strong>De koolstoflaag.</strong> Een dunne laag koolstoflotion wordt over het behandelgebied aangebracht en krijgt even de tijd om in de poriën te zakken.</li>
-    <li><strong>Oogbescherming.</strong> U krijgt een laserbril op. Die houdt u op zolang de laser in gebruik is &mdash; daar wordt geen uitzondering op gemaakt.</li>
-    <li><strong>De laser.</strong> In rustige banen gaat de laser over het gezicht. U hoort korte tikjes en voelt warmte; de meeste mensen omschrijven het als goed te doen.</li>
-    <li><strong>Afronden.</strong> De huid wordt nagekeken en u krijgt het nazorgkaartje mee. Daarna kunt u gewoon de deur uit.</li>
+  <ol class="stappen">
+    <li><b>Reinigen.</b> Make-up, crèmes en vet eraf, zodat de koolstof overal even goed hecht.</li>
+    <li><b>De koolstoflaag.</b> Een dunne laag lotion krijgt even de tijd om in de poriën te zakken.</li>
+    <li><b>Oogbescherming.</b> De laserbril houdt u op zolang de laser aan staat. Daar wordt geen uitzondering op gemaakt.</li>
+    <li><b>De laser.</b> In rustige banen over het gezicht. Korte tikjes en warmte; de meeste mensen noemen het goed te doen.</li>
+    <li><b>Afronden.</b> De huid wordt nagekeken, u krijgt het nazorgkaartje mee en kunt de deur uit.</li>
   </ol>
 
   <figure>
@@ -233,48 +308,43 @@
     <figcaption>De koolstoflaag ligt klaar, de laser gaat erover</figcaption>
   </figure>
 
-  <h2>Wat u direct merkt &mdash; en wat een reeks doet</h2>
-  <p>Meteen na afloop voelt de huid meestal glad en schoon aan en oogt het beeld egaler. Dat is het effect waar de bijnaam vandaan komt, en het is ook het eerlijke verhaal dat <strong>dat onmiddellijke effect deels tijdelijk is</strong>.</p>
-  <p>Voor een verschil dat langer aanhoudt &mdash; in het poriënbeeld, in de talgproductie, in de textuur van de huid &mdash; is vrijwel altijd een reeks nodig. Gebruikelijk zijn vier tot zes behandelingen met één tot twee weken ertussen. En ook dat resultaat is niet permanent: uw huid vernieuwt zich en de talgproductie komt terug. Wie het beeld wil vasthouden, komt met enige regelmaat terug voor een onderhoudsbehandeling.</p>
-  <p>Het resultaat verschilt per persoon en laat zich niet garanderen. Heeft u actieve, ontstoken acne, dan kan het beeld de eerste dagen zelfs tijdelijk wat drukker lijken voordat het rustiger wordt.</p>
+  <a class="meer-lezen" href="blog-carbon-facial-uitgelegd.html">
+    <em>Verder lezen</em>
+    <b>Waarom een carbon facial geen peeling is</b>
+    <span>Hoe de koolstof de laserpuls opvangt, waarom een picoseconde het verschil maakt, en wat dat voor uw huid betekent.</span>
+  </a>
 
-  <h2>Wat deze behandeling niet doet</h2>
-  <p>Hier zijn we liever vooraf duidelijk over dan achteraf. Een carbon facial <strong>vervaagt geen diepe pigmentvlekken, geen littekens en geen rimpels</strong>. Wie daarvoor komt, wordt teleurgesteld &mdash; niet omdat de behandeling niet werkt, maar omdat dat niet is wat ze doet.</p>
-  <p>Voor die vraagstukken bestaan andere routes. Gaat het om ongewenst pigment, dan is <a href="laser-tattoo-verwijdering.html">laserverwijdering</a> het aangewezen traject. Gaat het om littekens die u minder zichtbaar wilt maken, kijk dan bij <a href="littekencamouflage.html">littekencamouflage</a>. Tijdens het consult zeggen we eerlijk welke kant op het beste werkt &mdash; ook als dat betekent dat een carbon facial niet het antwoord is.</p>
+  <h2>Voor wie is het geschikt?</h2>
+  <p>De meeste huidtypen kunnen prima behandeld worden. Een paar situaties vragen om overleg vooraf &mdash; meld ze gerust meteen bij het consult:</p>
+  <ul>
+    <li><strong>Donkerder huidtype (Fitzpatrick IV&ndash;VI)</strong> &mdash; goed mogelijk, op een energie die we afstemmen en rustig opbouwen.</li>
+    <li><strong>Melasma of neiging tot pigmentvlekken</strong> &mdash; ook goed mogelijk, op een duidelijk lagere energie.</li>
+    <li><strong>Isotretinoïne (Roaccutane)</strong> &mdash; vanaf een maand na de laatste tablet.</li>
+    <li><strong>Gevoeligheid voor koortslip</strong> &mdash; vraagt om overleg, soms om medicatie vooraf.</li>
+    <li><strong>Lichtgevoelige medicatie, zelfbruiner of een zonnebrand</strong> &mdash; houd twee weken aan.</li>
+    <li><strong>Zwangerschap of borstvoeding</strong> &mdash; we stellen uit tot na die periode.</li>
+  </ul>
+  <p>We behandelen niet op een actieve huidinfectie, open wondjes, eczeem of psoriasis in het behandelgebied. Vóór de eerste keer vult u een toestemmingsformulier en een korte medische vragenlijst in; die lopen we samen door. <a href="blog-carbon-facial-uitgelegd.html#geschikt">De volledige toelichting per situatie leest u in het artikel</a>.</p>
 
   <figure class="portret">
     <img src="images/carbon-facial-masker.jpg" alt="Cliënt in de behandelstoel met de koolstoflaag op het gezicht, vlak voor de laserbehandeling" width="800" height="1067" loading="lazy">
     <figcaption>Ontspannen in de stoel, met de koolstoflaag op</figcaption>
   </figure>
 
-  <h2>Voor wie is het geschikt?</h2>
-  <p>De behandeling leent zich goed voor een huid die snel vet wordt, voor zichtbare poriën, voor een doffe of ongelijkmatige teint, en voor wie er op korte termijn verzorgd uit wil zien. Een paar situaties vragen om overleg vooraf &mdash; meld ze gerust meteen bij het consult:</p>
-  <ul>
-    <li><strong>Een donkerder huidtype (Fitzpatrick IV tot VI).</strong> De behandeling is goed mogelijk. We stemmen de energie af op uw huidtype, bouwen rustig op en bespreken vooraf hoeveel sessies realistisch zijn.</li>
-    <li><strong>Melasma of een neiging tot pigmentvlekken.</strong> Ook dit sluit de behandeling niet uit. Melasma blijft wel prikkelbaar en kan terugkomen, ook zonder aanwijsbare oorzaak. We werken dan op een duidelijk lagere energie en bespreken vooraf wat een realistisch resultaat is.</li>
-    <li><strong>Isotretinoïne (Roaccutane).</strong> Tijdens de kuur behandelen wij niet: de huid is dan droog, dun en extra gevoelig voor zonlicht. Vanaf een maand na de laatste tablet kan het weer, op een rustige energie.</li>
-    <li><strong>Gevoeligheid voor koortslip.</strong> Laser op het gezicht kan een uitbraak uitlokken. Dat sluit niets uit, maar vraagt om overleg en soms om medicatie vooraf.</li>
-    <li><strong>Lichtgevoelige medicatie.</strong> Denk aan doxycycline en andere tetracyclines, sint-janskruid, en bepaalde plas- en antidepressiemiddelen.</li>
-    <li><strong>Een zonnebrand, zonnebank of zelfbruiner op het behandelgebied.</strong> Zelfbruiner is een echt bezwaar: de laser kan de kleurstof opnemen. Houd hier twee weken aan.</li>
-    <li><strong>Zwangerschap of borstvoeding.</strong> Er zijn geen aanwijzingen voor schade, maar de hormonale gevoeligheid voor pigmentverschuiving is dan groter. We stellen uit tot na die periode.</li>
-  </ul>
-  <p>Daarnaast behandelen we niet op een actieve huidinfectie, open wondjes, eczeem of psoriasis in het behandelgebied. Vóór de eerste behandeling vult u een toestemmingsformulier en een korte medische vragenlijst in; die lopen we samen door.</p>
-
   <h2>De nazorg: één punt dat echt uitmaakt</h2>
-  <p>Uw huid is niet beschadigd. Er is geen wond, er hoeft niets verbonden of ingesmeerd te worden. Lichte roodheid en een warm, strak gevoel zijn normaal en zakken meestal binnen enkele uren weg. Make-up laat u het best de eerste twaalf uur achterwege.</p>
+  <p>Uw huid is niet beschadigd &mdash; er hoeft niets verbonden of ingesmeerd te worden. Lichte roodheid en een warm, strak gevoel zakken meestal binnen enkele uren weg.</p>
 
   <div class="let-op">
     <h3>Zonbescherming in de eerste week</h3>
     <p>Vers behandelde huid pigmenteert makkelijk na. Dat is de enige complicatie van betekenis bij deze behandeling &mdash; en hij is goed te voorkomen:</p>
     <ul>
-      <li>Gebruik de eerste week dagelijks SPF 30 of hoger op het behandelde gebied, ook bij bewolking en ook binnen achter een raam.</li>
-      <li>Vermijd de eerste week direct zonlicht, de zonnebank en zelfbruiners.</li>
+      <li>Dagelijks SPF 30 of hoger op het behandelde gebied, ook bij bewolking en ook binnen achter een raam.</li>
+      <li>Geen direct zonlicht, zonnebank of zelfbruiner in die eerste week.</li>
     </ul>
     <p>Gaat u toch de zon in, dan is een hoofddeksel met een rand effectiever dan alleen zonnebrand.</p>
   </div>
 
-  <p>De eerste één tot twee dagen slaat u retinol, vitamine A, AHA- en BHA-zuren, scrubs en peelings over. Ook sauna, stoombad, hot yoga en intensieve training kunt u die dag beter laten: warmte en zweet op pas behandelde huid geven onnodige irritatie. Het zwembad idem &mdash; chloor prikkelt dan meer dan gewoonlijk.</p>
-  <p>U krijgt dit alles op een kort nazorgkaartje mee, zodat u het thuis nog eens kunt nalezen.</p>
+  <p>De eerste twee dagen slaat u retinol, vitamine A, AHA- en BHA-zuren, scrubs en peelings over, en laat u sauna, stoombad, hot yoga en het zwembad even zitten. U krijgt dit op een kort nazorgkaartje mee.</p>
 
   <h2>Wat het kost</h2>
   <p>Een carbon facial kost tussen de <strong>&euro;&nbsp;85 en &euro;&nbsp;120 per sessie</strong>, afhankelijk van hoe groot het behandelgebied is:</p>
