@@ -73,7 +73,9 @@
   .related-grid a{display:block; padding:18px 20px; border:1px solid var(--line); color:var(--cream); text-decoration:none; font-family:var(--serif); font-size:16px;}
   .related-grid a:hover{border-color:var(--gold);}
   .hero-media{border:1px solid var(--line); overflow:hidden; margin-bottom:44px;}
-  .hero-media img, .hero-media video{width:100%; display:block; aspect-ratio:4/3; object-fit:cover;}
+  .hero-media img, .hero-media video{width:100%; height:auto; display:block; aspect-ratio:4/3; object-fit:cover;}
+  /* height:auto is nodig: zonder dat wint het height-attribuut van de img
+     als presentatiehint, en een expliciete hoogte zet aspect-ratio opzij. */
   h2[id]{scroll-margin-top:110px;}
   /* ---------- ZONES ---------- */
   .zones{margin:34px 0 22px; border:1px solid var(--line); background:rgba(242,242,236,0.42); padding:18px 16px 14px;}

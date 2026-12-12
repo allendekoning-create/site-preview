@@ -84,7 +84,9 @@
   .spec-list dd{color:var(--cream); font-size:15px; margin:0;}
   @media (max-width:600px){ .spec-list{grid-template-columns:1fr;} .spec-list > div:nth-child(odd){border-right:none;} }
   .hero-media{border:1px solid var(--line); overflow:hidden; margin-bottom:44px;}
-  .hero-media img, .hero-media video{width:100%; display:block; aspect-ratio:4/3; object-fit:cover;}
+  .hero-media img, .hero-media video{width:100%; height:auto; display:block; aspect-ratio:4/3; object-fit:cover;}
+  /* height:auto is nodig: zonder dat wint het height-attribuut van de img
+     als presentatiehint, en een expliciete hoogte zet aspect-ratio opzij. */
   .img-pair{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:34px 0 44px;}
   .img-pair figure{margin:0;}
   .img-pair img{width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; display:block; border:1px solid var(--line); max-height:420px;}
