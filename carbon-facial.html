@@ -164,7 +164,9 @@
   .kernpunten{display:grid; grid-template-columns:1fr;
               gap:1px; background:var(--line); border:1px solid var(--line); margin:34px 0 44px;}
   @media (min-width:560px){ .kernpunten{grid-template-columns:1fr 1fr;} }
-  .kernpunt{background:var(--bg); padding:22px 22px 20px;}
+  /* Stond eerst op var(--bg); dat token bestaat op deze pagina niet, dus de
+     tegels waren doorzichtig en je keek tegen de rasterkleur aan. */
+  .kernpunt{background:var(--panel); padding:22px 22px 20px;}
   .kernpunt .ikoon{display:block; width:26px; height:26px; color:var(--gold-bright); margin-bottom:12px;}
   .kernpunt .ikoon svg{width:100%; height:100%; display:block; overflow:visible;}
   .kernpunt b{display:block; font-family:var(--serif); font-size:17px; font-weight:500; margin-bottom:5px;}
@@ -172,7 +174,15 @@
 
   .wel-niet{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:34px 0 44px;}
   @media (max-width:620px){ .wel-niet{grid-template-columns:1fr; gap:16px;} }
-  .wel-niet > div{border:1px solid var(--line); padding:22px 24px 20px;}
+  /* Als kale omlijnde vakken op het zand oogde dit vlak. Nu crèmekleurige
+     kaarten met een zachte schaduw, zodat ze van de achtergrond loskomen -
+     dezelfde schaduwtaal als het uitklapmenu in de kop. De gekleurde
+     bovenrand scheidt bovendien meteen "wel" van "niet". */
+  .wel-niet > div{background:var(--panel); border:1px solid var(--line);
+                  border-top:3px solid var(--gold); padding:22px 24px 20px;
+                  box-shadow:0 10px 26px rgba(26,29,24,0.11);}
+  .wel-niet > div.niet{border-top-color:rgba(26,29,24,0.34);
+                       box-shadow:0 6px 18px rgba(26,29,24,0.07);}
   .wel-niet h3{font-family:var(--label); font-size:12px; letter-spacing:0.14em;
                text-transform:uppercase; margin:0 0 14px;}
   .wel h3{color:var(--gold);}
