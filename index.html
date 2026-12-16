@@ -779,6 +779,19 @@
      zag een zwart blok op de site geplakt in plaats van dezelfde site
      met het licht uit. Dit houdt het contrast en haalt de naad weg. */
   .hero{ background:#333a31; padding:150px 6vw 96px; }
+  /* Pigmentrand onderaan de hero. Dezelfde punten als op de voorkant van
+     het visitekaartje, uit dezelfde generator (kaartje/maak_kaartje.py),
+     op exact dezelfde grond #333a31. Niet nagemaakt maar hetzelfde.
+     De tegel herhaalt naadloos; de punten blijven hard, nooit vervaagd. */
+  .hero::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:96px;
+    background:url('images/pigment-rand.webp') repeat-x bottom center;
+    background-size:1200px 96px;
+    pointer-events:none; z-index:0;
+  }
+  /* De inhoud blijft erboven: een ::after op een positioned element zou
+     anders over niet-gepositioneerde kinderen heen schilderen. */
+  .hero > *{position:relative; z-index:1;}
   /* Het beeld krijgt evenveel ruimte als de tekst; in de oude verhouding
      (1.1fr / 0.9fr) zweefde het als een postzegel naast een muur tekst.
      Alleen boven 900px: daaronder geldt de eenkolomsregel verderop, en
@@ -845,6 +858,7 @@
      staat staand zodat het ook echt iets voorstelt op dat formaat. */
   @media (max-width:900px){
     .hero{padding:118px 6vw 72px;}
+    .hero::after{height:72px; background-size:860px 72px;}
     .hero-grid > div:last-child{order:-1; margin-bottom:6px;}
     .hero-beeld{aspect-ratio:4/5;}
     .hero-beeld img{object-position:52% 45%;}
