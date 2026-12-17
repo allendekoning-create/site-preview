@@ -298,3 +298,46 @@
     start();
   }
 })();
+
+/* ---------- Mobiele navigatie op de subpagina's ----------
+   Hoort bij css/nav.css. Eigen klassenamen, zodat het niet botst met
+   het eigen menu van de homepage (.menu-toggle / .mobile-nav). Doet
+   niets op pagina's zonder deze knop, dus ook niet op index.html. */
+(function () {
+  function navStart() {
+    var knop = document.querySelector('.nav-knop');
+    var paneel = document.querySelector('.nav-paneel');
+    if (!knop || !paneel) { return; }
+
+    function zet(open) {
+      paneel.classList.toggle('open', open);
+      knop.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('nav-open', open);
+    }
+
+    knop.addEventListener('click', function () {
+      zet(!paneel.classList.contains('open'));
+    });
+
+    var links = paneel.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function () { zet(false); });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.keyCode === 27) { zet(false); }
+    });
+
+    // Draait iemand het toestel naar liggend, dan past de rij links weer
+    // wel. Het paneel moet dan niet open blijven staan.
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) { zet(false); }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', navStart);
+  } else {
+    navStart();
+  }
+})();

@@ -1,0 +1,68 @@
+/* nav.css - de mobiele navigatie van de subpagina's.
+
+   Alleen index.html had een menuknop. Overal elders stond de rij links
+   kaal in de kop, en op een telefoon viel die om in twee rijen onder een
+   vaste kop van 78 px. Dat is het eerste wat bezoekers uit Google zien,
+   want die landen op een subpagina en niet op de homepage.
+
+   Eigen bestand, geen regels in basis.css, omdat privacyverklaring en
+   algemene-voorwaarden buiten basis.css vallen maar wel dezelfde kop
+   hebben. Zij gebruiken dezelfde tokennamen, dus dit werkt daar ook.
+
+   Eigen klassenamen (.nav-knop, .nav-paneel) en NIET .menu-toggle /
+   .mobile-nav: die bestaan al op de homepage met een eigen donker
+   palet en een eigen script. Gelijke namen zouden daar door elkaar
+   gaan lopen. */
+
+.nav-knop{
+  display:none; flex-direction:column; gap:5px; margin-left:auto;
+  background:none; border:none; padding:5px 2px; cursor:pointer;
+}
+.nav-knop span{
+  display:block; width:24px; height:1px; background:var(--cream);
+  transition:transform .25s ease, opacity .2s ease;
+}
+.nav-knop[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.nav-knop[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-knop[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* Het paneel ligt ONDER de vaste kop (z-index 100), niet eroverheen.
+   Zo blijft de knop zichtbaar en klikbaar en is er geen aparte
+   sluitknop nodig. De kop heeft dezelfde achtergrondkleur, dus het
+   loopt door als een vlak. */
+.nav-paneel{
+  position:fixed; inset:0; z-index:90;
+  background:var(--ground);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:15px; padding:96px 24px 40px;
+  overflow-y:auto; overscroll-behavior:contain;
+  transform:translateY(-100%); visibility:hidden;
+  transition:transform .35s ease, visibility 0s linear .35s;
+}
+.nav-paneel.open{
+  transform:translateY(0); visibility:visible;
+  transition:transform .35s ease;
+}
+.nav-paneel a{
+  font-family:var(--serif); font-size:23px; line-height:1.25;
+  color:var(--cream); text-decoration:none;
+}
+.nav-paneel a.cta{color:var(--gold);}
+.nav-paneel .nav-paneel-sub{
+  display:flex; flex-direction:column; align-items:center; gap:9px;
+  margin-top:-5px;
+}
+.nav-paneel .nav-paneel-sub a{
+  font-family:var(--label); font-size:11.5px; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--stone);
+}
+body.nav-open{overflow:hidden;}
+
+@media (max-width:900px){
+  .header-links{display:none;}
+  .nav-knop{display:flex;}
+}
+@media (max-width:360px){
+  .nav-paneel{gap:12px; padding-top:88px;}
+  .nav-paneel a{font-size:20px;}
+}

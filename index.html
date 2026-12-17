@@ -710,7 +710,10 @@
   .nav-drop-link{text-decoration:none;}
   /* De kop staat vast bovenin, dus een sprong naar #behandelingen
      zou de sectietitel eronder laten verdwijnen. */
-  #behandelingen{scroll-margin-top:118px;}
+  /* Gold eerst alleen voor #behandelingen. De vier andere ankers
+     landden nog onder de vaste kop, ook vanaf een subpagina, want
+     die linken naar index.html#contact. */
+  #behandelingen, #over-mij, #model, #contact, #faq{scroll-margin-top:118px;}
   .nav-drop-btn{
     font-family:var(--label); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
     color:var(--stone); background:none; border:none; padding:0; cursor:pointer;
