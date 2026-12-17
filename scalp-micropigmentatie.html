@@ -94,6 +94,12 @@
   @media (max-width:560px){ .smp-model{padding:26px 22px 24px;} }
 
 .hero-media img, .hero-media video{width:100%; height:auto; display:block; aspect-ratio:4/3; object-fit:cover;}
+    /* Figuur midden in de tekst. Stond eerst als hero bovenaan; de voor-en-na-
+       schuif staat daar nu, want dat is het bewijs. */
+    .figuur{margin:30px 0 38px;}
+    .figuur img{width:100%; height:auto; display:block; aspect-ratio:4/3; object-fit:cover;}
+    .figuur figcaption{margin-top:10px; font-size:12px; color:var(--stone-dim);
+      font-family:var(--label); letter-spacing:0.06em; line-height:1.55;}
   /* height:auto is nodig: zonder dat wint het height-attribuut van de img
      als presentatiehint, en een expliciete hoogte zet aspect-ratio opzij. */
   footer{border-top:1px solid var(--line); padding:40px 6vw; text-align:center; color:var(--stone-dim); font-size:12px; font-family:var(--label); letter-spacing:0.06em;}
@@ -367,7 +373,17 @@
   <h1>Scalp Micropigmentatie (SMP): de complete gids</h1>
   <p class="meta">Laatst bijgewerkt: 29 augustus 2026 · Door Allen de Koning, MHP Specialist</p>
 
-  <figure class="hero-media"><img src="images/smp-apparatuur.jpg" alt="SMP-pigment en de machine in een steriele hoes, klaargelegd voor een behandeling bij MHP Centrum" loading="lazy"></figure>
+<div class="reveal-wrap">
+    <div class="reveal-card">
+      <img id="before-layer" fetchpriority="high" src="images/smp-voor.jpg" alt="Hoofdhuid voor scalp micropigmentatie" loading="eager">
+      <img id="after-layer" src="images/smp-na.jpg" alt="Dezelfde hoofdhuid na scalp micropigmentatie" loading="eager">
+      <div class="reveal-handle"></div>
+      <input type="range" class="reveal-input" id="revealRange" min="0" max="100" value="50" aria-label="Schuif om voor en na te vergelijken">
+      <div class="reveal-labels"><span>Voor</span><span>Na</span></div>
+    </div>
+    <p class="reveal-caption">Sleep om het verschil in dichtheid te zien</p>
+  </div>
+
 
   <p>Scalp micropigmentatie (SMP) is een niet-chirurgische behandeling waarbij duizenden micro-pigmentpuntjes in de hoofdhuid worden aangebracht om de illusie van kortgeschoren haarfollikels te creëren. Het resultaat is een strak gedefinieerde haarlijn en de uitstraling van meer dichtheid, zonder operatie en zonder hersteltijd van betekenis.</p>
 
@@ -378,18 +394,12 @@
     <div class="kernpunt"><span class="ikoon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 5.5 25 9v7c0 5-3.8 9.2-9 10.5C10.8 25.2 7 21 7 16V9z"/><path d="M12.2 16.2l2.6 2.6 5-5"/></svg></span><b>Geen operatie</b><span>Niet-chirurgisch, geen hechtingen en geen hersteltijd van betekenis. U gaat na de sessie gewoon naar huis.</span></div>
   </div>
 
-<div class="reveal-wrap">
-    <div class="reveal-card">
-      <img id="before-layer" src="images/smp-voor.jpg" alt="Hoofdhuid voor scalp micropigmentatie" loading="lazy">
-      <img id="after-layer" src="images/smp-na.jpg" alt="Dezelfde hoofdhuid na scalp micropigmentatie" loading="lazy">
-      <div class="reveal-handle"></div>
-      <input type="range" class="reveal-input" id="revealRange" min="0" max="100" value="50" aria-label="Schuif om voor en na te vergelijken">
-      <div class="reveal-labels"><span>Voor</span><span>Na</span></div>
-    </div>
-    <p class="reveal-caption">Sleep om het verschil in dichtheid te zien</p>
-  </div>
   <h2>Wat is scalp micropigmentatie precies?</h2>
   <p>Met gespecialiseerde micro-naalden wordt pigment in de bovenste laag van de hoofdhuid aangebracht. Elk puntje wordt met de hand gepositioneerd om in grootte, richting en diepte op een natuurlijke haarfollikel te lijken. Doordat er met meerdere pigmenttinten en -diepten wordt gewerkt, ontstaat een driedimensionaal effect dat ook van dichtbij overtuigend oogt — in plaats van een vlakke, uniforme schaduw.</p>
+
+  <figure class="figuur"><img src="images/smp-apparatuur.jpg" alt="SMP-pigment en de machine in een steriele hoes, klaargelegd voor een behandeling bij MHP Centrum" loading="lazy">
+    <figcaption>Pigment en machine met een steriele hoes. Elk puntje wordt met de hand geplaatst, in wisselende tinten en diepten.</figcaption>
+  </figure>
 
   <h2 id="haar-tattoo">Haar tattoo, hair tattoo of SMP?</h2>
   <p>Veel mensen zoeken op <strong>haar tattoo</strong>, <strong>hair tattoo</strong>,
