@@ -147,7 +147,9 @@
         currency: CONFIG.currency
       });
     }
-    if (window.fbq) {
+    // Alleen lead en contact zijn conversies. Zonder deze controle werd
+    // elke nieuwe gebeurtenisnaam bij Meta alsnog als Contact geteld.
+    if (window.fbq && (name === 'lead' || name === 'contact')) {
       params.value = (name === 'lead') ? CONFIG.leadValue : CONFIG.contactValue;
       params.currency = CONFIG.currency;
       window.fbq('track', name === 'lead' ? 'Lead' : 'Contact', params);
@@ -340,4 +342,26 @@
   } else {
     navStart();
   }
+})();
+
+/* ---------- Klikken op de afspraaklink ----------
+   De boekingspagina staat op crm.mhpcentrum.nl, een ander subdomein, dus
+   GA4 volgt de bezoeker daar niet vanzelf naartoe. We tellen de klik aan
+   deze kant. Bewust geen 'contact': dat is een conversie bij Google Ads
+   en Meta, en een klik is nog geen geboekte afspraak. Zodra duidelijk is
+   hoeveel klikken er een afspraak van worden, kan dat alsnog. */
+(function () {
+  function afspraakStart() {
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a) { return; }
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('/afspraak') === -1 && href.indexOf('afspraak.php') === -1) { return; }
+      if (!window.mhpTrack) { return; }
+      window.mhpTrack('afspraak_klik', { soort: a.getAttribute('data-plek') || 'overig' });
+    }, true);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', afspraakStart);
+  } else { afspraakStart(); }
 })();

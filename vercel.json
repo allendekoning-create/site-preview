@@ -5,5 +5,17 @@
       "source": "/bruist/qr",
       "destination": "/bruist/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/afspraak",
+      "destination": "https://crm.mhpcentrum.nl/afspraak.php",
+      "permanent": false
+    },
+    {
+      "source": "/afspraak/",
+      "destination": "https://crm.mhpcentrum.nl/afspraak.php",
+      "permanent": false
+    }
   ]
 }

@@ -759,6 +759,11 @@
   nav.desktop-nav .nav-drop-menu a{font-size:11px; letter-spacing:0.1em;}
   .mobile-nav .mnav-sub{display:flex; flex-direction:column; align-items:center; gap:11px; margin-top:-14px;}
   .mobile-nav .mnav-sub a{font-family:var(--label); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone);}
+  /* Afspraakknop in het mobiele menu. Zelfde goud als de knop in de kop,
+     zodat het ook hier de hoofdhandeling is. */
+  .mobile-nav a.mnav-cta{font-family:var(--label); font-size:13px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--gold); border:1px solid var(--gold);
+    padding:13px 24px; margin-top:6px;}
   /* Hoort bij de regel voor korte schermen hierboven. Staat hier omdat deze
      twee selectors later in het blad komen en anders zouden winnen. */
   @media (max-height:900px){
@@ -918,7 +923,7 @@
     <a href="kennisbank.html">Kennisbank</a>
     <a href="blog.html">Blog</a>
   </nav>
-  <a href="#contact" class="nav-cta">Plan een consult</a>
+  <a href="/afspraak" class="nav-cta" data-plek="kop">Plan een consult</a>
   <button class="menu-toggle" id="menuToggle" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -943,6 +948,7 @@
   <a href="tarieven.html">Tarieven</a>
   <a href="kennisbank.html">Kennisbank</a>
   <a href="blog.html">Blog</a>
+  <a href="/afspraak" class="mnav-cta" data-plek="menu">Plan een gratis consult</a>
 </div>
 
 <section class="hero" id="home">
@@ -957,7 +963,7 @@
         <span>Beoordeeld op Google</span>
       </a>
       <div class="hero-ctas">
-        <a href="#contact" class="btn-primary">Plan een gratis consult</a>
+        <a href="/afspraak" class="btn-primary" data-plek="hero">Plan een gratis consult</a>
         <a href="#wegwijzer" class="btn-ghost">Welke behandeling past bij mij?</a>
       </div>
     </div>
