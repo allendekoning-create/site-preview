@@ -808,8 +808,14 @@
 
      240 s per tegel is 5 px per seconde. Je ziet het niet bewegen;
      je merkt alleen dat het niet stilstaat. */
+  /* Even uitgezet. Bij 5 px per seconde met stappen van een hele pixel
+     springt de band vijf keer per seconde: dat leest als stotteren.
+     De oplossing is niet minder scherp maar fijnere stappen - de tegel
+     is 2400 px breed en staat op 1200 px, dus op een scherm met dubbele
+     pixeldichtheid is een halve CSS-pixel precies e'e'n echte pixel.
+     Wordt opgepakt samen met de ademende versie, en eerst getoond. */
   @media (prefers-reduced-motion: no-preference){
-    .hero::after{ animation:pigmentdrift 240s steps(1200, end) infinite; }
+    /* .hero::after{ animation:pigmentdrift 240s steps(1200, end) infinite; } */
   }
   @keyframes pigmentdrift{
     from{ background-position:0 bottom; }
