@@ -793,9 +793,27 @@
      De tegel herhaalt naadloos; de punten blijven hard, nooit vervaagd. */
   .hero::after{
     content:""; position:absolute; left:0; right:0; bottom:0; height:96px;
-    background:url('images/pigment-rand.webp') repeat-x bottom center;
+    background:url('images/pigment-rand.webp') repeat-x bottom left;
     background-size:1200px 96px;
     pointer-events:none; z-index:0;
+  }
+  /* De punten drijven heel traag opzij. De tegel is precies 1200 px
+     breed en herhaalt naadloos, dus een verschuiving van exact e'e'n
+     tegel sluit rond zonder sprong.
+
+     steps(1200) in plaats van een vloeiende overgang: zo staat het
+     patroon altijd op een hele pixel. Op een halve pixel gaat de
+     browser de punten uitsmeren, en vage punten lezen als mislukt
+     pigment - precies wat dit beeld niet mag doen.
+
+     240 s per tegel is 5 px per seconde. Je ziet het niet bewegen;
+     je merkt alleen dat het niet stilstaat. */
+  @media (prefers-reduced-motion: no-preference){
+    .hero::after{ animation:pigmentdrift 240s steps(1200, end) infinite; }
+  }
+  @keyframes pigmentdrift{
+    from{ background-position:0 bottom; }
+    to{ background-position:-1200px bottom; }
   }
   /* De inhoud blijft erboven: een ::after op een positioned element zou
      anders over niet-gepositioneerde kinderen heen schilderen. */
