@@ -144,6 +144,12 @@
   .btn-wa:hover{filter:brightness(1.07);}
   .btn-line{background:transparent; color:var(--cream); border-color:var(--line);}
   .btn-line:hover{border-color:var(--gold); color:var(--gold);}
+  /* De afspraakknop is de derde route, naast bellen en appen. Hij staat
+     nergens boven de belknop: deze lezers zijn 45-plus en bellen liever. */
+  .btn-afspraak{background:transparent; color:var(--gold); border-color:var(--gold);}
+  .btn-afspraak:hover{background:var(--gold); color:var(--panel);}
+  .lees-onder{font-size:16.5px; line-height:1.6; color:var(--stone);
+              margin:26px 0 0;}
   /* De QR-code in de advertentie zegt "scan voor de voor- en nafoto's",
      maar die staan pas 3,7 schermen naar beneden. Wie daarvoor scande
      krijgt hier dus een directe route, zonder de rest weg te duwen. */
@@ -506,6 +512,13 @@
         <span>Achtergrondverhalen uit de praktijk, geschreven door Allen zelf.</span>
       </a>
     </div>
+
+    <p class="lees-onder">En hebt u genoeg gelezen? Dan kunt u zelf een moment
+       uitzoeken. Een kennismaking duurt een half uur, kost niets en verplicht
+       u tot niets &mdash; bij ons in Oisterwijk of gewoon via een videogesprek.</p>
+    <div class="btn-rij">
+      <a class="btn btn-afspraak" href="/afspraak" data-plek="bruist">Plan een gratis consult</a>
+    </div>
   </div>
 </section>
 
@@ -560,6 +573,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.05-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.24-8.23 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.86-.87 2.09s.9 2.43 1.02 2.59c.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.19.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
           WhatsApp
         </a>
+        <a class="btn btn-afspraak" href="/afspraak" data-plek="bruist">Plan een consult</a>
         <a class="btn btn-line" href="mailto:info@mhpcentrum.nl?subject=Vraag%20via%20Oisterwijk%20Bruist">E-mail ons</a>
       </div>
 
@@ -605,6 +619,22 @@
     }
     if (document.readyState === 'complete') { meld(); }
     else { window.addEventListener('load', meld); }
+
+    /* Dezelfde maand doorgeven aan de boekingspagina, zodat het CRM straks
+       kan vastleggen uit welke editie iemand kwam. De knop staat in de HTML
+       als /afspraak, net als op de rest van de site; die link gaat via een
+       omleiding. Met een maand erbij wijzen we meteen naar het CRM zelf, dan
+       hoeft de parameter de omleiding niet te overleven. Zonder maand blijft
+       de kale link staan, en zonder javascript werkt hij ook gewoon. */
+    if (b){
+      var maand = b.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
+      if (maand){
+        var knoppen = document.querySelectorAll('a[href="/afspraak"]');
+        for (var i = 0; i < knoppen.length; i++){
+          knoppen[i].href = 'https://crm.mhpcentrum.nl/afspraak.php?b=' + maand;
+        }
+      }
+    }
   }catch(e){ /* meten mag nooit de pagina breken */ }
 })();
 </script>
