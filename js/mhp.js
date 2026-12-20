@@ -33,6 +33,13 @@
 
   var STORE = 'mhp-consent';
   var VERSION = 1;          // bump to ask everyone again
+  // Dezelfde keuze, ook als cookie op .mhpcentrum.nl, zodat het CRM op
+  // crm.mhpcentrum.nl weet of het mag meten. localStorage is per origin
+  // en is daar dus onzichtbaar. Het CRM LEEST deze cookie alleen; deze
+  // module is de enige plek die hem zet. Bij VERSION 2 wordt de waarde
+  // v2-yes, die het CRM als 'nee' leest tot het is bijgewerkt - expres.
+  var COOKIE = 'mhp_consent';
+  var COOKIE_DAYS = 180;
   var loaded = false;
 
   // -------------------------------------------------------------
@@ -74,6 +81,29 @@
         at: new Date().toISOString()
       }));
     } catch (e) { /* nothing we can do, and nothing that matters */ }
+    writeCookie(accepted);
+  }
+
+  // Alleen het echte domein krijgt de punt-notatie; op localhost zou die
+  // cookie stil geweigerd worden en valt er niets te testen.
+  function cookieDomain() {
+    return /(^|\.)mhpcentrum\.nl$/.test(location.hostname)
+      ? '; domain=.mhpcentrum.nl' : '';
+  }
+
+  function readCookie() {
+    var m = document.cookie.match(/(?:^|;\s*)mhp_consent=([^;]*)/);
+    return m ? m[1] : null;
+  }
+
+  function writeCookie(accepted) {
+    try {
+      var tot = new Date();
+      tot.setTime(tot.getTime() + COOKIE_DAYS * 864e5);
+      document.cookie = COOKIE + '=v' + VERSION + (accepted ? '-yes' : '-no')
+        + '; expires=' + tot.toUTCString()
+        + cookieDomain() + '; path=/; SameSite=Lax; Secure';
+    } catch (e) { /* idem */ }
   }
 
   // -------------------------------------------------------------
@@ -259,6 +289,7 @@
   // Lets the footer offer "cookievoorkeur wijzigen".
   window.mhpConsentReopen = function () {
     try { localStorage.removeItem(STORE); } catch (e) {}
+    writeCookie(false);   // het CRM stopt meteen, ook voor er opnieuw gekozen is
     loaded = false;
     show();
   };
@@ -268,6 +299,14 @@
   // -------------------------------------------------------------
   function start() {
     var choice = readChoice();
+
+    // Wie al eerder koos heeft nog geen cookie. Die alsnog schrijven, zodat
+    // niemand opnieuw gevraagd wordt en de twee niet uit elkaar lopen.
+    if (choice) {
+      var hoort = 'v' + VERSION + (choice.accepted ? '-yes' : '-no');
+      if (readCookie() !== hoort) writeCookie(choice.accepted);
+    }
+
     if (choice && choice.accepted) {
       grant();
     } else if (!choice) {
