@@ -346,13 +346,19 @@
 </section>
 
 <!-- ================= DEZE MAAND =================
-     Vervang dit blok elke maand door de dienst die in die editie staat.
-     Januari = de kennismaking, dus hier nog geen losse dienst.             -->
+     Dit blok hoeft NIET meer met de hand per maand vervangen te worden.
+     De QR van elke editie draagt zijn eigen ?b= mee (jan, feb, mrt ...),
+     en het script onderaan zet daar de bijbehorende tekst bij. Wie het
+     januarinummer in maart oppakt en scant, krijgt dus nog steeds de
+     januari-tekst; dat zou met een datumwissel juist misgaan.
+
+     De tekst hieronder is de terugval: hij klopt in elke maand, en is wat
+     bezoekers zonder javascript en zonder editie te zien krijgen.          -->
 <section>
   <div class="wrap narrow">
     <div class="deze-maand">
       <p class="kop">Deze maand in Bruist</p>
-      <p>In het januarinummer stellen wij ons voor. De komende maanden lichten we er telkens &eacute;&eacute;n behandeling uit, zodat u rustig kunt lezen wat die precies inhoudt. Heeft u nu al een vraag, dan hoeft u daar niet op te wachten.</p>
+      <p id="deze-maand-tekst">Elke maand lichten we in Bruist &eacute;&eacute;n behandeling uit, zodat u rustig kunt lezen wat die precies inhoudt. Heeft u een vraag over wat u las, dan hoeft u daar niet op te wachten.</p>
     </div>
   </div>
 </section>
@@ -622,6 +628,39 @@
   try{
     var p = new URLSearchParams(location.search);
     var b = p.get('b');
+
+    /* De tekst van "Deze maand in Bruist", per editie.
+       Niet op datum kiezen maar op de editie waarmee iemand binnenkomt: het
+       januarinummer ligt maandenlang bij mensen thuis, en wie dat in maart
+       oppakt hoort nog steeds het januari-verhaal te lezen.
+       Accenten als \u00e9 staan als escape, zodat de tekst niet van de
+       codering van dit bestand afhangt. */
+    var EDITIES = {
+      jan: 'In het januarinummer stellen wij ons voor. De komende maanden '
+         + 'lichten we er telkens \u00e9\u00e9n behandeling uit, zodat u rustig '
+         + 'kunt lezen wat die precies inhoudt. Heeft u nu al een vraag, dan '
+         + 'hoeft u daar niet op te wachten.',
+      feb: 'In het februarinummer staan de wenkbrauwen centraal. Ze worden '
+         + 'haartje voor haartje in de huid gezet, in de richting waarin uw '
+         + 'eigen haar groeit, en de vorm tekenen we eerst samen voor. Het is '
+         + 'geen tatoeage: het pigment vervaagt geleidelijk. De nabehandeling '
+         + 'na zes tot acht weken zit bij de prijs inbegrepen. Vanaf '
+         + '\u20ac\u00a0400, inclusief consult en voortekenen.'
+    };
+
+    /* Wie de link overtypt komt zonder editie binnen. Dan is er niets anders
+       dan de kalender om op af te gaan; december telt mee als januari, omdat
+       het januarinummer in de eerste dagen al rondgaat. */
+    function editieVanDeKalender(){
+      var m = new Date().getMonth();                 /* 0 = januari */
+      return (m === 11) ? 'jan' : ['jan','feb','mrt','apr','mei','jun'][m] || null;
+    }
+
+    var welke = (b && EDITIES[String(b).toLowerCase()]) ? String(b).toLowerCase()
+              : editieVanDeKalender();
+    var vak = document.getElementById('deze-maand-tekst');
+    if (vak && welke && EDITIES[welke]) { vak.textContent = EDITIES[welke]; }
+
     var bron = b ? 'qr-' + b.toLowerCase().replace(/[^a-z0-9]/g,'') : 'overgetypt';
     function meld(){
       if (typeof window.mhpTrack === 'function'){
