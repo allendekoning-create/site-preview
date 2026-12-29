@@ -66,6 +66,25 @@ header .brand-text{font-family:var(--label); font-size:14px; letter-spacing:0.16
 
 h1{font-family:var(--serif); font-weight:500; font-size:clamp(32px,4.2vw,46px); margin-bottom:10px; line-height:1.08; letter-spacing:-0.015em;}
 
+/* Grote variant, alleen voor pagina's met een korte h1: tarieven, over-mij,
+   veelgestelde vragen en blog. Kennisbank valt er bewust buiten: die kop is
+   53 tekens, en op een telefoon past 'permanente make-up' dan niet meer op
+   een regel - het woord brak af achter het koppelteken. Bij de normale 32px
+   past hij wel. Bewust een losse klasse en geen
+   wijziging van h1 zelf - de behandelpagina's en de blogartikelen hebben
+   koppen van 8 tot 12 woorden, en die zouden hier een of twee regels extra
+   gaan pakken in een kolom die maar 646px breed is.
+   De ondergrens blijft bewust op 32px, gelijk aan de gewone h1. Op een
+   telefoon is de kolom 330px en is daar geen ruimte: 'achtergrondverhalen'
+   op blog.html is bij 38px al 375px breed en liep over de rand. Dit is dus
+   een winst vanaf ongeveer 593px schermbreedte, waar 5.4vw de 32px
+   voorbijgaat. Op de telefoon verandert er niets.
+   Het accent: --gold haalt op de achtergrond van deze pagina's een contrast
+   van 4.5, --gold-bright maar 2.9. Die laatste dus niet gebruiken, ook niet
+   omdat de kop groot is. De cursief doet het meeste werk, de kleur de warmte. */
+h1.kop-groot{font-size:clamp(32px,5.4vw,66px); line-height:1.0; letter-spacing:-0.022em;}
+h1 em{font-style:italic; color:var(--gold);}
+
 .meta{color:var(--stone-dim); font-size:13px; font-family:var(--label); letter-spacing:0.08em; margin-bottom:58px;}
 
 h2{font-family:var(--serif); font-weight:500; font-size:clamp(27px,3vw,34px); color:var(--gold-bright); margin:72px 0 16px; line-height:1.22; letter-spacing:-0.012em;}
