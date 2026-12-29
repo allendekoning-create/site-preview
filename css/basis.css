@@ -107,25 +107,51 @@ li{margin-bottom:8px;}
 
 .related-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
 
-/* Elke kaart krijgt een gekleurde markering, in dezelfde vier kleuren als
-   de kernpunt-tegels hierboven. Bewust geen echte iconen: maar acht van de
-   elf linkdoelen in deze blokken zijn behandelpagina's met eigen artwork,
-   de rest is navigatie (veelgestelde vragen, tarieven, over Allen, een
-   blogartikel). Half geillustreerd oogt kapot, dus overal dezelfde pijl.
-   De pijl zit als data-URI in de CSS en niet als <img> in de HTML: dan
-   hoeft er in acht pagina's niets te veranderen. */
-.related-grid a{display:grid; grid-template-columns:36px 1fr; align-items:center;
-                column-gap:14px; padding:15px 18px; border:1px solid var(--line);
+/* Elke kaart krijgt het icoon van de pagina waar hij heen wijst, gekoppeld
+   op de href. Zo hoeft er in zestien pagina's geen HTML te veranderen en
+   klopt de koppeling automatisch: een nieuwe link zonder icoon krijgt geen
+   lege tegel maar gewoon een tekstkaart, want --icoon-maat is dan 0.
+   De acht behandelpagina's gebruiken hetzelfde icoon als op de homepage.
+   De vijf andere doelen hadden er geen; die zijn erbij gemaakt, in dezelfde
+   stijl en hetzelfde formaat (240x240 webp op #f8f3e9, vlak ruim 78%):
+   vragen, tarieven, allen, vergelijking en norwood.
+   56px en niet kleiner: bij 36px werd de tekening onleesbaar - vier bogen
+   die uiteenvallen in stippen is op die maat alleen nog vlekjes. */
+.related-grid a{display:grid; grid-template-columns:var(--icoon-maat,0px) 1fr;
+                align-items:center; column-gap:var(--icoon-gat,0px);
+                padding:14px 18px; border:1px solid var(--line);
                 color:var(--cream); text-decoration:none;
                 font-family:var(--serif); font-size:16px;}
-.related-grid a::before{content:""; width:36px; height:36px; border-radius:10px;
-                background-color:var(--merk); background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f2f2ec%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%2F%3E%3Cpath%20d%3D%22m13%206%206%206-6%206%22%2F%3E%3C%2Fsvg%3E');
-                background-size:19px 19px; background-position:center;
-                background-repeat:no-repeat;}
-.related-grid a:nth-child(4n+1){--merk:#c05020;}
-.related-grid a:nth-child(4n+2){--merk:#104040;}
-.related-grid a:nth-child(4n+3){--merk:#b87410;}
-.related-grid a:nth-child(4n+4){--merk:#5c7355;}
+.related-grid a::before{content:""; width:var(--icoon-maat,0px); height:var(--icoon-maat,0px);
+                border-radius:12px; background:var(--icoon,none) center/cover no-repeat;}
+.related-grid a[href="veelgestelde-vragen.html"],
+.related-grid a[href="scalp-micropigmentatie.html"],
+.related-grid a[href="laser-tattoo-verwijdering.html"],
+.related-grid a[href="hairstroke-wenkbrauwen.html"],
+.related-grid a[href="littekencamouflage.html"],
+.related-grid a[href="tarieven.html"],
+.related-grid a[href="blog-smp-vs-haartransplantatie.html"],
+.related-grid a[href="correctie-en-herstel.html"],
+.related-grid a[href="hoofdhuidcamouflage.html"],
+.related-grid a[href="over-allen-de-koning.html"],
+.related-grid a[href="volumebehandeling.html"],
+.related-grid a[href="carbon-facial.html"],
+.related-grid a[href="#haarverlies"],
+.related-grid a[href="scalp-micropigmentatie.html#haarverlies"]{--icoon-maat:56px; --icoon-gat:16px;}
+.related-grid a[href="veelgestelde-vragen.html"]{--icoon:url(/images/icoon-vragen.webp);}
+.related-grid a[href="scalp-micropigmentatie.html"]{--icoon:url(/images/icoon-smp.webp);}
+.related-grid a[href="laser-tattoo-verwijdering.html"]{--icoon:url(/images/icoon-laser.webp);}
+.related-grid a[href="hairstroke-wenkbrauwen.html"]{--icoon:url(/images/icoon-wenkbrauwen.webp);}
+.related-grid a[href="littekencamouflage.html"]{--icoon:url(/images/icoon-litteken.webp);}
+.related-grid a[href="tarieven.html"]{--icoon:url(/images/icoon-tarieven.webp);}
+.related-grid a[href="blog-smp-vs-haartransplantatie.html"]{--icoon:url(/images/icoon-vergelijking.webp);}
+.related-grid a[href="correctie-en-herstel.html"]{--icoon:url(/images/icoon-correctie.webp);}
+.related-grid a[href="hoofdhuidcamouflage.html"]{--icoon:url(/images/icoon-haar.webp);}
+.related-grid a[href="over-allen-de-koning.html"]{--icoon:url(/images/icoon-allen.webp);}
+.related-grid a[href="volumebehandeling.html"]{--icoon:url(/images/icoon-volume.webp);}
+.related-grid a[href="carbon-facial.html"]{--icoon:url(/images/icoon-carbon.webp);}
+.related-grid a[href="#haarverlies"]{--icoon:url(/images/icoon-norwood.webp);}
+.related-grid a[href="scalp-micropigmentatie.html#haarverlies"]{--icoon:url(/images/icoon-norwood.webp);}
 
 .related-grid a:hover{border-color:var(--gold);}
 
