@@ -371,6 +371,30 @@
   .cat-pijl{color:var(--gold); transition:transform .3s ease;}
   .cat-lijst a:hover .cat-pijl{transform:translateX(3px);}
 
+  /* ---------- KLEUR EN RITME ----------------------------------------
+     Zes secties op rij stonden op precies dezelfde salie. Om de andere
+     sectie staat nu op het lichte vlak, zodat de pagina ademt.
+     De tegels binnenin draaien mee: op een lichte band worden de kaarten
+     juist salie, zodat ze blijven opvallen in plaats van weg te vallen. */
+  section.licht{background:var(--panel) !important;}
+  section.licht .cat{background:rgba(var(--ground-rgb),0.55);}
+
+  /* Gekleurd icoon bij elke behandeling in de lijst. De tegel eromheen is
+     cremekleurig, net als de kaart, dus op de kaart zie je alleen het
+     gekleurde merk. Decoratief - de linktekst zegt al waar hij heen gaat -
+     vandaar alt="" en aria-hidden. */
+  .cat-lijst a{justify-content:flex-start;}
+  .cat-lijst a .cat-pijl{margin-left:auto;}
+  .cat-icoon{width:32px; height:32px; flex:0 0 32px; border-radius:7px;
+             display:block;}
+
+  /* Icoon bij elke stap van de cirkel. Dit blok was twee schermen tekst
+     zonder een enkel beeld - alleen een nummer en een kop. De stappen
+     houden hun kolomvorm (lijn erboven, geen vulling), het icoon doet het
+     werk. Decoratief, dus alt="" en aria-hidden. */
+  .cyclus-icoon{width:52px; height:52px; display:block; border-radius:11px;
+                margin:0 0 16px;}
+
 
   /* ---------- PROCESS ---------- */
   .proces-cta{margin-top:40px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
@@ -1097,7 +1121,7 @@
   </div>
 </div>
 
-<section id="behandelingen">
+<section id="behandelingen" class="licht">
   <div class="wrap">
     <div class="treat-head">
       <div>
@@ -1119,11 +1143,11 @@
         <div class="cat-body">
           <p class="cat-tekst">Haar dat dunner wordt, een litteken dat oplicht, wenkbrauwen die er niet meer zijn. Pigment brengt terug wat er hoorde te zitten.</p>
           <ul class="cat-lijst">
-            <li><a href="scalp-micropigmentatie.html">Scalp micropigmentatie<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="hoofdhuidcamouflage.html">Hoofdhuidcamouflage<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="volumebehandeling.html">Volumebehandeling<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="hairstroke-wenkbrauwen.html">Wenkbrauwen<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="littekencamouflage.html">Littekencamouflage<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="scalp-micropigmentatie.html"><img class="cat-icoon" src="images/icoon-smp.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">Scalp micropigmentatie<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="hoofdhuidcamouflage.html"><img class="cat-icoon" src="images/icoon-haar.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">Hoofdhuidcamouflage<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="volumebehandeling.html"><img class="cat-icoon" src="images/icoon-volume.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">Volumebehandeling<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="hairstroke-wenkbrauwen.html"><img class="cat-icoon" src="images/icoon-wenkbrauwen.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">Wenkbrauwen<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="littekencamouflage.html"><img class="cat-icoon" src="images/icoon-litteken.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">Littekencamouflage<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </div>
       </div>
@@ -1138,8 +1162,8 @@
         <div class="cat-body">
           <p class="cat-tekst">Een tatoeage die weg moet, of pigmentatie van eerder die niet goed uitpakte. Vaak de eerste stap naar een nieuw resultaat.</p>
           <ul class="cat-lijst">
-            <li><a href="laser-tattoo-verwijdering.html">Laser tattoo verwijdering<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="correctie-en-herstel.html">Correctie en herstel<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="laser-tattoo-verwijdering.html"><img class="cat-icoon" src="images/icoon-laser.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">Laser tattoo verwijdering<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="correctie-en-herstel.html"><img class="cat-icoon" src="images/icoon-correctie.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">Correctie en herstel<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </div>
       </div>
@@ -1154,7 +1178,7 @@
         <div class="cat-body">
           <p class="cat-tekst">Geen pigment, maar de huid zelf: verstopte poriën, grove structuur en een ongelijke teint.</p>
           <ul class="cat-lijst">
-            <li><a href="carbon-facial.html">Carbon facial<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="carbon-facial.html"><img class="cat-icoon" src="images/icoon-carbon.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">Carbon facial<span class="cat-pijl" aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </div>
       </div>
@@ -1230,7 +1254,7 @@
   </div>
 </section>
 
-<section id="volledige-cirkel">
+<section id="volledige-cirkel" class="licht">
   <div class="wrap">
     <div class="circle-head">
       <p class="eyebrow">De volledige cirkel</p>
@@ -1239,21 +1263,25 @@
     </div>
     <div class="circle-grid">
       <div class="circle-step">
+        <img class="cyclus-icoon" src="images/icoon-cyclus-aanbrengen.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <span class="circle-index">01</span>
         <h3>Aanbrengen</h3>
         <p>Een nieuwe haarlijn, meer optische dichtheid of verfijnde wenkbrauwen — opgebouwd in lagen, volledig op maat.</p>
       </div>
       <div class="circle-step">
+        <img class="cyclus-icoon" src="images/icoon-cyclus-onderhouden.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <span class="circle-index">02</span>
         <h3>Onderhouden</h3>
         <p>Een periodieke touch-up houdt kleur en scherpte fris naarmate het pigment door zonlicht en huidvernieuwing vervaagt.</p>
       </div>
       <div class="circle-step">
+        <img class="cyclus-icoon" src="images/icoon-cyclus-verwijderen.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <span class="circle-index">03</span>
         <h3>Corrigeren of verwijderen</h3>
         <p>Verkleurd, te donker of niet meer passend? Dan corrigeren we het — of verwijderen we het met laser voor een schone basis.</p>
       </div>
       <div class="circle-step">
+        <img class="cyclus-icoon" src="images/icoon-cyclus-opbouwen.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <span class="circle-index">04</span>
         <h3>Opnieuw opbouwen</h3>
         <p>Na voldoende hersteltijd bouwen we opnieuw op, met de kennis van wat er de vorige keer misging.</p>
@@ -1385,7 +1413,7 @@
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="licht">
   <div class="wrap">
     <p class="eyebrow">Veelgestelde vragen</p>
     <h2 class="section-title">Wat u wilt weten<br>voor uw consult.</h2>
