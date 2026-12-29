@@ -50,6 +50,11 @@ strong{color:var(--cream); font-weight:500;}
   /* height:auto is nodig: zonder dat wint het height-attribuut van de img
      als presentatiehint, en een expliciete hoogte zet aspect-ratio opzij. */
   footer{border-top:1px solid var(--line); padding:40px 6vw; text-align:center; color:var(--stone-dim); font-size:12px; font-family:var(--label); letter-spacing:0.06em;}
+  /* Resultaatbeeld bij een techniek. Zelfde opzet als .schema in de andere
+     artikelen: beeld op volle breedte van de kolom, bijschrift eronder. */
+  .techniekbeeld{margin:26px 0 30px; max-width:460px;}
+  .techniekbeeld img{width:100%; height:auto; display:block; border:1px solid var(--line);}
+  .techniekbeeld figcaption{margin-top:12px; font-size:13.5px; line-height:1.55; color:var(--stone-dim);}
 
 /* ---------- BEHANDELINGEN DROPDOWN ----------
      Opens on hover where hover exists, and on click everywhere, so it
@@ -158,6 +163,10 @@ strong{color:var(--cream); font-weight:500;}
 
   <h3>Powder brows</h3>
   <p>Geen losse lijnen maar een zachte, egale schaduw, te vergelijken met het effect van wenkbrauwpoeder. Voller en meer ingekleurd &mdash; een afgemaakte daglook. Dit is de meest voorspelbare techniek: hij houdt bij vrijwel elk huidtype goed stand, en ook als er weinig tot geen eigen haar meer staat.</p>
+  <figure class="techniekbeeld">
+    <img src="images/powderbrows-voor-na.webp" alt="Wenkbrauwen voor en na powder brows: boven de eigen, naar de staart toe dunner wordende wenkbrauwen, onder dezelfde wenkbrauwen met een zachte, egale pigmentvulling" width="900" height="900" loading="lazy" decoding="async">
+    <figcaption>Powder brows, boven voor en onder na. Geen losse lijntjes te zien &mdash; een egale, zachte vulling die de vorm afmaakt. Dit is het resultaat waar deze techniek om bekendstaat: voorspelbaar, ook op een huid waar hairstrokes minder goed blijven liggen.</figcaption>
+  </figure>
 
   <h3>Combi brows</h3>
   <p>Hairstrokes aan de voorkant en langs de randen, waar een natuurlijke overgang telt, met een poedervulling in het midden en naar de staart toe. Dit is voor veel mensen het beste compromis: natuurlijk waar het moet, en volle dekking waar dat nodig is.</p>
