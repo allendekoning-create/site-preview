@@ -350,7 +350,14 @@
   .dienst img{width:74px; height:74px; display:block; margin:0;
               border-radius:14px; grid-column:1; grid-row:1;
               align-self:center;}
-  .dienst h3{margin:0; grid-column:2; grid-row:1; align-self:center;}
+  /* De kop erfde de regelafstand van de lopende tekst: 35,7 px op 21 px
+     letter. Dat is leesafstand voor een alinea, veel te los voor een kop
+     van twee of drie regels. Op 1.18 komt een kop van drie regels op
+     precies 74 px uit - even hoog als het icoon ernaast, dus de kaart
+     wordt niet langer door de kop bepaald maar door het icoon. Lager dan
+     1.18 levert niets meer op; het icoon is dan de hoogste van de twee. */
+  .dienst h3{margin:0; grid-column:2; grid-row:1; align-self:center;
+             line-height:1.18;}
   .dienst h3 + p{margin-top:14px;}
   .dienst p{grid-column:1 / -1;}
   .dienst h3 a{color:var(--cream); text-decoration:none;}
