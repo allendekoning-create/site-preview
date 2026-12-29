@@ -985,6 +985,16 @@
     .hero-grid > div:last-child{order:-1; margin-bottom:6px;}
     .hero-beeld{aspect-ratio:4/5; margin-top:0;}
     .hero-beeld img{object-position:52% 45%;}
+    /* Het keurmerk en de twee knoppen stonden elk op hun eigen tekstbreedte.
+       Naast elkaar op de desktop valt dat niet op, maar zodra ze op een
+       telefoon onder elkaar komen staan er drie verschillende breedtes
+       onder elkaar en oogt het rommelig. Nu alle drie even breed, met de
+       tekst gecentreerd.
+       De max-width van 420px is er voor de tablet: zonder die grens wordt
+       een knop bij 900px ruim 780px breed, en dat is geen knop meer. */
+    .hero-rating{display:flex; width:100%; max-width:420px; justify-content:center;}
+    .hero-ctas{flex-direction:column; gap:12px;}
+    .hero-ctas > a{width:100%; max-width:420px; text-align:center;}
   }
 
   @media (prefers-reduced-motion:reduce){
