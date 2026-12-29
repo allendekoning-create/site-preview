@@ -177,8 +177,30 @@ footer a{color:var(--stone-dim); margin:0 8px; text-decoration:none;}
 /* Stond eerst op var(--bg); dat token bestaat op deze pagina niet, dus de
    tegels waren doorzichtig en je keek tegen de rasterkleur aan. */
 .kernpunt{background:var(--panel); padding:22px 22px 20px;}
-.kernpunt .ikoon{display:block; width:26px; height:26px; color:var(--gold-bright); margin-bottom:12px;}
-.kernpunt .ikoon svg{width:100%; height:100%; display:block; overflow:visible;}
+/* Het icoon zat als een dun goudkleurig streepje van 26px boven de kop en
+   viel weg: vier kaarten met grijze tekst op dezelfde kleur, zonder enig
+   accent. Nu een tegel van 42px in de kleuren van de iconenset op de
+   homepage (terracotta, diepgroen, amber, salie) met de bestaande SVG erin.
+   Geen nieuwe bestanden: dezelfde inline SVG's, alleen anders ingekleurd.
+   De kleur wisselt per positie en betekent niets - hij geeft ritme.
+   Dichte tegel, icoon in cremewit eruit. De lichte variant (tint van 15%
+   met het icoon in de volle kleur) is geprobeerd en was te ingetogen: op
+   een kaart van #f2f2ec haalde de tegel maar 1.2 contrast en zag je er op
+   leesafstand nauwelijks kleur van. Nu haalt elke tegel 3.4 tot 10.2.
+   Gemeten, icoon tegen tegel en tegel tegen kaart (gelijk, beide #f2f2ec):
+       terracotta 4.24   diepgroen 10.21   amber 3.37   salie 4.63
+   Amber is bewust #b87410 en niet de #e09020 uit de iconenset: met die
+   lichtere tint zakte het cremewitte icoon naar 1.9 en verdween het.
+   Kernpunten staan nergens in een .band.licht - daar is de kaart een andere
+   kleur en kloppen deze cijfers niet meer. Komt dat er ooit, meet opnieuw. */
+.kernpunt .ikoon{display:flex; align-items:center; justify-content:center;
+                 width:42px; height:42px; border-radius:12px; margin-bottom:14px;
+                 background:var(--ikoon-tegel); color:#f2f2ec;}
+.kernpunt .ikoon svg{width:24px; height:24px; display:block; overflow:visible;}
+.kernpunt:nth-child(4n+1){--ikoon-tegel:#c05020;}
+.kernpunt:nth-child(4n+2){--ikoon-tegel:#104040;}
+.kernpunt:nth-child(4n+3){--ikoon-tegel:#b87410;}
+.kernpunt:nth-child(4n+4){--ikoon-tegel:#5c7355;}
 .kernpunt b{display:block; font-family:var(--serif); font-size:17px; font-weight:500; margin-bottom:5px;}
 .kernpunt span{font-size:15.5px; color:var(--stone); line-height:1.5;}
 
