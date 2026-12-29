@@ -233,6 +233,81 @@
   .voorna-blok img{aspect-ratio:1/1;}
   @media (max-width:620px){ .voorna{gap:10px;} }
 
+  /* ---------- VOOR/NA SCHUIFBALK ----------------------------------
+     Deze pagina laadt css/basis.css NIET - hij staat met opzet op zichzelf -
+     dus staat het component hier ook. De klassenamen zijn dezelfde, zodat de
+     schuifbalk uit js/mhp.js hem gewoon oppakt.
+     Een wipe doet hier iets wat twee foto's naast elkaar niet kunnen: het
+     haar blijft pixel voor pixel hetzelfde en alleen de hoofdhuid verandert.
+     Dat is precies waar het bijschrift de lezer naar laat kijken.
+     De labels krijgen hier wel een eigen kleur. In basis.css staan ze in
+     var(--cream), en op deze pagina is dat juist de DONKERE tekstkleur;
+     vandaar hetzelfde bruine vlakje als bij .voorna .label hierboven.     */
+  .reveal-wrap{grid-column:1 / -1; margin:4px 0 0;}
+  .reveal-card{position:relative; aspect-ratio:1/1; max-width:430px; margin:0 auto;
+               border:1px solid var(--line); overflow:hidden; user-select:none;}
+  .reveal-card.staand{aspect-ratio:4/5;}
+  .reveal-card img{position:absolute; inset:0; width:100%; height:100%;
+                   aspect-ratio:auto; object-fit:cover; display:block; border:0;}
+  .reveal-card img.na{clip-path:inset(0 0 0 50%);}
+  .reveal-handle{position:absolute; top:0; bottom:0; left:50%; width:2px;
+                 background:var(--gold); transform:translateX(-1px);
+                 cursor:ew-resize; z-index:5;}
+  .reveal-handle::after{content:'\21D4'; position:absolute; top:50%; left:50%;
+                        transform:translate(-50%,-50%); width:46px; height:46px;
+                        border-radius:50%; background:var(--gold); color:var(--panel);
+                        display:flex; align-items:center; justify-content:center;
+                        font-size:17px;}
+  .reveal-input{position:absolute; inset:0; width:100%; height:100%; opacity:0;
+                cursor:ew-resize; margin:0; -webkit-appearance:none;
+                appearance:none; z-index:6;}
+  .reveal-labels{position:absolute; bottom:12px; left:12px; right:12px; display:flex;
+                 justify-content:space-between; z-index:3; pointer-events:none;}
+  .reveal-labels span{font-family:var(--label); font-size:11px; letter-spacing:0.14em;
+                      text-transform:uppercase; color:var(--panel);
+                      background:var(--gold); padding:3px 11px;}
+  .reveal-sleep{grid-column:1 / -1; margin:11px 0 0; text-align:center;
+                font-family:var(--label); font-size:12px; letter-spacing:0.1em;
+                text-transform:uppercase; color:var(--stone-dim);}
+
+  /* ---------- OPROEP NA DE FOTO'S ---------------------------------
+     Vlak na de voor- en nafoto's is iemand het meest geneigd te bellen, en
+     daar stond tot 29 december 2026 niets: de lezer rolde zo de dienstenlijst
+     in. Nu staat de telefoon op dat punt.                              */
+  .na-proef{background:rgba(242,242,236,0.5); border:1px solid var(--line);
+            padding:26px 26px 22px; margin-top:34px;}
+  .na-proef p{font-size:17.5px; line-height:1.6; color:var(--stone); margin-bottom:0;}
+  .na-proef .btn-rij{margin:20px 0 0;}
+
+  /* ---------- KORTE VRAGEN ----------------------------------------
+     De volledige vragenlijst staat op /veelgestelde-vragen.html, maar wie op
+     een landingspagina wegklikt om iets na te lezen komt niet terug. Deze
+     vier zijn wat mensen aan de telefoon als eerste vragen.            */
+  .vragen{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
+          background:var(--line); border:1px solid var(--line); margin-top:26px;}
+  .vraag{background:var(--ink); padding:22px 22px 20px;}
+  .vraag h3{font-size:18px; margin-bottom:7px;}
+  .vraag p{font-size:16.5px; color:var(--stone); margin-bottom:0;}
+  .vragen-onder{margin:20px 0 0; font-size:16.5px; color:var(--stone);}
+  @media (max-width:620px){ .vragen{grid-template-columns:1fr;} }
+
+  /* ---------- VASTE BALK OP DE TELEFOON ---------------------------
+     Dezelfde opzet als op haarverdichting.html, inclusief --mhp-cc-h: zonder
+     die variabele legt de cookiebalk zich hier overheen (zie js/mhp.js).
+     Bellen staat voorop, niet WhatsApp - dit zijn lezers van 45-plus, en in
+     de eerste weken is er wel op de afspraakknop geklikt en nog geen enkele
+     keer op WhatsApp. Daarom staat de afspraakknop er als tweede naast.  */
+  .balk{position:fixed; left:0; right:0; z-index:90; display:none;
+        bottom:var(--mhp-cc-h, 0px); transition:bottom .25s ease;
+        padding:10px max(12px,env(safe-area-inset-left))
+                calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));
+        background:rgba(177,177,165,0.97); backdrop-filter:blur(10px);
+        border-top:1px solid var(--line);}
+  .balk .rij{display:grid; grid-template-columns:1.3fr 1fr; gap:8px;}
+  .balk .btn{padding:14px 8px; font-size:13px; letter-spacing:0.05em;}
+  .balk .btn-bel{font-size:15px;}
+  .balk .btn svg{width:18px; height:18px;}
+
   /* ---------- DIENSTEN ---------- */
   .diensten{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
             background:var(--line); border:1px solid var(--line); margin-top:30px;}
@@ -278,6 +353,8 @@
                 letter-spacing:0.1em; text-transform:uppercase;}
   @media (max-width:820px){ .reviews{grid-template-columns:1fr;} }
 
+  @media (max-width:760px){ .balk{display:block;} }
+
   /* ---------- CONTACT ---------- */
   .contact{background:rgba(242,242,236,0.5); border:1px solid var(--line); padding:34px 30px;}
   .bel-groot{display:inline-flex; align-items:center; gap:12px; font-family:var(--serif);
@@ -297,6 +374,11 @@
     html{scroll-behavior:auto;}
     *{transition:none !important;}
   }
+
+  /* Moet NA de footer-regel hierboven staan, anders wint die op gelijke
+     specificiteit en ligt de vaste balk over de voetlinks heen. De balk is
+     77 px hoog; 104 px laat die ruimte plus een marge vrij. */
+  @media (max-width:760px){ footer{padding-bottom:104px;} }
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -394,7 +476,7 @@
 <section id="voor-na">
   <div class="wrap narrow">
     <h2>Zo ziet dat eruit</h2>
-    <p>Kijk bij de eerste twee foto&rsquo;s niet naar het haar &mdash; daaraan is niets gedaan. Kijk naar de hoofdhuid die er doorheen oplichtte.</p>
+    <p>Kijk bij de eerste twee niet naar het haar &mdash; daaraan is niets gedaan. Kijk naar de hoofdhuid die er doorheen oplichtte. Bij de tweede kunt u de balk zelf heen en weer slepen: het haar staat aan beide kanten precies hetzelfde, alleen de huid eronder verandert.</p>
 
     <div class="voorna">
       <h3 class="voorna-kop">Hoofdhuidcamouflage</h3>
@@ -407,6 +489,19 @@
         <span class="label">Na</span>
       </figure>
       <p class="voorna-bij voorna-breed">Dezelfde cli&euml;nte, dezelfde kruin. Geen knipbeurt en geen kleuring &mdash; aan het haar is niets gedaan. Alleen de hoofdhuid licht niet meer op.</p>
+
+      <h3 class="voorna-kop">Volumebehandeling</h3>
+      <div class="reveal-wrap">
+        <div class="reveal-card staand">
+          <img class="voor" src="/images/volume-kruin-voor.webp" alt="Kruin van een man met dunner wordend haar, voor de volumebehandeling" width="750" height="937" loading="lazy" decoding="async">
+          <img class="na" src="/images/volume-kruin-na.webp" alt="Dezelfde kruin na de volumebehandeling, met pigment tussen het bestaande haar" width="750" height="937" loading="lazy" decoding="async">
+          <div class="reveal-handle"></div>
+          <input type="range" class="reveal-input" min="0" max="100" value="50" aria-label="Schuif om de kruin voor en na de volumebehandeling te vergelijken">
+          <div class="reveal-labels"><span>Voor</span><span>Na</span></div>
+        </div>
+      </div>
+      <p class="reveal-sleep">&larr; Sleep de balk &rarr;</p>
+      <p class="voorna-bij voorna-breed">Hetzelfde idee, bij een man. Punt voor punt pigment tussen het haar dat er nog staat, zodat de hoofdhuid niet meer door de kruin heen oplicht. Er is niets geschoren en niets geknipt. Deze foto is <strong>direct na de behandeling</strong> gemaakt: vers werk staat altijd iets donkerder en scherper dan over een paar weken, als de kleur is teruggezakt. Wat het kost hangt af van hoe groot het gebied is &mdash; dat hoort u aan het eind van het consult, niet erna. <a href="/volumebehandeling.html">Meer over de volumebehandeling</a>.</p>
 
       <h3 class="voorna-kop">Wenkbrauwen</h3>
       <figure class="voorna-blok">
@@ -425,6 +520,20 @@
         <span class="label">Na &eacute;&eacute;n sessie</span>
       </figure>
       <p class="voorna-bij voorna-breed">Dezelfde tatoeage, <strong>na &eacute;&eacute;n behandeling</strong>. Zo gaat het ook: het pigment wordt in stappen lichter, met weken ertussen waarin uw lichaam het opruimt. Hoeveel sessies u nodig heeft hangt af van de inkt, de kleur en hoe diep hij destijds is gezet &mdash; dat bespreken we vooraf, niet achteraf.</p>
+    </div>
+
+    <!-- Oproep op het moment dat de lezer net bewijs heeft gezien. -->
+    <div class="na-proef">
+      <p>Vraagt u zich af wat er in <em>uw</em> geval mogelijk is? Dat is in vijf
+         minuten aan de telefoon duidelijker dan in vijf alinea&rsquo;s. U mag ook
+         gewoon een foto appen &mdash; vaak is dat genoeg om te zeggen of het
+         kan.</p>
+      <div class="btn-rij">
+        <a class="btn btn-bel" href="tel:+31621541038"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg>
+          Bel 06 21 54 10 38
+        </a>
+        <a class="btn btn-afspraak" href="/afspraak" data-plek="bruist-voorna">Plan een gratis consult</a>
+      </div>
     </div>
   </div>
 </section>
@@ -502,6 +611,52 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= KORTE VRAGEN =================
+     Deze vier zijn wat mensen aan de telefoon als eerste vragen. De volledige
+     lijst staat op /veelgestelde-vragen.html, maar wie op een landingspagina
+     wegklikt om iets na te lezen komt zelden terug - dus staan ze hier ook.
+     De antwoorden zijn woord voor woord in lijn met die pagina; wijkt er daar
+     iets, pas het hier dan mee aan.                                      -->
+<section>
+  <div class="wrap narrow">
+    <h2>Wat mensen meestal eerst willen weten</h2>
+
+    <div class="vragen">
+      <div class="vraag">
+        <h3>Doet het pijn?</h3>
+        <p>De meesten noemen het een doffe, prikkende sensatie, vergelijkbaar met
+           een lichte tatoeage. Verdovende cr&egrave;me mogen wij niet zelf
+           verstrekken; wilt u die, dan kunt u hem via uw huisarts krijgen en
+           meenemen. De meesten hebben het niet nodig.</p>
+      </div>
+      <div class="vraag">
+        <h3>Hoe lang blijft het zitten?</h3>
+        <p>Jaren &mdash; en het gaat er niet ineens uit. Het pigment vervaagt
+           geleidelijk, en een opfrisbeurt haalt kleur en scherpte terug. Bij
+           wenkbrauwen zit de nabehandeling na zes tot acht weken bij de prijs in.</p>
+      </div>
+      <div class="vraag">
+        <h3>Ziet iemand dat ik het heb laten doen?</h3>
+        <p>Daar is het hele vak op gebouwd: dat het juist <em>niet</em> opvalt.
+           Hoe het bij u uitpakt hangt af van uw huid en van wat er nog staat, en
+           dat bekijken we tijdens het consult samen &mdash; v&oacute;&oacute;r er
+           iets gebeurt.</p>
+      </div>
+      <div class="vraag">
+        <h3>En als ik al eerder pigment heb laten zetten?</h3>
+        <p>Dan kijken we daar eerst naar. Wij brengen pigment aan &eacute;n halen
+           het met laser weer weg, dus we kunnen beoordelen of het bestaande werk
+           te corrigeren is of beter eerst verwijderd kan worden. Blauw
+           uitgeslagen wenkbrauwen zien we vaker dan u denkt.</p>
+      </div>
+    </div>
+
+    <p class="vragen-onder">Staat uw vraag er niet bij? Ze staan allemaal op de
+       <a href="/veelgestelde-vragen.html">pagina met veelgestelde vragen</a> &mdash;
+       of bel even, dat gaat sneller.</p>
   </div>
 </section>
 
@@ -614,6 +769,18 @@
   <a href="/privacyverklaring.html">Privacyverklaring</a>
   <a href="#" data-mhp-reopen>Cookievoorkeur</a>
 </footer>
+
+<!-- Vaste balk op de telefoon: de lezer heeft de advertentie in de hand en
+     scrolt lang; zo blijft bellen binnen duimbereik, waar hij ook is. Hij
+     gaat boven de cookiebalk staan via --mhp-cc-h, zie js/mhp.js. -->
+<div class="balk">
+  <div class="rij">
+    <a class="btn btn-bel" href="tel:+31621541038"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2Z"/></svg>
+      Bel ons
+    </a>
+    <a class="btn btn-afspraak" href="/afspraak" data-plek="bruist-balk">Plan consult</a>
+  </div>
+</div>
 
 <script>
 /* Herkomst vastleggen.
