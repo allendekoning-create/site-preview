@@ -92,7 +92,21 @@
                 background:var(--gold); color:var(--ink);
                 font-family:var(--label); font-size:11px; font-weight:500;
                 letter-spacing:0.13em; text-transform:uppercase;}
-  h1{font-family:var(--serif); font-weight:500; font-size:clamp(30px,5vw,46px); line-height:1.12;
+  /* De kop staat buiten .hero-grid en krijgt daardoor de volle 926px in
+     plaats van de 477px van de linkerkolom. De bovengrens is 58px, en die
+     komt niet uit de smaak maar uit een meting op 1366x768, een heel
+     gewoon laptopscherm. De knop moet boven de vouw blijven; deze pagina
+     bestaat om die knop te laten indrukken:
+         58px -> 2 regels, knop eindigt op 658 van 768   110px lucht
+         60px -> 3 regels, knop eindigt op 727 van 768    41px lucht
+         70px -> 3 regels, knop eindigt op 759 van 768     9px lucht
+     70px zou visueel het sterkst zijn, maar 9px marge overleeft geen
+     bladwijzerbalk. Bij 58 springt hij net terug naar twee regels.
+     Let op bij wijzigen: .wrap heeft max-width 1080px met padding in vw,
+     dus boven ~1230px wordt de kolom juist weer smaller, niet breder.
+     Deze pagina laadt basis.css niet, dus de em-regel staat hier apart. */
+  h1 em{font-style:italic; color:var(--gold);}
+  h1{font-family:var(--serif); font-weight:500; --kop:clamp(26px,3.6vw,42px); font-size:var(--kop); line-height:1.08;
      margin-bottom:18px;}
   h2{font-family:var(--serif); font-weight:500; font-size:clamp(23px,3.2vw,29px); color:var(--gold-bright);
      margin-bottom:16px; line-height:1.25;}
@@ -125,11 +139,24 @@
 
   /* ---------- HERO ---------- */
   .hero{padding:56px 0 64px;}
-  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(28px,5vw,60px); align-items:center;}
+  /* Boven uitlijnen, niet centreren: de bovenrand van de foto hoort gelijk
+     te lopen met de eerste regel van de lopende tekst ernaast. */
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(28px,5vw,60px); align-items:start;}
   /* De hero toont bewust het probleem, niet het resultaat. Het onderschrift
      moet dat benoemen, anders leest de bezoeker de eerste foto als het
      eindresultaat en haakt hij af voordat hij bij het bewijs is. */
-  .hero-foto{border:1px solid var(--line); background:var(--panel); margin:0;}
+  /* 8.6px naar beneden, gemeten: met align-items:start staat de bovenrand
+     van de foto gelijk met de rand van het tekstblok ernaast, maar de
+     letters beginnen lager - de regelafstand zet ruimte boven de eerste
+     regel. Deze marge laat de foto gelijklopen met de letters zelf.
+     Op een kolom (<=860px) staat de foto boven de tekst; daar nul. */
+  /* Aanloop klein, clou groot. De factor hieronder is in de browser
+     gemeten en niet berekend; Fraunces is variabel, dus letterbreedte
+     verandert mee met de korpsgrootte. */
+  h1 .r1,
+  h1 .r2{display:block;}
+  h1 .r2{font-size:calc(var(--kop) * 1.30); line-height:1.0;}
+  .hero-foto{border:1px solid var(--line); background:var(--panel); margin:9px 0 0;}
   .hero-foto img{width:100%; aspect-ratio:4/5; object-fit:cover;}
   .hero-foto figcaption{padding:11px 15px 13px; font-size:13.5px; line-height:1.55; color:var(--stone-dim);}
 
@@ -308,14 +335,14 @@
 
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;}
-    .hero-foto{order:-1;}
+    .hero-foto{order:-1; margin-top:0;}
     /* Platter dan op desktop: op een telefoon moet naast de foto ook de kop
        en het begin van de tekst binnen het eerste scherm passen. Maar niet
        te plat: bij 3/2 viel 47% van de foto weg, en omdat de hoofdhuid in
        het bovenste derde van het beeld zit sneed dat juist het onderwerp
        eraf. 5/4 met het zwaartepunt hoog houdt de kruin in beeld. */
     .hero-foto img{aspect-ratio:5/4; object-position:50% 18%;}
-    h1{font-size:clamp(27px,6.4vw,46px);}
+    h1{--kop:clamp(24px,5.2vw,38px);}
     .over{grid-template-columns:1fr;}
     .over img{max-width:200px;}
   }
@@ -349,11 +376,15 @@
 <!-- ================= HERO ================= -->
 <section class="hero">
   <div class="wrap">
+    <!-- Kop, eyebrow en badge staan bewust BUITEN .hero-grid, zodat de kop
+         de volle kolombreedte van .wrap krijgt (926px bij 1280) in plaats
+         van de 477px van de linkerkolom. Alleen zo kan hij groot staan
+         zonder op zes regels uit te komen. -->
+    <p class="badge-eerste">Als eerste praktijk in Nederland</p>
+    <p class="eyebrow">Hoofdhuidcamouflage &middot; Scalp shading</p>
+    <h1><span class="r1">U bent constant met uw haar bezig</span><span class="r2">omdat uw hoofdhuid <em>doorschijnt</em>.</span></h1>
     <div class="hero-grid">
       <div>
-        <p class="badge-eerste">Als eerste praktijk in Nederland</p>
-        <p class="eyebrow">Hoofdhuidcamouflage &middot; Scalp shading</p>
-        <h1>U bent constant met uw haar bezig. Niet omdat het niet zit, maar omdat uw hoofdhuid doorschijnt.</h1>
         <p class="lead">De scheiding net even anders leggen. Een lok naar voren trekken. Niet onder die ene lamp gaan staan, en op de groepsfoto achteraan. Bij dunner wordend haar valt zelden het haar zelf op &mdash; het is de lichte hoofdhuid die erdoorheen schijnt, en daar bent u de hele dag mee bezig. <strong>Dat contrast nemen wij weg</strong>, zodat u uw haar weer gewoon kunt laten zitten.</p>
 
         <div class="btn-rij">

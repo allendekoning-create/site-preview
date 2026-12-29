@@ -93,7 +93,25 @@
 
   .eyebrow{font-family:var(--label); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
            color:var(--gold); margin-bottom:14px;}
-  h1{font-family:var(--serif); font-weight:500; font-size:clamp(30px,5.4vw,46px);
+  /* Deze pagina laadt basis.css niet, dus de accentregel staat hier apart.
+     De cursief die je zonder deze regel ziet is de browserstandaard voor
+     <em>, niet onze huisstijl - de kleur ontbrak dan. */
+  h1 em{font-style:italic; color:var(--gold);}
+  /* De regelval staat vast in twee spans, niet aan de browser overgelaten.
+     Bij vrije val werd de tweede regel op 76 en 86px alleen 'neemt.' -
+     een weduwe. Aanloop klein, clou groot; de factor is in de browser
+     gemeten, want Fraunces is variabel en letterbreedte verandert mee
+     met het korps. Nagemeten, de grote regel tegen de kolom:
+         1366 -> 681 van 856   1920 -> 681 van 790
+     Let op: .wrap is max 1020px met padding in vw, dus boven ~1230px
+     wordt de kolom juist smaller. 1920 is daarom de krapste maat, niet
+     de ruimste. Belknop blijft op 1366x768 boven de vouw (655 van 768). */
+  h1 .r1,
+  h1 .r2{display:block;}
+  /* De grote regel is de eerste: 'Fijn dat u even'. De begroeting draagt
+     de kop, de rest loopt er klein onder weg. */
+  h1 .r1{font-size:calc(var(--kop) * 1.34); line-height:1.0;}
+  h1{font-family:var(--serif); font-weight:500; --kop:clamp(26px,7.2vw,92px); font-size:var(--kop);
      line-height:1.16; margin-bottom:18px;}
   h2{font-family:var(--serif); font-weight:500; font-size:clamp(23px,3.4vw,30px);
      line-height:1.25; margin-bottom:18px;}
@@ -145,8 +163,9 @@
        gezicht herkennen, begroeting lezen, bellen - en pas daarna het verhaal
        voor wie het wil. De volgorde in de DOM blijft ongemoeid. */
     .hero-grid > div:not(.hero-foto){display:flex; flex-direction:column;}
-    .hero .eyebrow{order:1;}
-    .hero h1{order:2;}
+    /* eyebrow en h1 stonden hier ook in de volgorde; die staan nu boven
+       .hero-grid en vallen dus buiten deze flexkolom. De rest blijft:
+       op een telefoon komt de belknop bewust voor de lopende tekst. */
     .hero .btn-rij{order:3; margin-top:18px;}
     .hero .onder-knop{order:4; margin-bottom:18px;}
     .hero .lead{order:5;}
@@ -442,10 +461,13 @@
 <!-- ================= HERO ================= -->
 <section class="hero">
   <div class="wrap">
+    <!-- Eyebrow en kop staan bewust BUITEN .hero-grid, zodat de kop de
+         volle kolombreedte van .wrap krijgt in plaats van de 472px van
+         de linkerkolom. Zelfde ingreep als op haarverdichting.html. -->
+    <p class="eyebrow">Gelezen in Oisterwijk Bruist</p>
+    <h1><span class="r1"><em>Fijn</em> dat u even</span><span class="r2">de moeite neemt.</span></h1>
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Gelezen in Oisterwijk Bruist</p>
-        <h1>Fijn dat u even de moeite neemt.</h1>
         <p class="lead">U hebt onze advertentie gezien en bent hier gaan kijken. Mooi. Hieronder staat wie wij zijn, wat wij doen en wat er mogelijk is &mdash; neem er rustig de tijd voor. En wilt u daarna iets weten: vragen kost niets.</p>
 
         <div class="btn-rij">
