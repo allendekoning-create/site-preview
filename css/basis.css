@@ -107,7 +107,25 @@ li{margin-bottom:8px;}
 
 .related-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
 
-.related-grid a{display:block; padding:18px 20px; border:1px solid var(--line); color:var(--cream); text-decoration:none; font-family:var(--serif); font-size:16px;}
+/* Elke kaart krijgt een gekleurde markering, in dezelfde vier kleuren als
+   de kernpunt-tegels hierboven. Bewust geen echte iconen: maar acht van de
+   elf linkdoelen in deze blokken zijn behandelpagina's met eigen artwork,
+   de rest is navigatie (veelgestelde vragen, tarieven, over Allen, een
+   blogartikel). Half geillustreerd oogt kapot, dus overal dezelfde pijl.
+   De pijl zit als data-URI in de CSS en niet als <img> in de HTML: dan
+   hoeft er in acht pagina's niets te veranderen. */
+.related-grid a{display:grid; grid-template-columns:36px 1fr; align-items:center;
+                column-gap:14px; padding:15px 18px; border:1px solid var(--line);
+                color:var(--cream); text-decoration:none;
+                font-family:var(--serif); font-size:16px;}
+.related-grid a::before{content:""; width:36px; height:36px; border-radius:10px;
+                background-color:var(--merk); background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f2f2ec%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%2F%3E%3Cpath%20d%3D%22m13%206%206%206-6%206%22%2F%3E%3C%2Fsvg%3E');
+                background-size:19px 19px; background-position:center;
+                background-repeat:no-repeat;}
+.related-grid a:nth-child(4n+1){--merk:#c05020;}
+.related-grid a:nth-child(4n+2){--merk:#104040;}
+.related-grid a:nth-child(4n+3){--merk:#b87410;}
+.related-grid a:nth-child(4n+4){--merk:#5c7355;}
 
 .related-grid a:hover{border-color:var(--gold);}
 
