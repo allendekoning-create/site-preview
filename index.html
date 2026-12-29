@@ -227,15 +227,37 @@
     padding:140px 6vw 80px; overflow:hidden;
   }
   .hero-grid{
-    position:relative; z-index:2; display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center; width:100%; max-width:1180px; margin:0 auto;
+    position:relative; z-index:2; display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:start; width:100%; max-width:1180px; margin:0 auto;
+    --kop:clamp(32px,5.5vw,72px);
   }
-  /* 'micropigmentatie' is a long word — ease the top of the clamp so it
-     doesn't force an extra wrap in the hero column */
-  .hero h1{font-size:clamp(34px,4.5vw,56px); line-height:1.1; text-wrap:balance;}
-
+  /* De twee regels vormen samen een blok: ze zijn even breed. Dat lukt
+     doordat de tweede regel 1,858x zo groot staat als de eerste. Die
+     factor is niet uit te rekenen maar in de browser gemeten, want
+     Fraunces is variabel: de opsz-as verandert de letterbreedte mee met
+     de korpsgrootte, dus een meting op 100px klopt niet op 70px.
+     Beide regels hangen aan dezelfde --kop, en --kop schaalt met vw, dus
+     het blok blijft op elke schermbreedte kloppen. De bovenkant van de
+     clamp (72px) is zo gekozen dat het blok de tekstkolom vult zonder
+     eroverheen te lopen. Verandert de tekst of de kolombreedte, dan moet
+     die 1.858 opnieuw gemeten worden. */
+  .hero h1{font-size:var(--kop); letter-spacing:-0.03em; line-height:0.94;}
+  .hero h1 .r1,
+  .hero h1 .r2{display:block;}
+  .hero h1 .r2{font-size:calc(var(--kop) * 1.858); line-height:0.88;}
   .hero{background:transparent;}
   .hero h1 em{font-style:italic; color:var(--gold);}
-  .hero p.lede{margin:24px 0 36px;}
+  /* Draagt de behandelingen en de plaats, zodat die zoekwoorden in een
+     kop blijven staan nu de h1 ze niet meer noemt. Bewust klein en in
+     --stone: hij mag de kop erboven niet beconcurreren. */
+  /* Geen var(--cream)/var(--stone) hier: die twee zijn in dit bestand
+     DONKERE waarden, bedoeld voor de lichte secties. De hero staat op
+     een donkere ondergrond en zet zijn kleuren apart, verderop bij
+     '.hero h1{color:#f4f2ea}'. Wie hier een variabele gebruikt, zet de
+     tekst onzichtbaar neer. */
+  .hero h2{font-size:clamp(17px,1.7vw,21px); font-weight:400; line-height:1.45;
+           letter-spacing:0; margin:20px 0 0;
+           max-width:560px; text-wrap:balance;}
+  .hero p.lede{margin:10px 0 36px;}
   .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
   .hero-rating{
     display:inline-flex; align-items:center; gap:9px; margin:0 0 22px;
@@ -753,6 +775,10 @@
     nav.desktop-nav, .nav-cta{display:none;}
     .menu-toggle{display:flex;}
     .hero-grid{grid-template-columns:1fr;}
+    /* Een kolom nu, dus de kop heeft de volle breedte minus 2x6vw
+       padding. Vandaar een heel andere --kop dan op de desktop: daar
+       is de tekstkolom maar ~41% van het scherm. */
+    .hero-grid{--kop:11.5vw;}
     section{padding:80px 6vw;}
   }
 
@@ -888,6 +914,7 @@
   .hero .eyebrow{color:#c9a04a;}
   .hero h1{color:#f4f2ea;}
   .hero h1 em{color:#c9a04a;}
+  .hero h2{color:rgba(244,242,234,0.86);}
   .hero p.lede{color:rgba(244,242,234,0.74);}
   .hero-rating{
     background:rgba(244,242,234,0.06);
@@ -901,8 +928,18 @@
   .hero .btn-ghost:hover{border-color:#c9a04a; color:#c9a04a;}
 
   /* 3:2, gelijk aan de bron, zodat er niets wordt bijgesneden. */
+  /* De bovenkant van het beeld lijnt uit met de bovenkant van de 'N',
+     niet met de bovenkant van het h1-element. Dat scheelt, want bij een
+     regelafstand onder 1 steekt de letter boven zijn eigen regelvak uit.
+     Twee gemeten waarden:
+       20.4px  hoogte van de eyebrow erboven, binnen de tekstkolom
+       0.122   deel van de korpsgrootte tussen de bovenkant van het
+               regelvak en de bovenkant van de hoofdletter, in Fraunces
+               bij regelafstand 0.94
+     Omdat --kop op .hero-grid staat, schuift het beeld vanzelf mee als
+     de kop meeschaalt met de schermbreedte. */
   .hero-beeld{
-    position:relative; margin:0; overflow:hidden;
+    position:relative; margin:calc(20.4px + 0.122 * var(--kop)) 0 0; overflow:hidden;
     aspect-ratio:3/2; background:#0d0f0a;
     border:1px solid rgba(244,242,234,0.14);
   }
@@ -946,7 +983,7 @@
     .hero{padding:118px 6vw 72px;}
     .hero::after{height:72px; background-size:860px 72px;}
     .hero-grid > div:last-child{order:-1; margin-bottom:6px;}
-    .hero-beeld{aspect-ratio:4/5;}
+    .hero-beeld{aspect-ratio:4/5; margin-top:0;}
     .hero-beeld img{object-position:52% 45%;}
   }
 
@@ -1033,8 +1070,9 @@
   <div class="hero-grid">
     <div>
       <p class="eyebrow">Micropigmentatie &middot; Oisterwijk</p>
-      <h1>Minder haar dan u wilt.<br>Of pigment waar u <em>spijt</em> van heeft.</h1>
-      <p class="lede">Dunner wordend haar, een litteken dat opvalt, wenkbrauwen die niet meer kloppen, of pigment dat weg moet. Met pigment en laser brengen we het terug in balans &mdash; zo precies dat het niet opvalt, terwijl u het zelf wel merkt. In Medisch Centrum De Voorste Stroom in Oisterwijk, altijd op afspraak en altijd met een gratis, vrijblijvend consult vooraf.</p>
+      <h1><span class="r1">Niemand ziet het.</span><span class="r2">Behalve <em>u</em>.</span></h1>
+      <h2>Hoofdhuidcamouflage, wenkbrauwen, littekens en pigmentcorrectie in&nbsp;Oisterwijk</h2>
+      <p class="lede">Altijd eerst een gratis, vrijblijvend&nbsp;consult.</p>
 
       <a class="hero-rating" href="#reviews">
         <span class="stars" role="img" aria-label="Vijf sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
