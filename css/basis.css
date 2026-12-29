@@ -183,3 +183,42 @@ footer a{color:var(--stone-dim); margin:0 8px; text-decoration:none;}
                letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;}
 .meer-lezen b{display:block; font-family:var(--serif); font-size:18px; font-weight:500; margin-bottom:4px;}
 .meer-lezen span{font-size:15.5px; color:var(--stone);}
+
+/* ---------- voor/na schuifbalk --------------------------------
+   Stond tot 28 december 2026 inline op scalp-micropigmentatie.html
+   en werkte met id's, dus er kon er maar een per pagina staan. Nu op
+   klassen, zodat elke behandelpagina er een kan plaatsen zonder CSS
+   mee te nemen - alleen markup, net als het scanbare format.
+   De na-laag ligt over de voor-laag en wordt met clip-path
+   weggesneden; het bereik-invoerveld ligt onzichtbaar over de hele
+   kaart, zodat slepen en pijltjestoetsen allebei werken.           */
+.reveal-wrap{margin:10px 0 44px;}
+.reveal-card{
+  position:relative; aspect-ratio:4/5; max-width:460px; margin:0 auto;
+  border:1px solid var(--line); background:var(--panel);
+  overflow:hidden; user-select:none;
+}
+.reveal-card img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
+.reveal-card img.na{clip-path:inset(0 0 0 50%);}   /* na staat rechts, net als het label */
+.reveal-handle{
+  position:absolute; top:0; bottom:0; left:50%; width:2px; background:var(--gold);
+  transform:translateX(-1px); cursor:ew-resize; z-index:5;
+}
+.reveal-handle::after{
+  content:'\21D4'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:44px; height:44px; border-radius:50%; background:var(--gold); color:var(--panel);
+  display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.reveal-input{
+  position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0;
+  -webkit-appearance:none; appearance:none; z-index:6;
+}
+.reveal-labels{
+  position:absolute; bottom:16px; left:16px; right:16px; display:flex; justify-content:space-between;
+  font-family:var(--label); font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--cream); z-index:3; text-shadow:0 1px 3px rgba(0,0,0,0.5);
+}
+.reveal-caption{
+  margin-top:14px; font-size:12px; color:var(--stone-dim); text-align:center;
+  font-family:var(--label); letter-spacing:0.06em;
+}

@@ -404,3 +404,27 @@
     document.addEventListener('DOMContentLoaded', afspraakStart);
   } else { afspraakStart(); }
 })();
+
+/* ---- voor/na schuifbalk ---------------------------------------
+   Elke .reveal-card op de pagina krijgt zijn eigen schuifbalk. Stond
+   tot 28 december 2026 inline op scalp-micropigmentatie.html en kon
+   er toen maar een aan, want hij zocht op id.
+   De stand wordt bij het laden ook een keer gezet: Firefox herstelt
+   de waarde van een bereikveld na een herlaadbeurt, en zonder deze
+   regel stond de greep dan links terwijl het beeld halverwege stond. */
+(function () {
+  'use strict';
+  var kaarten = document.querySelectorAll('.reveal-card');
+  Array.prototype.forEach.call(kaarten, function (kaart) {
+    var balk   = kaart.querySelector('.reveal-input');
+    var na     = kaart.querySelector('img.na');
+    var greep  = kaart.querySelector('.reveal-handle');
+    if (!balk || !na || !greep) return;
+    function zet(v) {
+      na.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+      greep.style.left = v + '%';
+    }
+    balk.addEventListener('input', function (e) { zet(e.target.value); });
+    zet(balk.value);
+  });
+})();
