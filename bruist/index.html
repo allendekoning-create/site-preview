@@ -338,13 +338,21 @@
   /* ---------- DIENSTEN ---------- */
   .diensten{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
             background:var(--line); border:1px solid var(--line); margin-top:30px;}
-  .dienst{background:var(--ink); padding:24px 24px 22px;}
   /* Gekleurd icoon per dienst. Dit blok was 2,4 scherm aan tekst op e'e'n
      kleur; de iconen geven er kleur en herkenning aan. Ze zijn decoratief -
-     de kop zegt al waar het over gaat - vandaar alt="" en aria-hidden. */
-  .dienst img{width:74px; height:74px; display:block; margin:0 0 14px;
-              border-radius:14px;}
-  .dienst h3{margin-bottom:8px;}
+     de kop zegt al waar het over gaat - vandaar alt="" en aria-hidden.
+     Het icoon staat naast de kop in plaats van erboven: dat scheelt een
+     regel per kaart en de twee horen bij elkaar, dus leest het ook zo.
+     Een raster, geen flexbox, zodat de tekst eronder over de volle breedte
+     blijft lopen zonder extra element in de HTML. */
+  .dienst{background:var(--ink); padding:24px 24px 22px;
+          display:grid; grid-template-columns:74px 1fr; column-gap:16px;}
+  .dienst img{width:74px; height:74px; display:block; margin:0;
+              border-radius:14px; grid-column:1; grid-row:1;
+              align-self:center;}
+  .dienst h3{margin:0; grid-column:2; grid-row:1; align-self:center;}
+  .dienst h3 + p{margin-top:14px;}
+  .dienst p{grid-column:1 / -1;}
   .dienst h3 a{color:var(--cream); text-decoration:none;}
   .dienst h3 a:hover{color:var(--gold-bright);}
   .dienst p{font-size:17px; color:var(--stone); margin-bottom:10px;}
