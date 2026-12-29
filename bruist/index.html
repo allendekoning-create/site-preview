@@ -285,9 +285,23 @@
      vier zijn wat mensen aan de telefoon als eerste vragen.            */
   .vragen{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
           background:var(--line); border:1px solid var(--line); margin-top:26px;}
-  .vraag{background:var(--ink); padding:22px 22px 20px;}
-  .vraag h3{font-size:18px; margin-bottom:7px;}
-  .vraag p{font-size:16.5px; color:var(--stone); margin-bottom:0;}
+  .vraag{background:var(--ink); padding:20px 22px;}
+  /* Uitklapbaar sinds 29 december 2026. Uitgeschreven besloeg dit blok 1,8
+     scherm op een telefoon, midden in een stuk pagina zonder enkel beeld.
+     De vragen blijven alle vier zichtbaar - dat is het scanbare deel - en
+     alleen het antwoord zit weg. */
+  .vraag summary{list-style:none; cursor:pointer; position:relative;
+                 padding-right:30px; font-family:var(--serif); font-weight:500;
+                 font-size:18px; line-height:1.35; color:var(--cream);}
+  .vraag summary::-webkit-details-marker{display:none;}
+  .vraag summary::after{content:'+'; position:absolute; right:0; top:-3px;
+                        font-family:var(--label); font-size:23px; line-height:1;
+                        color:var(--gold);}
+  .vraag[open] summary::after{content:'\2212';}
+  .vraag summary:hover{color:var(--gold);}
+  .vraag p{font-size:16.5px; color:var(--stone); margin:11px 0 0;}
+  .vragen-tik{margin:10px 0 0; font-family:var(--label); font-size:12px;
+              letter-spacing:0.09em; text-transform:uppercase; color:var(--stone-dim);}
   .vragen-onder{margin:20px 0 0; font-size:16.5px; color:var(--stone);}
   @media (max-width:620px){ .vragen{grid-template-columns:1fr;} }
 
@@ -503,12 +517,16 @@
       <p class="reveal-sleep">&larr; Sleep de balk &rarr;</p>
       <p class="voorna-bij voorna-breed">Hetzelfde idee, bij een man. Punt voor punt pigment tussen het haar dat er nog staat, zodat de hoofdhuid niet meer door de kruin heen oplicht. Er is niets geschoren en niets geknipt. Deze foto is <strong>direct na de behandeling</strong> gemaakt: vers werk staat altijd iets donkerder en scherper dan over een paar weken, als de kleur is teruggezakt. Wat het kost hangt af van hoe groot het gebied is &mdash; dat hoort u aan het eind van het consult, niet erna. <a href="/volumebehandeling.html">Meer over de volumebehandeling</a>.</p>
 
-      <h3 class="voorna-kop">Wenkbrauwen</h3>
+      <h3 class="voorna-kop">Wenkbrauwen, twee technieken</h3>
       <figure class="voorna-blok">
         <img src="/images/wenkbrauwen-voor-na.webp" alt="Wenkbrauwen voor en na: boven de eigen, naar de buitenkant toe dunner wordende wenkbrauwen, onder dezelfde wenkbrauwen haartje voor haartje opgebouwd" width="1000" height="1000" loading="lazy" decoding="async">
-        <span class="label">Voor en na</span>
+        <span class="label">Losse haartjes</span>
       </figure>
-      <p class="voorna-bij voorna-breed">Boven de eigen wenkbrauwen, onder het resultaat. <strong>Haartje voor haartje opgebouwd</strong>, in de groeirichting van het eigen haar. Er bestaat ook een variant met een zachte vulling in plaats van losse haartjes; welke bij u past hangt af van uw huid en van wat er nog staat. <a href="/hairstroke-wenkbrauwen.html">Daarover leest u meer op de wenkbrauwpagina</a>.</p>
+      <figure class="voorna-blok">
+        <img src="/images/powderbrows-voor-na.webp" alt="Wenkbrauwen voor en na met een zachte vulling: boven de eigen, naar de staart toe dunner wordende wenkbrauwen, onder dezelfde wenkbrauwen met een egale pigmentvulling" width="900" height="900" loading="lazy" decoding="async">
+        <span class="label">Zachte vulling</span>
+      </figure>
+      <p class="voorna-bij voorna-breed">Twee cli&euml;nten, twee technieken. Bij allebei staat de eigen wenkbrauw boven en het resultaat onder. De eerste is <strong>haartje voor haartje</strong> opgebouwd, in de groeirichting van het eigen haar &mdash; het meest natuurlijk, en de keuze voor wie niet wil dat het opvalt. De tweede is een <strong>zachte, egale vulling</strong>: voller, meer ingekleurd, en de voorspelbaarste van de twee &mdash; ook als er weinig eigen haar meer staat. Welke bij u past hangt af van uw huid; dat bekijken we tijdens het consult. <a href="/hairstroke-wenkbrauwen.html">Meer op de wenkbrauwpagina</a>.</p>
 
       <h3 class="voorna-kop">Tattoo-verwijdering</h3>
       <figure class="paar-staand">
@@ -623,35 +641,36 @@
 <section>
   <div class="wrap narrow">
     <h2>Wat mensen meestal eerst willen weten</h2>
+    <p class="vragen-tik">Tik op een vraag voor het antwoord</p>
 
     <div class="vragen">
-      <div class="vraag">
-        <h3>Doet het pijn?</h3>
+      <details class="vraag">
+        <summary>Doet het pijn?</summary>
         <p>De meesten noemen het een doffe, prikkende sensatie, vergelijkbaar met
            een lichte tatoeage. Verdovende cr&egrave;me mogen wij niet zelf
            verstrekken; wilt u die, dan kunt u hem via uw huisarts krijgen en
            meenemen. De meesten hebben het niet nodig.</p>
-      </div>
-      <div class="vraag">
-        <h3>Hoe lang blijft het zitten?</h3>
+      </details>
+      <details class="vraag">
+        <summary>Hoe lang blijft het zitten?</summary>
         <p>Jaren &mdash; en het gaat er niet ineens uit. Het pigment vervaagt
            geleidelijk, en een opfrisbeurt haalt kleur en scherpte terug. Bij
            wenkbrauwen zit de nabehandeling na zes tot acht weken bij de prijs in.</p>
-      </div>
-      <div class="vraag">
-        <h3>Ziet iemand dat ik het heb laten doen?</h3>
+      </details>
+      <details class="vraag">
+        <summary>Ziet iemand dat ik het heb laten doen?</summary>
         <p>Daar is het hele vak op gebouwd: dat het juist <em>niet</em> opvalt.
            Hoe het bij u uitpakt hangt af van uw huid en van wat er nog staat, en
            dat bekijken we tijdens het consult samen &mdash; v&oacute;&oacute;r er
            iets gebeurt.</p>
-      </div>
-      <div class="vraag">
-        <h3>En als ik al eerder pigment heb laten zetten?</h3>
+      </details>
+      <details class="vraag">
+        <summary>En als ik al eerder pigment heb laten zetten?</summary>
         <p>Dan kijken we daar eerst naar. Wij brengen pigment aan &eacute;n halen
            het met laser weer weg, dus we kunnen beoordelen of het bestaande werk
            te corrigeren is of beter eerst verwijderd kan worden. Blauw
            uitgeslagen wenkbrauwen zien we vaker dan u denkt.</p>
-      </div>
+      </details>
     </div>
 
     <p class="vragen-onder">Staat uw vraag er niet bij? Ze staan allemaal op de
