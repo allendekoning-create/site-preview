@@ -63,6 +63,16 @@
   .wrap{max-width:1080px; margin:0 auto; padding:0 6vw;}
   .narrow{max-width:760px;}
   section{padding:64px 0;}
+
+  /* ---------- AFWISSELENDE BANDEN ------------------------------------
+     Deze pagina stond van boven tot onder op dezelfde salie, net als de
+     homepage en /bruist voordat die banden kregen. Om de andere sectie
+     staat nu op het lichte vlak. Tegels binnenin draaien mee, zodat ze
+     blijven opvallen in plaats van weg te vallen. */
+  section.licht{background:var(--panel);}
+  section.licht .kaart,
+  section.licht .vraag,
+  section.licht .review{background:rgba(177,177,165,0.45);}
   section + section{border-top:1px solid var(--line);}
 
   /* ---------- KOP ---------- */
@@ -426,7 +436,7 @@
 </section>
 
 <!-- ================= U BENT NIET DE ENIGE ================= -->
-<section>
+<section class="licht">
   <div class="wrap narrow">
     <h2>Een op de drie vrouwen is er dagelijks mee bezig</h2>
     <p>Van de vrouwen met haarverlies is gemiddeld <strong>een op de drie</strong> er dagelijks mee bezig of voelt zich er somber of onzeker door. <strong>Een op de zeven</strong> vertelt het aan niemand. Bij mannen is dat een op de tien en een op de twaalf.</p>
@@ -477,7 +487,7 @@
 </section>
 
 <!-- ================= HOE HET GAAT ================= -->
-<section>
+<section class="licht">
   <div class="wrap">
     <h2>Hoe het gaat</h2>
     <div class="stappen">
@@ -518,7 +528,7 @@
 </section>
 
 <!-- ================= VRAGEN ================= -->
-<section>
+<section class="licht">
   <div class="wrap narrow">
     <h2>Wat cli&euml;nten ons het vaakst vragen</h2>
     <div class="vragen">
@@ -574,7 +584,7 @@
 </section>
 
 <!-- ================= REVIEWS ================= -->
-<section>
+<section class="licht">
   <div class="wrap">
     <h2>Wat cli&euml;nten zeggen</h2>
 
