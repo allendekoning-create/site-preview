@@ -27,6 +27,29 @@ a{color:var(--gold);}
 
 .wrap{max-width:800px; margin:0 auto; padding:140px 6vw 100px;}
 
+/* ---------- BANDEN OP DE ARTIKELPAGINA'S --------------------------------
+   De behandel- en blogpagina's waren e'e'n doorlopend artikel op e'e'n en
+   dezelfde salie-achtergrond - op de SMP-pagina drie schermen tekst
+   achter elkaar zonder enig rustpunt. De inhoud is nu om de twee koppen
+   in een band gezet, en om de andere band staat op het lichte vlak.
+
+   De band zelf zit op body-niveau, dus hij is vanzelf zo breed als het
+   scherm; .wrap erbinnen houdt de leeskolom gecentreerd. Daardoor is er
+   geen 100vw-truc nodig, die op Windows een horizontale schuifbalk geeft.
+
+   De verticale ruimte verhuist van .wrap naar de band: anders zou elke
+   band de 140 px kopruimte en 100 px voetruimte opnieuw nemen. Eerste en
+   laatste band houden die ruimte wel, vandaar de eigen klassen - niet
+   :first-of-type, want er kunnen later andere divs op body-niveau bij
+   komen (de cookiebalk bijvoorbeeld). */
+.band > .wrap{padding-top:46px; padding-bottom:46px;}
+.band.band-eerste > .wrap{padding-top:140px;}
+.band.band-laatste > .wrap{padding-bottom:100px;}
+.band.licht{background:var(--panel);}
+/* De kernpunt-kaarten zijn creme; op een lichte band zouden ze wegvallen,
+   dus daar worden ze juist salie. */
+.band.licht .kernpunt{background:rgba(var(--ground-rgb),0.45);}
+
 header{position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; gap:14px; padding:20px 6vw; background:rgba(177,177,165,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
 
 header .brand-text{font-family:var(--label); font-size:14px; letter-spacing:0.16em; color:var(--cream); text-decoration:none;}
