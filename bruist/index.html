@@ -70,6 +70,19 @@
   .wrap{max-width:1020px; margin:0 auto; padding:0 6vw;}
   .narrow{max-width:720px;}
   section{padding:58px 0;}
+
+  /* ---------- AFWISSELENDE BANDEN -----------------------------------
+     De hele pagina stond op een en dezelfde salie-achtergrond: tien secties,
+     zeventien schermen, geen enkele wissel. Daardoor leest ook goede tekst
+     als een lap. Om de andere sectie staat nu op het lichte vlak, zodat er
+     ritme in de pagina komt.
+     De tegels binnenin draaien mee: op een lichte band worden de kaarten
+     juist salie, zodat ze blijven opvallen in plaats van weg te vallen. */
+  .licht{background:var(--panel);}
+  .licht .review{background:var(--ink);}
+  .licht .deze-maand,
+  .licht .na-proef,
+  .licht .contact{background:rgba(177,177,165,0.42);}
   section + section{border-top:1px solid var(--line);}
 
   header{display:flex; align-items:center; gap:14px; padding:18px 6vw; border-bottom:1px solid var(--line);}
@@ -326,6 +339,11 @@
   .diensten{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
             background:var(--line); border:1px solid var(--line); margin-top:30px;}
   .dienst{background:var(--ink); padding:24px 24px 22px;}
+  /* Gekleurd icoon per dienst. Dit blok was 2,4 scherm aan tekst op e'e'n
+     kleur; de iconen geven er kleur en herkenning aan. Ze zijn decoratief -
+     de kop zegt al waar het over gaat - vandaar alt="" en aria-hidden. */
+  .dienst img{width:74px; height:74px; display:block; margin:0 0 14px;
+              border-radius:14px;}
   .dienst h3{margin-bottom:8px;}
   .dienst h3 a{color:var(--cream); text-decoration:none;}
   .dienst h3 a:hover{color:var(--gold-bright);}
@@ -460,7 +478,7 @@
 </section>
 
 <!-- ================= HET VERHAAL ================= -->
-<section>
+<section class="licht">
   <div class="wrap">
     <div class="met-foto">
       <div>
@@ -557,7 +575,7 @@
 </section>
 
 <!-- ================= DIENSTEN ================= -->
-<section>
+<section class="licht">
   <div class="wrap">
     <div class="narrow">
       <h2>Waarvoor mensen bij ons komen</h2>
@@ -566,36 +584,42 @@
 
     <div class="diensten">
       <div class="dienst">
+        <img src="/images/icoon-wenkbrauwen.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <h3><a href="/hairstroke-wenkbrauwen.html">Wenkbrauwen die dunner of vager werden</a></h3>
         <p>Opnieuw opgebouwd met losse haartjes of met een zachte vulling, net wat bij u past. Geen streep, geen vlek.</p>
         <p class="vanaf">Vanaf &euro;&nbsp;400</p>
       </div>
 
       <div class="dienst">
+        <img src="/images/icoon-laser.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <h3><a href="/laser-tattoo-verwijdering.html">Een tattoo die niet meer bij u past</a></h3>
         <p>Het pigment wordt in stapjes afgebroken. Wij koelen tijdens de hele sessie &mdash; dat scheelt aanzienlijk.</p>
         <p class="vanaf">&euro;&nbsp;90 &ndash; 250 per sessie</p>
       </div>
 
       <div class="dienst">
+        <img src="/images/icoon-haar.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <h3><a href="/hoofdhuidcamouflage.html">Haar dat dunner wordt</a></h3>
         <p>Pigment neemt het contrast tussen huid en haar weg. Er wordt niets geschoren.</p>
         <p class="vanaf">Vanaf &euro;&nbsp;150 per zone</p>
       </div>
 
       <div class="dienst">
+        <img src="/images/icoon-litteken.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <h3><a href="/littekencamouflage.html">Een litteken dat telkens opvalt</a></h3>
         <p>Pigment in de kleur van de huid eromheen. Het litteken blijft, maar trekt de aandacht niet meer.</p>
         <p class="vanaf">Vanaf &euro;&nbsp;450</p>
       </div>
 
       <div class="dienst">
+        <img src="/images/icoon-smp.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <h3><a href="/scalp-micropigmentatie.html">Kale plekken of een wijkende haarlijn</a></h3>
         <p>Punt voor punt de indruk van kortgeschoren haar. Van alleen de haarlijn tot een volledige hoofdhuid.</p>
         <p class="vanaf">&euro;&nbsp;550 per zone</p>
       </div>
 
       <div class="dienst">
+        <img src="/images/icoon-correctie.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
         <h3><a href="/correctie-en-herstel.html">Werk dat niet goed uitpakte</a></h3>
         <p>Blauw uitgeslagen pigment, een te rechte haarlijn, wenkbrauwen die niet kloppen. Er valt vaak meer aan te doen dan u denkt.</p>
         <p class="vanaf">Per situatie</p>
@@ -638,7 +662,7 @@
      wegklikt om iets na te lezen komt zelden terug - dus staan ze hier ook.
      De antwoorden zijn woord voor woord in lijn met die pagina; wijkt er daar
      iets, pas het hier dan mee aan.                                      -->
-<section>
+<section class="licht">
   <div class="wrap narrow">
     <h2>Wat mensen meestal eerst willen weten</h2>
     <p class="vragen-tik">Tik op een vraag voor het antwoord</p>
@@ -714,7 +738,7 @@
 </section>
 
 <!-- ================= REVIEWS ================= -->
-<section>
+<section class="licht">
   <div class="wrap">
     <div class="narrow">
       <h2>Wat cli&euml;nten zeggen</h2>
