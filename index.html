@@ -319,10 +319,22 @@
   .circle-head{max-width:760px;}
   .circle-head .lede{margin-top:18px;}
   .circle-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:54px;}
-  .circle-step{border-top:1px solid var(--line); padding-top:22px;}
-  .circle-index{font-family:var(--label); font-size:12px; letter-spacing:0.16em; color:var(--gold); display:block; margin-bottom:12px;}
-  .circle-step h3{font-family:var(--serif); font-weight:500; font-size:18px; color:var(--cream); margin-bottom:10px;}
-  .circle-step p{color:var(--stone); font-size:14.5px; line-height:1.7;}
+  /* Icoon, nummer en kop stonden onder elkaar: drie regels hoogte voor
+     wat e'e'n regel kan zijn. Nu staat het icoon links, met het nummer en
+     de kop ernaast op dezelfde regel, en loopt de tekst eronder over de
+     volle breedte. Het nummer zit in de kop zelf, dus het blijft ervoor
+     staan ook als de kop over twee regels breekt.
+     De kop erfde de regelafstand van de lopende tekst (1.7); dat is
+     leesafstand voor een alinea en veel te los voor een kop. */
+  .circle-step{border-top:1px solid var(--line); padding-top:22px;
+               display:grid; grid-template-columns:52px 1fr; column-gap:14px;}
+  .circle-index{font-family:var(--label); font-size:12px; letter-spacing:0.16em;
+                color:var(--gold); display:inline; margin:0 9px 0 0;}
+  .circle-step h3{font-family:var(--serif); font-weight:500; font-size:18px;
+                  color:var(--cream); margin:0; line-height:1.25;
+                  grid-column:2; grid-row:1; align-self:center;}
+  .circle-step p{color:var(--stone); font-size:14.5px; line-height:1.7;
+                 grid-column:1 / -1; margin-top:14px;}
   .circle-note{margin-top:48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
   .circle-note p{color:var(--stone); font-size:14.5px; max-width:560px;}
   @media (max-width:900px){ .circle-grid{grid-template-columns:1fr 1fr;} }
@@ -393,7 +405,7 @@
      houden hun kolomvorm (lijn erboven, geen vulling), het icoon doet het
      werk. Decoratief, dus alt="" en aria-hidden. */
   .cyclus-icoon{width:52px; height:52px; display:block; border-radius:11px;
-                margin:0 0 16px;}
+                margin:0; grid-column:1; grid-row:1; align-self:center;}
 
 
   /* ---------- PROCESS ---------- */
@@ -1264,26 +1276,22 @@
     <div class="circle-grid">
       <div class="circle-step">
         <img class="cyclus-icoon" src="images/icoon-cyclus-aanbrengen.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
-        <span class="circle-index">01</span>
-        <h3>Aanbrengen</h3>
+        <h3><span class="circle-index">01</span>Aanbrengen</h3>
         <p>Een nieuwe haarlijn, meer optische dichtheid of verfijnde wenkbrauwen — opgebouwd in lagen, volledig op maat.</p>
       </div>
       <div class="circle-step">
         <img class="cyclus-icoon" src="images/icoon-cyclus-onderhouden.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
-        <span class="circle-index">02</span>
-        <h3>Onderhouden</h3>
+        <h3><span class="circle-index">02</span>Onderhouden</h3>
         <p>Een periodieke touch-up houdt kleur en scherpte fris naarmate het pigment door zonlicht en huidvernieuwing vervaagt.</p>
       </div>
       <div class="circle-step">
         <img class="cyclus-icoon" src="images/icoon-cyclus-verwijderen.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
-        <span class="circle-index">03</span>
-        <h3>Corrigeren of verwijderen</h3>
+        <h3><span class="circle-index">03</span>Corrigeren of verwijderen</h3>
         <p>Verkleurd, te donker of niet meer passend? Dan corrigeren we het — of verwijderen we het met laser voor een schone basis.</p>
       </div>
       <div class="circle-step">
         <img class="cyclus-icoon" src="images/icoon-cyclus-opbouwen.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy" decoding="async">
-        <span class="circle-index">04</span>
-        <h3>Opnieuw opbouwen</h3>
+        <h3><span class="circle-index">04</span>Opnieuw opbouwen</h3>
         <p>Na voldoende hersteltijd bouwen we opnieuw op, met de kennis van wat er de vorige keer misging.</p>
       </div>
     </div>
